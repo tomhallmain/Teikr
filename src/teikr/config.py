@@ -98,7 +98,7 @@ class Config:
         "override_dictionary_path":         None,
         "override_dictionary_append":       bool,
         "nsfw_urban_dictionary":            bool,
-        # Similarity check — path to ONNX or Torch CLIP text encoder (nullable)
+        # Similarity check — clip model name, .pt or .onnx file; blank turns CLIP off
         "clip_model_path":                  None,
         # [[~a,b]] choice sets — image-text model; blank turns the comparison off
         "reference_similarity_model":       None,
@@ -249,7 +249,10 @@ class Config:
         self.override_dictionary_append = True
         # Draw random words from the encrypted Urban Dictionary corpus in NSFW/NSFL modes
         self.nsfw_urban_dictionary = True
-        self.clip_model_path = None
+        # Blacklist similarity check: a clip package model name (weights are
+        # downloaded to ~/.cache/clip on first use), a .pt file, or an .onnx
+        # text encoder. Null uses character n-grams instead.
+        self.clip_model_path = "ViT-B/32"
         # [[~a,b]] choice sets: a model with text and image encoders in one
         # space (CLIP, SigLIP, MetaCLIP, ...), as a Hugging Face id or local
         # directory (read from the local cache only) or a .pt file for the clip

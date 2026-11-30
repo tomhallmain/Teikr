@@ -46,6 +46,8 @@ def write_valid_config(configs_dir, root) -> str:
     for key in _FILE_KEYS:
         if key in data:
             data[key] = None
+    # A clip model name downloads its weights on first use.
+    data["clip_model_path"] = None
 
     os.makedirs(str(configs_dir), exist_ok=True)
     path = os.path.join(str(configs_dir), "config.json")

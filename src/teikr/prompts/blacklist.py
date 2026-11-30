@@ -1659,6 +1659,16 @@ class Blacklist:
         return Blacklist.similarity_enabled
 
     @staticmethod
+    def get_similarity_engine():
+        """The engine in use, or ``None`` when there are no enabled phrases."""
+        return Blacklist._similarity_engine
+
+    @staticmethod
+    def rebuild_similarity_engine() -> None:
+        """Rebuild the engine, e.g. after ``clip_model_path`` changed."""
+        Blacklist._rebuild_similarity_engine()
+
+    @staticmethod
     def _rebuild_similarity_engine() -> None:
         """Rebuild the engine from current phrases and config model path."""
         enabled_phrases = [

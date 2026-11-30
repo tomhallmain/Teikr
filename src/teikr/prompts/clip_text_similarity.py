@@ -25,6 +25,7 @@ from __future__ import annotations
 import numpy as np
 
 from lib.logging_setup import get_logger
+from lib.translations import _
 
 logger = get_logger("prompts.clip_text_similarity")
 
@@ -235,10 +236,19 @@ class TorchClipBackend:
 # ---------------------------------------------------------------------------
 
 class TextSimilarityEngine:
-    """Thin facade over whichever backend was selected at construction time."""
+    """Thin facade over whichever backend was selected at construction time.
 
-    def __init__(self, backend: NGramBackend | OnnxClipBackend | TorchClipBackend) -> None:
+    ``fallback_reason`` is set when ``build`` settled on n-gram: it says
+    whether no model path was configured or the CLIP backend failed to load.
+    """
+
+    def __init__(
+        self,
+        backend: NGramBackend | OnnxClipBackend | TorchClipBackend,
+        fallback_reason: str | None = None,
+    ) -> None:
         self._backend = backend
+        self.fallback_reason = fallback_reason
 
     @property
     def backend_name(self) -> str:
@@ -261,25 +271,36 @@ class TextSimilarityEngine:
         *model_path* set to anything else → Torch CLIP backend.
         ``None`` or any backend failure → n-gram fallback.
         """
-        if model_path:
-            if model_path.lower().endswith(".onnx"):
-                try:
-                    backend: NGramBackend | OnnxClipBackend | TorchClipBackend = OnnxClipBackend(model_path)
-                    logger.info("Similarity: using ONNX CLIP backend (%s)", model_path)
-                    return cls(backend)
-                except Exception as exc:
-                    logger.warning(
-                        "ONNX CLIP backend unavailable (%s) — falling back to n-gram", exc
-                    )
-            else:
-                try:
-                    backend = TorchClipBackend(model_path)
-                    logger.info("Similarity: using Torch CLIP backend (%s)", model_path)
-                    return cls(backend)
-                except Exception as exc:
-                    logger.warning(
-                        "Torch CLIP backend unavailable (%s) — falling back to n-gram", exc
-                    )
-        backend = NGramBackend()
-        logger.info("Similarity: using n-gram backend")
-        return cls(backend)
+        if not model_path:
+            reason = _(
+                "No CLIP model path is set (\"CLIP Model Path\" in the Config "
+                "window, clip_model_path in config.json). Set it to an .onnx "
+                "file, a .pt file or a clip model name such as ViT-B/32 to "
+                "compare meaning; until then the similarity check compares "
+                "character n-grams only."
+            )
+            logger.info(reason)
+            return cls(NGramBackend(), reason)
+
+        if model_path.lower().endswith(".onnx"):
+            try:
+                backend: NGramBackend | OnnxClipBackend | TorchClipBackend = OnnxClipBackend(model_path)
+                logger.info(_("Similarity check: using the ONNX CLIP backend ({0})").format(model_path))
+                return cls(backend)
+            except Exception as exc:
+                reason = _(
+                    "The ONNX CLIP backend could not be loaded from {0}: {1}. "
+                    "The similarity check compares character n-grams only."
+                ).format(model_path, exc)
+        else:
+            try:
+                backend = TorchClipBackend(model_path)
+                logger.info(_("Similarity check: using the Torch CLIP backend ({0})").format(model_path))
+                return cls(backend)
+            except Exception as exc:
+                reason = _(
+                    "The Torch CLIP backend could not be loaded from {0}: {1}. "
+                    "The similarity check compares character n-grams only."
+                ).format(model_path, exc)
+        logger.warning(reason)
+        return cls(NGramBackend(), reason)

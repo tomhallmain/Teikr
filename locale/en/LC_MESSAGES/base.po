@@ -3270,16 +3270,6 @@ msgstr "Add phrase..."
 msgid "Remove selected"
 msgstr "Remove selected"
 
-#: src/teikr/ui/prompts/blacklist_window.py:652
-msgid ""
-"Backend: ONNX CLIP if an .onnx model path is set in Config → Torch CLIP if "
-"the clip package is available → n-gram cosine (always available, character-"
-"level only)."
-msgstr ""
-"Backend: ONNX CLIP if an .onnx model path is set in Config → Torch CLIP if "
-"the clip package is available → n-gram cosine (always available, character-"
-"level only)."
-
 #: src/teikr/ui/prompts/blacklist_window.py:661
 msgid "Apply && Save"
 msgstr "Apply && Save"
@@ -4626,3 +4616,39 @@ msgstr "Workflow '{0}' needs an image, but none of these files exists: {1}"
 #: src/teikr/runs/run_controller.py
 msgid "Skipped run {0}: {1}"
 msgstr "Skipped run {0}: {1}"
+
+#: src/teikr/ui/prompts/blacklist_window.py:652
+msgid "Backend: ONNX CLIP when the CLIP model path in Config ends in .onnx, Torch CLIP (clip package) for any other path or model name, n-gram cosine (character-level only) when no path is set or the CLIP backend fails to load."
+msgstr "Backend: ONNX CLIP when the CLIP model path in Config ends in .onnx, Torch CLIP (clip package) for any other path or model name, n-gram cosine (character-level only) when no path is set or the CLIP backend fails to load."
+
+#: src/teikr/ui/prompts/blacklist_window.py:676
+msgid "Backend in use: none (no enabled phrases)."
+msgstr "Backend in use: none (no enabled phrases)."
+
+#: src/teikr/ui/prompts/blacklist_window.py:678
+msgid "Backend in use: n-gram cosine. {0}"
+msgstr "Backend in use: n-gram cosine. {0}"
+
+#: src/teikr/ui/prompts/blacklist_window.py:682
+msgid "Backend in use: {0}"
+msgstr "Backend in use: {0}"
+
+#: src/teikr/prompts/clip_text_similarity.py:276
+msgid "No CLIP model path is set (\"CLIP Model Path\" in the Config window, clip_model_path in config.json). Set it to an .onnx file, a .pt file or a clip model name such as ViT-B/32 to compare meaning; until then the similarity check compares character n-grams only."
+msgstr "No CLIP model path is set (\"CLIP Model Path\" in the Config window, clip_model_path in config.json). Set it to an .onnx file, a .pt file or a clip model name such as ViT-B/32 to compare meaning; until then the similarity check compares character n-grams only."
+
+#: src/teikr/prompts/clip_text_similarity.py:288
+msgid "Similarity check: using the ONNX CLIP backend ({0})"
+msgstr "Similarity check: using the ONNX CLIP backend ({0})"
+
+#: src/teikr/prompts/clip_text_similarity.py:292
+msgid "The ONNX CLIP backend could not be loaded from {0}: {1}. The similarity check compares character n-grams only."
+msgstr "The ONNX CLIP backend could not be loaded from {0}: {1}. The similarity check compares character n-grams only."
+
+#: src/teikr/prompts/clip_text_similarity.py:298
+msgid "Similarity check: using the Torch CLIP backend ({0})"
+msgstr "Similarity check: using the Torch CLIP backend ({0})"
+
+#: src/teikr/prompts/clip_text_similarity.py:302
+msgid "The Torch CLIP backend could not be loaded from {0}: {1}. The similarity check compares character n-grams only."
+msgstr "The Torch CLIP backend could not be loaded from {0}: {1}. The similarity check compares character n-grams only."

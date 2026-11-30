@@ -398,6 +398,7 @@ class ConfigWindow(SmartDialog):
             "reference_similarity_device",
         )
         previous_reference_similarity = [getattr(config, k, None) for k in reference_similarity_keys]
+        previous_clip_model_path = getattr(config, "clip_model_path", None)
         try:
             errors = config.apply_and_persist(raw)
         except Exception as exc:
@@ -420,6 +421,10 @@ class ConfigWindow(SmartDialog):
             # The next [[~...]] set loads the model from the new settings.
             from teikr.prompts.reference_similarity import ReferenceSimilarityEngine
             ReferenceSimilarityEngine.reset()
+
+        if getattr(config, "clip_model_path", None) != previous_clip_model_path:
+            from teikr.prompts.blacklist import Blacklist
+            Blacklist.rebuild_similarity_engine()
 
         QMessageBox.information(
             self,
