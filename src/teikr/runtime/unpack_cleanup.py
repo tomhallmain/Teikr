@@ -13,10 +13,12 @@ cannot be listed.
 
 import os
 import shutil
+import stat
 import sys
 from typing import Optional
 
 from lib.logging_setup import LEGACY_APP_DATA_FOLDERS, get_logger
+from lib.translations import _
 from teikr.app_paths import IS_BUILD, RESOURCE_ROOT
 
 logger = get_logger("runtime.unpack_cleanup")
@@ -67,7 +69,7 @@ def _running_executables() -> Optional[set]:
         # A process this user may not inspect reports exe as None.
         return {_normalize(p.info["exe"]) for p in psutil.process_iter(["exe"]) if p.info.get("exe")}
     except Exception as e:
-        logger.warning(f"Could not list running processes: {e}")
+        logger.warning(_("Could not list running processes: {0}").format(e))
         return None
 
 
@@ -83,12 +85,12 @@ def remove_stale_unpack_dirs(resource_root: str = RESOURCE_ROOT, is_build: bool 
     parent = os.path.dirname(os.path.normpath(resource_root))
     current_id = _build_id(os.path.basename(os.path.normpath(resource_root)))
     if os.path.basename(parent) != "unpacked" or current_id is None:
-        logger.warning(f"Not cleaning up old build folders: {resource_root} is not an unpack folder")
+        logger.warning(_("Not cleaning up old build folders: {0} is not an unpack folder").format(resource_root))
         return []
     executables = _running_executables()
     if executables is None:
         if not _IS_WINDOWS:
-            logger.info("Not cleaning up old build folders: running processes cannot be listed")
+            logger.info(_("Not cleaning up old build folders: running processes cannot be listed"))
             return []
         executables = set()  # the rename alone guards running builds
     removed = _remove_stale_in(parent, resource_root, current_id, executables)
@@ -111,37 +113,61 @@ def remove_stale_unpack_dirs(resource_root: str = RESOURCE_ROOT, is_build: bool 
 
 
 def _remove_stale_in(parent: str, resource_root: str, current_id: str, executables: set) -> list:
-    """Delete the unpack folders in *parent* of builds other than *current_id*."""
+    """Delete the unpack folders in *parent* of builds other than *current_id*,
+    and every folder marked for removal, whatever its build."""
     try:
         names = sorted(os.listdir(parent))
     except OSError as e:
-        logger.error(f"Could not list {parent}: {e}")
+        logger.error(_("Could not list {0}: {1}").format(parent, e))
         return []
     removed = []
     for name in names:
         path = os.path.join(parent, name)
         build_id = _build_id(name)
-        if build_id is None or build_id == current_id or not os.path.isdir(path):
+        marked = name.endswith(_REMOVING_SUFFIX)
+        # A marked folder of this build's id was renamed away by another build
+        # while this one was not running; Nuitka unpacks this build afresh.
+        if build_id is None or (build_id == current_id and not marked) or not os.path.isdir(path):
             continue
         if _is_same_folder(path, resource_root):
             continue
         if _holds_running_executable(path, executables):
-            logger.info(f"Not removing {path}: a running build uses it")
+            logger.info(_("Not removing {0}: a running build uses it").format(path))
             continue
-        if not name.endswith(_REMOVING_SUFFIX):
+        if not marked:
             # Marks the folder so a delete cut short is finished at the next
             # start; on Windows, failing here also means it is in use.
             renamed = path + _REMOVING_SUFFIX
             try:
                 os.rename(path, renamed)
+            except FileNotFoundError:
+                continue  # another instance starting at the same time took it
             except OSError as e:
-                logger.info(f"Not removing {path}, possibly in use: {e}")
+                logger.info(_("Not removing {0}, possibly in use: {1}").format(path, e))
                 continue
             path = renamed
-        shutil.rmtree(path, ignore_errors=True)
+        _rmtree(path)
         if os.path.exists(path):
-            logger.warning(f"Could not fully remove {path}; trying again at the next start")
+            logger.warning(_("Could not fully remove {0}; trying again at the next start").format(path))
         else:
-            logger.info(f"Removed old build folder {path}")
+            logger.info(_("Removed old build folder {0}").format(path))
             removed.append(path)
     return removed
+
+
+def _rmtree(path: str) -> None:
+    """``shutil.rmtree`` that also deletes read-only files, which Windows
+    refuses to unlink, and otherwise leaves what it cannot delete."""
+    def retry_writable(func, failed_path, _exc):
+        if func not in (os.unlink, os.remove, os.rmdir):
+            return
+        try:
+            os.chmod(failed_path, stat.S_IWRITE | stat.S_IREAD)
+            func(failed_path)
+        except OSError:
+            pass
+
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(path, onexc=retry_writable)
+    else:
+        shutil.rmtree(path, onerror=retry_writable)

@@ -149,3 +149,26 @@ class TestTheLegacyAppDataFolder:
         monkeypatch.setattr(cleanup, "_running_executables", lambda: {running})
         self.run(base)
         assert (base / "sd_runner" / "unpacked" / "sdrunner-20250101-000000").is_dir()
+
+
+def test_a_marked_folder_of_this_build_is_removed(unpacked):
+    """Another build renamed it away while this one was not running."""
+    (unpacked / "teikr-20260101-000000.removing").mkdir()
+    remove(unpacked)
+    assert not (unpacked / "teikr-20260101-000000.removing").exists()
+    assert (unpacked / "teikr-20260101-000000").is_dir()
+
+
+def test_read_only_files_are_removed(unpacked):
+    stale = unpacked / "teikr-20250101-000000" / "file.bin"
+    os.chmod(stale, 0o444)
+    remove(unpacked)
+    assert not (unpacked / "teikr-20250101-000000").exists()
+    assert not (unpacked / "teikr-20250101-000000.removing").exists()
+
+
+def test_a_folder_taken_by_another_instance_is_skipped(unpacked, monkeypatch):
+    def gone(src, dst):
+        raise FileNotFoundError(src)
+    monkeypatch.setattr(cleanup.os, "rename", gone)
+    assert remove(unpacked) == []

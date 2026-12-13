@@ -2,8 +2,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
-"POT-Creation-Date: 2026-11-14 19:07-0500\n"
-"PO-Revision-Date: 2026-11-14 19:07-0500\n"
+"POT-Creation-Date: 2026-12-12 23:13-0500\n"
+"PO-Revision-Date: 2026-12-12 23:13-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: de Team <<EMAIL>>\n"
 "Language: de\n"
@@ -12,17 +12,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: app_gui.py:76
+#: app_gui.py:82
 msgid "This build no longer matches its source code. See the log for details."
 msgstr ""
 "Dieses Bau stimmt nicht mehr mit dem Quellcode überein. Siehe das Protokoll "
 "für Details."
 
-#: app_gui.py:264
+#: app_gui.py:271
 msgid "Startup Error"
 msgstr "Fehler beim Startvorgang"
 
-#: app_gui.py:265
+#: app_gui.py:272
 msgid "Failed to create main window:"
 msgstr "Hauptfenster konnte nicht erstellt werden:"
 
@@ -35,15 +35,16 @@ msgid "Maximize"
 msgstr "Maximieren"
 
 #: lib/custom_title_bar.py:168 src/teikr/ui/auth/password_admin_window.py:352
-#: src/teikr/ui/models/models_window.py:146 src/teikr/ui/models/models_window.py:203
+#: src/teikr/ui/models/models_window.py:146
+#: src/teikr/ui/models/models_window.py:203
 #: src/teikr/ui/models/models_window.py:618
 #: src/teikr/ui/models/recent_adapters_window.py:207
 #: src/teikr/ui/models/recent_adapters_window.py:249
 #: src/teikr/ui/models/recent_adapters_window.py:312
 #: src/teikr/ui/models/recent_adapters_window.py:364
 #: src/teikr/ui/prompts/blacklist_preview_window.py:83
-#: src/teikr/ui/prompts/prompt_config_window.py:256 src/teikr/ui/runs/runs_window.py:237
-#: src/teikr/ui/runs/runs_window.py:455
+#: src/teikr/ui/prompts/prompt_config_window.py:256
+#: src/teikr/ui/runs/runs_window.py:237 src/teikr/ui/runs/runs_window.py:455
 msgid "Close"
 msgstr "Schließen"
 
@@ -69,8 +70,10 @@ msgid "OK"
 msgstr "GUT"
 
 #: lib/qt_alert.py:26 src/teikr/ui/auth/app_startup_auth.py:77
-#: src/teikr/ui/auth/password_admin_window.py:81 src/teikr/ui/auth/password_dialog.py:198
-#: src/teikr/ui/auth/password_dialog.py:268 src/teikr/ui/auth/password_dialog.py:289
+#: src/teikr/ui/auth/password_admin_window.py:81
+#: src/teikr/ui/auth/password_dialog.py:198
+#: src/teikr/ui/auth/password_dialog.py:268
+#: src/teikr/ui/auth/password_dialog.py:289
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -138,421 +141,437 @@ msgstr "Monate"
 msgid "years"
 msgstr "Jahre"
 
-#: src/teikr/globals.py:29
+#: src/teikr/globals.py:30
 msgid "Fixed"
 msgstr "Fixiert"
 
-#: src/teikr/globals.py:30
+#: src/teikr/globals.py:31
 msgid "SFW"
 msgstr "SFW"
 
-#: src/teikr/globals.py:31
+#: src/teikr/globals.py:32
 msgid "NSFW"
 msgstr "NSFW"
 
-#: src/teikr/globals.py:32
+#: src/teikr/globals.py:33
 msgid "NSFL"
 msgstr "NSFL"
 
-#: src/teikr/globals.py:33
+#: src/teikr/globals.py:34
 msgid "Take"
 msgstr "Nehme"
 
-#: src/teikr/globals.py:34
+#: src/teikr/globals.py:35
 msgid "Random"
 msgstr "Zufällig"
 
-#: src/teikr/globals.py:35 src/teikr/ui/prompts/prompt_config_window.py:97
+#: src/teikr/globals.py:36 src/teikr/ui/prompts/prompt_config_window.py:97
 msgid "Nonsense"
 msgstr "Quatsch"
 
-#: src/teikr/globals.py:36
+#: src/teikr/globals.py:37
 msgid "Any Art"
 msgstr "Jede Kunst"
 
-#: src/teikr/globals.py:37
+#: src/teikr/globals.py:38
 msgid "Painterly"
 msgstr "Malerisch"
 
-#: src/teikr/globals.py:38
+#: src/teikr/globals.py:39
 msgid "Anime"
 msgstr "Anime"
 
-#: src/teikr/globals.py:39
+#: src/teikr/globals.py:40
 msgid "Glitch"
 msgstr "Störung"
 
-#: src/teikr/globals.py:40
+#: src/teikr/globals.py:41
 msgid "List"
 msgstr "Liste"
 
-#: src/teikr/globals.py:41
+#: src/teikr/globals.py:42
 msgid "Improve"
 msgstr "Verbessern"
 
-#: src/teikr/globals.py:72
+#: src/teikr/globals.py:73
 msgid "Remove word/phrase (only the blacklisted part)"
 msgstr "Wort/Satz entfernen (nur den auf der schwarzen Liste stehenden Teil)"
 
-#: src/teikr/globals.py:73
+#: src/teikr/globals.py:74
 msgid "Remove entire tag (if any part matches)"
 msgstr "Gesamte Stichwort entfernen (wenn ein Teil übereinstimmt)"
 
 #: src/teikr/globals.py:75
+msgid "Replace word/phrase (with a random allowed word)"
+msgstr "Wort/Ausdruck ersetzen (durch ein zufälliges zulässiges Wort)"
+
+#: src/teikr/globals.py:76
 msgid "Fail prompt (block generation)"
 msgstr "Fehlermeldung (alle Generationen sperren)"
 
-#: src/teikr/globals.py:76
+#: src/teikr/globals.py:77
 msgid "Log only (do not remove, just log)"
 msgstr "Nur protokollieren (nicht entfernen, nur protokollieren)"
 
-#: src/teikr/globals.py:108 src/teikr/globals.py:133
+#: src/teikr/globals.py:109 src/teikr/globals.py:134
 msgid "Disallow"
 msgstr "Verbot"
 
-#: src/teikr/globals.py:109 src/teikr/globals.py:134
+#: src/teikr/globals.py:110 src/teikr/globals.py:135
 msgid "Allow in NSFW"
 msgstr "Im NSFW-Modus zulassen"
 
-#: src/teikr/globals.py:169
+#: src/teikr/globals.py:170
 msgid "All visual media"
 msgstr "Alle visuellen Medien"
 
-#: src/teikr/globals.py:170
+#: src/teikr/globals.py:171
 msgid "Text to Image"
 msgstr "Text zu Bild"
 
-#: src/teikr/globals.py:171 src/teikr/globals.py:362
+#: src/teikr/globals.py:172 src/teikr/globals.py:373
 msgid "Image to Image"
 msgstr "Bild zu Bild"
 
-#: src/teikr/globals.py:172
+#: src/teikr/globals.py:173
 msgid "Image to Text"
 msgstr "Bild-zu-Text"
 
-#: src/teikr/globals.py:173
+#: src/teikr/globals.py:174
 msgid "Image Classification"
 msgstr "Bildklassifizierung"
 
-#: src/teikr/globals.py:174
+#: src/teikr/globals.py:175
 msgid "Zero-shot Image Classification"
 msgstr "Zero-Shot-Bildklassifizierung"
 
-#: src/teikr/globals.py:175
+#: src/teikr/globals.py:176
 msgid "Object Detection"
 msgstr "Objekterkennung"
 
-#: src/teikr/globals.py:176
+#: src/teikr/globals.py:177
 msgid "Image Segmentation"
 msgstr "Bildsegmentierung"
 
-#: src/teikr/globals.py:177
+#: src/teikr/globals.py:178
 msgid "Depth Estimation"
 msgstr "Tiefeinschätzung"
 
-#: src/teikr/globals.py:178
+#: src/teikr/globals.py:179
 msgid "Visual Question Answering"
 msgstr "Visuelles Frage-Antwort"
 
-#: src/teikr/globals.py:179
+#: src/teikr/globals.py:180
 msgid "Video Classification"
 msgstr "Video-Klassifikation"
 
-#: src/teikr/globals.py:180
+#: src/teikr/globals.py:181
 msgid "Text to Video"
 msgstr "Text zu Video"
 
-#: src/teikr/globals.py:181
+#: src/teikr/globals.py:182
 msgid "Image Feature Extraction"
 msgstr "Bildmerkmalenauswahl"
 
-#: src/teikr/globals.py:212 src/teikr/ui/models/models_window.py:257
+#: src/teikr/globals.py:213 src/teikr/ui/models/models_window.py:257
 msgid "Downloads"
 msgstr "Herunterladen"
 
-#: src/teikr/globals.py:213 src/teikr/ui/models/models_window.py:257
+#: src/teikr/globals.py:214 src/teikr/ui/models/models_window.py:257
 msgid "Likes"
 msgstr "Gefällen"
 
-#: src/teikr/globals.py:214
+#: src/teikr/globals.py:215
 msgid "Last Modified"
 msgstr "Zuletzt geändert"
 
-#: src/teikr/globals.py:215
+#: src/teikr/globals.py:216
 msgid "Created At"
 msgstr "Erstellt am"
 
-#: src/teikr/globals.py:216
+#: src/teikr/globals.py:217
 msgid "Trending Score"
 msgstr "Trendend"
 
-#: src/teikr/globals.py:240
+#: src/teikr/globals.py:241
 msgid "Descending"
 msgstr "Absteigend"
 
-#: src/teikr/globals.py:241
+#: src/teikr/globals.py:242
 msgid "Ascending"
 msgstr "Hinauf"
 
-#: src/teikr/globals.py:356
+#: src/teikr/globals.py:367
 msgid "Simple Image Gen"
 msgstr "Einfaches Gen von Bildern"
 
-#: src/teikr/globals.py:357
+#: src/teikr/globals.py:368
 msgid "Simple Image Gen Lora"
 msgstr "Einfaches Gen von Bildern mit LoRA"
 
-#: src/teikr/globals.py:358
+#: src/teikr/globals.py:369
 msgid "Simple Image Gen Tiled Upscale"
 msgstr "Einfaches Gen von gekachelten hochauflösenden Bildern"
 
-#: src/teikr/globals.py:359
+#: src/teikr/globals.py:370
 msgid "Ella"
 msgstr "ELLA"
 
-#: src/teikr/globals.py:360
+#: src/teikr/globals.py:371
 msgid "Instant Lora"
 msgstr "Sofortiges LoRA"
 
-#: src/teikr/globals.py:361 src/teikr/ui/models/recent_adapters_window.py:283
+#: src/teikr/globals.py:372 src/teikr/ui/models/recent_adapters_window.py:283
 msgid "IP Adapter"
 msgstr "IP-Adapter"
 
-#: src/teikr/globals.py:363
+#: src/teikr/globals.py:374
 msgid "Image Edit"
 msgstr "Bild bearbeiten"
 
-#: src/teikr/globals.py:364 src/teikr/ui/models/recent_adapters_window.py:282
+#: src/teikr/globals.py:375 src/teikr/ui/models/recent_adapters_window.py:282
 msgid "ControlNet"
 msgstr "ControlNet"
 
-#: src/teikr/globals.py:365
+#: src/teikr/globals.py:376
 msgid "Inpaint ClipSeg"
-msgstr "Inpaint ClipSeg"
+msgstr "Übermalen mit ClipSeg"
 
-#: src/teikr/globals.py:366
+#: src/teikr/globals.py:377
 msgid "Animate Diff"
 msgstr "AnimateDiff"
 
-#: src/teikr/globals.py:367
+#: src/teikr/globals.py:378
 msgid "Renoiser"
 msgstr "Renoiser"
 
-#: src/teikr/globals.py:368 src/teikr/globals.py:677
+#: src/teikr/globals.py:379 src/teikr/globals.py:688
 msgid "Turbo"
 msgstr "Turbo"
 
-#: src/teikr/globals.py:369
+#: src/teikr/globals.py:380
 msgid "Upscale Simple"
 msgstr "Bild vergrößern Einfach"
 
-#: src/teikr/globals.py:370
+#: src/teikr/globals.py:381
 msgid "Upscale Better"
 msgstr "Bild vergrößern Bessere Version"
 
-#: src/teikr/globals.py:371
+#: src/teikr/globals.py:382
 msgid "Redo Prompt"
 msgstr "Aufforderung wiederholen"
 
-#: src/teikr/globals.py:484 src/teikr/globals.py:545
+#: src/teikr/globals.py:495 src/teikr/globals.py:556
 msgid "Any"
 msgstr "Jeder"
 
-#: src/teikr/globals.py:485
+#: src/teikr/globals.py:496
 msgid "Euler"
 msgstr "Euler"
 
-#: src/teikr/globals.py:486
+#: src/teikr/globals.py:497
 msgid "Euler Ancestral"
 msgstr "Euler Ancestral"
 
-#: src/teikr/globals.py:487
+#: src/teikr/globals.py:498
 msgid "DPM 2"
 msgstr "DPM 2"
 
-#: src/teikr/globals.py:488
+#: src/teikr/globals.py:499
 msgid "DPM 2 Ancestral"
 msgstr "DPM 2 Ancestral"
 
-#: src/teikr/globals.py:489
+#: src/teikr/globals.py:500
 msgid "DPM++ SDE"
 msgstr "DPM++ SDE"
 
-#: src/teikr/globals.py:490
+#: src/teikr/globals.py:501
 msgid "DPM++ SDE GPU"
 msgstr "DPM++ SDE GPU"
 
-#: src/teikr/globals.py:491
+#: src/teikr/globals.py:502
 msgid "DPM++ 2M"
 msgstr "DPM++ 2M"
 
-#: src/teikr/globals.py:492
+#: src/teikr/globals.py:503
 msgid "DPM++ 2M SDE"
 msgstr "DPM++ 2M SDE"
 
-#: src/teikr/globals.py:493
+#: src/teikr/globals.py:504
 msgid "DPM++ 2M SDE GPU"
 msgstr "DPM++ 2M SDE GPU"
 
-#: src/teikr/globals.py:494
+#: src/teikr/globals.py:505
 msgid "DPM++ 3M SDE"
 msgstr "DPM++ 3M SDE"
 
-#: src/teikr/globals.py:495
+#: src/teikr/globals.py:506
 msgid "DPM++ 3M SDE GPU"
 msgstr "DPM++ 3M SDE GPU"
 
-#: src/teikr/globals.py:496
+#: src/teikr/globals.py:507
 msgid "DDIM"
 msgstr "DDIM"
 
-#: src/teikr/globals.py:497
+#: src/teikr/globals.py:508
 msgid "DDPM"
 msgstr "DDPM"
 
-#: src/teikr/globals.py:498
+#: src/teikr/globals.py:509
 msgid "LCM"
 msgstr "LCM"
 
-#: src/teikr/globals.py:546
+#: src/teikr/globals.py:557
 msgid "Normal"
 msgstr "Normal"
 
-#: src/teikr/globals.py:547
+#: src/teikr/globals.py:558
 msgid "Karras"
 msgstr "Karras"
 
-#: src/teikr/globals.py:548
+#: src/teikr/globals.py:559
 msgid "Simple"
 msgstr "Einfach"
 
-#: src/teikr/globals.py:549
+#: src/teikr/globals.py:560
 msgid "Exponential"
 msgstr "Exponentiell"
 
-#: src/teikr/globals.py:550
+#: src/teikr/globals.py:561
 msgid "SGM Uniform"
 msgstr "SGM-Uniform"
 
-#: src/teikr/globals.py:551
+#: src/teikr/globals.py:562
 msgid "DDIM Uniform"
 msgstr "DDIM-Uniform"
 
-#: src/teikr/globals.py:674
+#: src/teikr/globals.py:685
 msgid "SD 1.5"
 msgstr "SD 1.5"
 
-#: src/teikr/globals.py:675
+#: src/teikr/globals.py:686
 msgid "SDXL"
 msgstr "SDXL"
 
-#: src/teikr/globals.py:676
+#: src/teikr/globals.py:687
 msgid "Illustrious"
 msgstr "Illustrious"
 
-#: src/teikr/globals.py:678
+#: src/teikr/globals.py:689
 msgid "Flux"
 msgstr "Flux"
 
-#: src/teikr/globals.py:679
+#: src/teikr/globals.py:690
 msgid "Flux.2 Klein 9B"
 msgstr "Flux.2 Klein 9B"
 
-#: src/teikr/globals.py:680
+#: src/teikr/globals.py:691
 msgid "Flux.2 Klein 4B"
 msgstr "Flux.2 Klein 4B"
 
-#: src/teikr/globals.py:681
+#: src/teikr/globals.py:692
 msgid "Flux.3"
 msgstr "Flux.3"
 
-#: src/teikr/globals.py:682
+#: src/teikr/globals.py:693
 msgid "Krea 2"
 msgstr "Krea 2"
 
-#: src/teikr/globals.py:683
+#: src/teikr/globals.py:694
 msgid "MiniMax H3"
 msgstr "MiniMax H3"
 
-#: src/teikr/globals.py:684
+#: src/teikr/globals.py:695
 msgid "Chroma"
 msgstr "Chroma"
 
-#: src/teikr/globals.py:685
+#: src/teikr/globals.py:696
 msgid "ZImageTurbo"
 msgstr "ZImageTurbo"
 
-#: src/teikr/globals.py:686
+#: src/teikr/globals.py:697
 msgid "Qwen"
 msgstr "Qwen"
 
-#: src/teikr/globals.py:687 src/teikr/ui/models/models_window.py:633
+#: src/teikr/globals.py:698 src/teikr/ui/models/models_window.py:633
 msgid "Unknown"
 msgstr "Unbekannt"
 
-#: src/teikr/globals.py:713
+#: src/teikr/globals.py:724
 msgid "1536"
 msgstr "1536"
 
-#: src/teikr/globals.py:714
+#: src/teikr/globals.py:725
 msgid "1328"
 msgstr "1328"
 
-#: src/teikr/globals.py:715
+#: src/teikr/globals.py:726
 msgid "1024"
 msgstr "1024"
 
-#: src/teikr/globals.py:716
+#: src/teikr/globals.py:727
 msgid "768"
 msgstr "768"
 
-#: src/teikr/globals.py:717
+#: src/teikr/globals.py:728
 msgid "512"
 msgstr "512"
 
-#: src/teikr/globals.py:757
+#: src/teikr/globals.py:768
 msgid "Open Application"
 msgstr "Anwendung öffnen"
 
-#: src/teikr/globals.py:758
+#: src/teikr/globals.py:769
 msgid "NSFW/NSFL Prompt Modes"
 msgstr "NSFW/NSFL Aufforderungsmodi"
 
-#: src/teikr/globals.py:759
+#: src/teikr/globals.py:770
 msgid "Take Prompt Mode (unfiltered image prompts)"
 msgstr "Modus Aufforderung sübernehmen (ungefilterte Bildaufforderungen)"
 
-#: src/teikr/globals.py:760
+#: src/teikr/globals.py:771
 msgid "Edit Blacklist"
 msgstr "Sperrliste bearbeiten"
 
-#: src/teikr/globals.py:761
+#: src/teikr/globals.py:772
 msgid "Reveal Blacklist Concepts"
 msgstr "Konzepte für die Sperrliste aufdecken"
 
-#: src/teikr/globals.py:762
+#: src/teikr/globals.py:773
 msgid "Edit Schedules"
 msgstr "Zeitpläne bearbeiten"
 
-#: src/teikr/globals.py:763
+#: src/teikr/globals.py:774
 msgid "Edit Timed Schedules"
 msgstr "Zeitpläne bearbeiten"
 
-#: src/teikr/globals.py:764
+#: src/teikr/globals.py:775
 msgid "Edit Expansions"
 msgstr "Erweiterungen bearbeiten"
 
-#: src/teikr/globals.py:765
+#: src/teikr/globals.py:776
 msgid "Edit Presets"
 msgstr "Voreinstellungen bearbeiten"
 
-#: src/teikr/globals.py:766 src/teikr/ui/app_window/sidebar_panel.py:462
+#: src/teikr/globals.py:777 src/teikr/ui/app_window/sidebar_panel.py:462
 msgid "Edit Concepts"
 msgstr "Konzept bearbeiten"
 
-#: src/teikr/globals.py:767
+#: src/teikr/globals.py:778
 msgid "Access Password Administration"
 msgstr "Zugang Kennwortverwaltung"
+
+#: src/teikr/generators/base.py:353
+msgid "[[~...]] choice sets are resolved at random for this run: {0}"
+msgstr ""
+"[[~...]] Auswahlmengen werden für diesen Durchlauf zufällig festgelegt: {0}"
+
+#: src/teikr/generators/base.py:821
+msgid ""
+"Skipped redo of {0}: no prompt text found to check against the blacklist"
+msgstr ""
+"Wiederholung von {0} übersprungen: Es wurde kein Eingabeaufforderungstext "
+"gefunden, der mit der Sperrliste abgeglichen werden könnte"
 
 #: src/teikr/image_to_prompt/providers/captioner_provider.py:61
 msgid ""
@@ -623,11 +642,15 @@ msgstr ""
 "\n"
 "Bitte versuchen Sie es erneut mit einem anderen Modell."
 
-#: src/teikr/presets/presets_state.py:185
+#: src/teikr/persistence/cache_controller.py:259
+msgid "Failed to serialize the running run: {0}"
+msgstr "Die Serialisierung des laufenden Durchlaufs ist fehlgeschlagen: {0}"
+
+#: src/teikr/presets/presets_state.py:211
 msgid "New Preset (ERROR no presets found)"
 msgstr "Neue Voreinstellung (keine Voreinstellungen gefunden)"
 
-#: src/teikr/presets/presets_state.py:191
+#: src/teikr/presets/presets_state.py:217
 msgid "Not enough presets found."
 msgstr "Nicht genügend Voreinstellungen gefunden."
 
@@ -672,14 +695,28 @@ msgstr "Geplante Abschaltung: {}"
 msgid "Matched blacklist items: {0}"
 msgstr "Übereinstimmende Sperrliste-Einträge: {0}"
 
-#: src/teikr/prompts/blacklist.py:742 tests/unit/test_blacklist_replace_mode.py:141
+#: src/teikr/prompts/blacklist.py:742
+#: tests/unit/test_blacklist_replace_mode.py:141
 msgid "One or more tags were removed due to blacklist failure."
 msgstr ""
 "Ein oder mehrere Stichwörter wurden wegen eines Blacklist‑Fehlers entfernt."
 
+#: src/teikr/prompts/blacklist.py:751
+#: tests/unit/test_blacklist_replace_mode.py:138
+msgid "Blacklisted words in one or more tags were replaced with random words."
+msgstr ""
+"Wörter, die in einem oder mehreren Tags auf der Sperrliste standen, wurden "
+"durch zufällige Wörter ersetzt."
+
 #: src/teikr/prompts/blacklist.py:965
 msgid "Filtering concepts for blacklist: "
 msgstr "Filter-Konzepte für die Sperrliste: "
+
+#: src/teikr/prompts/blacklist.py:1111
+msgid "Could not load the dictionary for blacklist replacement: {0}"
+msgstr ""
+"Das Wörterbuch für die Ersetzung von Einträgen auf der Sperrliste konnte "
+"nicht geladen werden: {0}"
 
 #: src/teikr/prompts/concepts.py:1359
 msgid "{0} -> blacklisted"
@@ -690,9 +727,61 @@ msgid "Blacklist validation failed on extracted image prompt"
 msgstr ""
 "Sperrliste-Validierung für extrahierten Bildaufforderung fehlgeschlagen"
 
+#: src/teikr/prompts/prompter.py:565
+msgid "Replaced blacklisted words in extracted prompt: {0}"
+msgstr ""
+"Wörter auf der Sperrliste in der extrahierter Aufforderung ersetzt: {0}"
+
+#: src/teikr/prompts/prompter.py:567
+msgid "Removed blacklisted tags from extracted prompt: {0}"
+msgstr ""
+"Aus der extrahierten Eingabeaufforderung wurden die auf der Sperrliste "
+"stehenden Tags entfernt: {0}"
+
 #: src/teikr/prompts/prompter.py:578
 msgid "Extracted prompt too similar to blocked concept \"{0}\" ({1:.0%})"
 msgstr "Extrahierte Eingabe zu ähnlich zum gesperrten Konzept „{0}“ ({1:.0%})"
+
+#: src/teikr/prompts/reference_similarity.py:163
+msgid "Reference similarity: using the {0} backend"
+msgstr "Referenzähnlichkeit: Verwendung des {0}-Unterbau"
+
+#: src/teikr/prompts/reference_similarity.py:167
+msgid ""
+"Reference similarity is unavailable, so [[~...]] choice sets are resolved at"
+" random: {0}"
+msgstr ""
+"Da keine Referenzähnlichkeit vorliegt, werden die Auswahlmengen [[~...]] "
+"zufällig aufgelöst: {0}"
+
+#: src/teikr/prompts/reference_similarity.py:182
+msgid "reference_similarity_model is not set"
+msgstr "`reference_similarity_model` ist nicht festgelegt"
+
+#: src/teikr/prompts/reference_similarity.py:205
+#: src/teikr/prompts/reference_similarity.py:223
+msgid "Reference similarity: cannot read image {0}: {1}"
+msgstr "Referenzähnlichkeit: Bild {0} kann nicht gelesen werden: {1}"
+
+#: src/teikr/prompts/similarity_choices.py:109
+msgid ""
+"A range cannot be chosen by image similarity, so it is resolved at random: "
+"{0}"
+msgstr ""
+"Ein Bereich kann nicht anhand der Bildähnlichkeit ausgewählt werden, daher "
+"wird er zufällig festgelegt: {0}"
+
+#: src/teikr/prompts/similarity_choices.py:169
+msgid "the reference image could not be scored"
+msgstr "Das Referenzbild konnte nicht bewertet werden"
+
+#: src/teikr/prompts/similarity_choices.py:171
+msgid "no similarity model is available"
+msgstr "Es ist kein Ähnlichkeitsmodell verfügbar"
+
+#: src/teikr/prompts/similarity_choices.py:173
+msgid "there is no reference image"
+msgstr "Es gibt kein Referenzbild"
 
 #: src/teikr/runs/gen_config.py:158
 msgid ""
@@ -714,9 +803,7 @@ msgstr "Sie verwenden das LANGWEILIGE Konzept {0} im Prompt."
 msgid ""
 "The renoiser workflow creates images that are fairly bright, but no dark "
 "keywords detected."
-msgstr ""
-"Der Renoiser‑Workflow erzeugt Bilder, die ziemlich hell sind, aber keine "
-"dunklen Schlüsselwörter wurden erkannt."
+msgstr "Der Renoiser‑Arbeitsablauf erzeugt Bilder, die ziemlich hell sind, aber keine dunklen Schlüsselwörter wurden erkannt."
 
 #: src/teikr/runs/gen_config.py:170
 msgid ""
@@ -724,20 +811,16 @@ msgid ""
 "seed variation has minimal effect on renoiser output, this will result in "
 "effectively duplicate entries for the same control net image. Each "
 "resolution will produce nearly identical results."
-msgstr ""
-"WARNUNG: Der Renoiser-Workflow ist mit {0} Auflösungen konfiguriert. Da die "
-"Saatvarierung nur minimale Auswirkungen auf das Renoiser-Ergebnis hat, führt"
-" dies zu praktisch doppelten Einträgen für dasselbe Control‑Net‑Bild. Jede "
-"Auflösung erzeugt nahezu identische Ergebnisse."
+msgstr "WARNUNG: Der Renoiser-Arbeitsablauf ist mit {0} Auflösungen konfiguriert. Da die Saatvarierung nur minimale Auswirkungen auf das Renoiser-Ergebnis hat, führt dies zu praktisch doppelten Einträgen für dasselbe Control‑Net‑Bild. Jede Auflösung erzeugt nahezu identische Ergebnisse."
 
-#: src/teikr/runs/gen_config.py:175 src/teikr/runs/run_controller.py:554
-#: src/teikr/runs/run_controller.py:604
+#: src/teikr/runs/gen_config.py:175 src/teikr/runs/run_controller.py:563
+#: src/teikr/runs/run_controller.py:613
 msgid "Confirm Run"
 msgstr "Lauf bestätigen"
 
 #: src/teikr/runs/gen_config.py:179
 msgid "Confirm (y/n): "
-msgstr "Bestätigen (j/n): "
+msgstr "Bestätigen (y/n): "
 
 #: src/teikr/runs/job_queue.py:63
 msgid " (Pending runs: {0})"
@@ -777,28 +860,27 @@ msgstr ""
 
 #: src/teikr/runs/run_config.py:273
 msgid "Workflow '{0}' requires an IP adapter to be specified."
-msgstr "Workflow „{0}“ erfordert die Angabe eines IP-Adapters."
+msgstr "Arbeitsablauf „{0}“ erfordert die Angabe eines IP-Adapters."
 
 #: src/teikr/runs/run_config.py:277
 msgid "Workflow '{0}' requires a control net to be specified."
-msgstr "Workflow '{0}' erfordert die Angabe eines Control Nets."
+msgstr "Arbeitsablauf „{0}“ erfordert die Angabe eines Control Nets."
 
 #: src/teikr/runs/run_config.py:282
 msgid ""
 "WARNING: Multiple resolutions in renoiser workflow will produce nearly "
 "identical results (duplicates)."
-msgstr ""
-"WARNUNG: Mehrere Auflösungen im Renoiser-Workflow führen zu nahezu "
-"identischen Ergebnissen (Duplikaten)."
+msgstr "WARNUNG: Mehrere Auflösungen im Renoiser-Arbeitsablauf führen zu nahezu identischen Ergebnissen (Duplikaten)."
+
+#: src/teikr/runs/run_controller.py:289 src/teikr/runs/run_controller.py:297
+#: src/teikr/runs/run_controller.py:301
+#: src/teikr/ui/app_window/sidebar_panel.py:857
+msgid "Invalid Prompt Tags"
+msgstr "Ungültige Eingabeaufforderung Stichwörter"
 
 #: src/teikr/runs/run_controller.py:293
 msgid "Blacklist validation failed."
 msgstr "Sperrliste‑Validierung fehlgeschlagen."
-
-#: src/teikr/runs/run_controller.py:289 src/teikr/runs/run_controller.py:297
-#: src/teikr/runs/run_controller.py:301 src/teikr/ui/app_window/sidebar_panel.py:857
-msgid "Invalid Prompt Tags"
-msgstr "Ungültige Eingabeaufforderung Stichwörter"
 
 #: src/teikr/runs/run_controller.py:301
 msgid "Blacklist validation failed!"
@@ -812,22 +894,37 @@ msgstr "Die Eingabe ähnelt zu sehr dem gesperrten Konzept „{0}“ ({1:.0%})"
 msgid "Similarity Check Failed"
 msgstr "Ähnlichkeitsprüfung fehlgeschlagen"
 
-#: src/teikr/runs/run_controller.py:471 src/teikr/runs/run_controller.py:631
-#: tests/integration/test_run_dispatch.py:325
-msgid "Run Error"
-msgstr "Ausführungsfehler"
-
-#: src/teikr/runs/run_controller.py:400 src/teikr/runs/run_controller.py:515
-#: src/teikr/ui/runs/runs_window.py:219 tests/unit/test_failure_streak.py:160
+#: src/teikr/runs/run_controller.py:403 src/teikr/runs/run_controller.py:524
+#: src/teikr/ui/runs/runs_window.py:219 tests/unit/test_failure_streak.py:171
 msgid "Resume Queue"
 msgstr "Warteschlange fortsetzen"
 
-#: src/teikr/runs/run_controller.py:515 src/teikr/ui/app_window/sidebar_panel.py:133
+#: src/teikr/runs/run_controller.py:405
+msgid ""
+"{0} generations failed in a row, so the queue was paused with {1} runs still waiting. Resume it once the backend works again.\n"
+"\n"
+"Last error: {2}"
+msgstr ""
+"{0} Generationen sind nacheinander fehlgeschlagen, sodass die Warteschlange angehalten wurde, während noch {1} Läufe ausstehen. Setzen Sie den Vorgang fort, sobald das Backend wieder funktioniert.\n"
+"\n"
+"Letzter Fehler: {2}"
+
+#: src/teikr/runs/run_controller.py:415 tests/unit/test_failure_streak.py:148
+msgid "Queue Paused"
+msgstr "Warteschlange angehalten"
+
+#: src/teikr/runs/run_controller.py:480 src/teikr/runs/run_controller.py:640
+#: tests/integration/test_run_dispatch.py:326
+msgid "Run Error"
+msgstr "Ausführungsfehler"
+
+#: src/teikr/runs/run_controller.py:524
+#: src/teikr/ui/app_window/sidebar_panel.py:133
 #: src/teikr/ui/runs/runs_window.py:215
 msgid "Pause Queue"
 msgstr "Warteschlange pausieren"
 
-#: src/teikr/runs/run_controller.py:555
+#: src/teikr/runs/run_controller.py:564
 msgid ""
 "Starting a new run will cancel the current preset schedule. Are you sure you"
 " want to proceed?"
@@ -835,32 +932,32 @@ msgstr ""
 "Wenn Sie einen neuen Lauf starten, wird der aktuelle voreingestellte "
 "Zeitplan gelöscht. Sind Sie sicher, dass Sie fortfahren möchten?"
 
-#: src/teikr/runs/run_controller.py:594
+#: src/teikr/runs/run_controller.py:603
 msgid "Blacklist Validation Error"
 msgstr "Blacklist‑Validierungsfehler"
 
-#: src/teikr/runs/run_controller.py:600 src/teikr/runs/run_controller.py:627
-#: src/teikr/runs/run_controller.py:689
+#: src/teikr/runs/run_controller.py:609 src/teikr/runs/run_controller.py:636
+#: src/teikr/runs/run_controller.py:698
 msgid "No models found"
 msgstr "Keine Modelle gefunden"
 
-#: src/teikr/runs/run_controller.py:605
+#: src/teikr/runs/run_controller.py:614
 msgid "Are you sure you want to proceed?"
 msgstr "Sind Sie sicher, dass Sie fortfahren wollen?"
 
-#: src/teikr/runs/run_controller.py:617
+#: src/teikr/runs/run_controller.py:626
 msgid "Setting up run..."
 msgstr "Ausführen einrichten..."
 
-#: src/teikr/runs/run_controller.py:631
+#: src/teikr/runs/run_controller.py:640
 msgid "Could not estimate the run."
 msgstr "Laufzeit konnte nicht geschätzt werden."
 
-#: src/teikr/runs/run_controller.py:643
+#: src/teikr/runs/run_controller.py:652
 msgid "Long Running Job Confirmation"
 msgstr "Bestätigung eines lang laufenden Auftrags"
 
-#: src/teikr/runs/run_controller.py:644
+#: src/teikr/runs/run_controller.py:653
 msgid ""
 "The estimated time for this run is {0}, which exceeds the threshold of {1}.\n"
 "\n"
@@ -874,31 +971,32 @@ msgstr ""
 "\n"
 "Sind Sie sicher, dass Sie forschreiten möchten?"
 
-#: src/teikr/runs/run_controller.py:906 tests/integration/test_run_dispatch.py:376
+#: src/teikr/runs/run_controller.py:915
+#: tests/integration/test_run_dispatch.py:393
 msgid "Preset Schedule Error"
 msgstr "Fehler beim voreingestellten Zeitplan"
 
-#: src/teikr/runs/run_controller.py:964
+#: src/teikr/runs/run_controller.py:973
 msgid " (unlimited)"
 msgstr " (unbegrenzt)"
 
-#: src/teikr/runs/run_controller.py:978
+#: src/teikr/runs/run_controller.py:987
 msgid "Batch: {0}/{1}"
 msgstr "Charge: {0}/{1}"
 
-#: src/teikr/runs/run_controller.py:985
+#: src/teikr/runs/run_controller.py:994
 msgid "Adapter: {0}/{1}"
 msgstr "Adapter: {0}/{1}"
 
-#: src/teikr/runs/run_controller.py:989
+#: src/teikr/runs/run_controller.py:998
 msgid "Remaining: {0} adapters"
 msgstr "Verbleibend: {0} Adapter"
 
-#: src/teikr/runs/run_controller.py:998
+#: src/teikr/runs/run_controller.py:1007
 msgid "{0} remaining adapters"
 msgstr "{0} verbleibende Adapter"
 
-#: src/teikr/runs/run_controller.py:1021
+#: src/teikr/runs/run_controller.py:1030
 msgid "{0} pending generations"
 msgstr "{0} ausstehende Generationen"
 
@@ -918,7 +1016,8 @@ msgstr "{0}m"
 msgid "{0}s"
 msgstr "{0}s"
 
-#: src/teikr/ui/app_window/sidebar_panel.py:439 src/teikr/ui/config_window.py:33
+#: src/teikr/ui/app_window/sidebar_panel.py:439
+#: src/teikr/ui/config_window.py:33
 msgid "Config"
 msgstr "Konfiguration"
 
@@ -954,75 +1053,75 @@ msgstr "InvokeAI URL"
 msgid "Fooocus URL"
 msgstr "Fooocus URL"
 
-#: src/teikr/ui/config_window.py:87
+#: src/teikr/ui/config_window.py:100
 msgid "Save Paths"
 msgstr "Speicherpfade"
 
-#: src/teikr/ui/config_window.py:89
+#: src/teikr/ui/config_window.py:102
 msgid "SD WebUI Save Path"
 msgstr "Speicherpfad der SD-WebUI"
 
-#: src/teikr/ui/config_window.py:92
+#: src/teikr/ui/config_window.py:105
 msgid "Forge Save Path"
 msgstr "Speicherpfad für Forge"
 
-#: src/teikr/ui/config_window.py:95
+#: src/teikr/ui/config_window.py:108
 msgid "SDNext Save Path"
 msgstr "Speicherpfad für SDNext"
 
-#: src/teikr/ui/config_window.py:98
+#: src/teikr/ui/config_window.py:111
 msgid "SwarmUI Save Path"
 msgstr "Speicherpfad für SwarmUI"
 
-#: src/teikr/ui/config_window.py:101
+#: src/teikr/ui/config_window.py:114
 msgid "InvokeAI Save Path"
 msgstr "Speicherpfad für InvokeAI"
 
-#: src/teikr/ui/config_window.py:104
+#: src/teikr/ui/config_window.py:117
 msgid "Fooocus Save Path"
 msgstr "Speicherpfad für Fooocus"
 
-#: src/teikr/ui/config_window.py:108
+#: src/teikr/ui/config_window.py:121
 msgid "Directories"
 msgstr "Verzeichnisse"
 
-#: src/teikr/ui/config_window.py:110
+#: src/teikr/ui/config_window.py:123
 msgid "Models Directory"
 msgstr "Modellverzeichnis"
 
-#: src/teikr/ui/config_window.py:113
+#: src/teikr/ui/config_window.py:126
 msgid "Image Output Directory"
 msgstr "Ausgabeverzeichnis für Bilder"
 
-#: src/teikr/ui/config_window.py:116
+#: src/teikr/ui/config_window.py:129
 msgid "Image Temps Directory"
 msgstr "Temporäres Bildverzeichnis"
 
-#: src/teikr/ui/config_window.py:119
+#: src/teikr/ui/config_window.py:132
 msgid "IPAdapter Directory"
 msgstr "IPAdapter-Verzeichnis"
 
-#: src/teikr/ui/config_window.py:122
+#: src/teikr/ui/config_window.py:135
 msgid "ComfyUI Location"
 msgstr "ComfyUI-Speicherort"
 
-#: src/teikr/ui/config_window.py:125
+#: src/teikr/ui/config_window.py:138
 msgid "SD WebUI Location"
 msgstr "SD WebUI Speicherort"
 
-#: src/teikr/ui/config_window.py:128
+#: src/teikr/ui/config_window.py:141
 msgid "SD Prompt Reader Location"
 msgstr "SD Prompt Reader Speicherort"
 
-#: src/teikr/ui/config_window.py:131
+#: src/teikr/ui/config_window.py:144
 msgid "Image Searcher Directory 2"
 msgstr "Bildsucher-Verzeichnis 2"
 
-#: src/teikr/ui/config_window.py:135
+#: src/teikr/ui/config_window.py:148
 msgid "Start Commands"
 msgstr "Startbefehle"
 
-#: src/teikr/ui/config_window.py:137
+#: src/teikr/ui/config_window.py:150
 msgid ""
 "Blank leaves that software unstarted. The command runs in its location "
 "folder."
@@ -1030,143 +1129,164 @@ msgstr ""
 "Leere Blätter verhindern, dass die Software gestartet wird. Der Befehl wird "
 "im jeweiligen Ordner ausgeführt."
 
-#: src/teikr/ui/config_window.py:146
+#: src/teikr/ui/config_window.py:159
 msgid "ComfyUI Start Command"
 msgstr "ComfyUI‑Startbefehl"
 
-#: src/teikr/ui/config_window.py:147
+#: src/teikr/ui/config_window.py:160
 msgid "SD WebUI Start Command"
 msgstr "SD WebUI Startbefehl"
 
-#: src/teikr/ui/config_window.py:148
+#: src/teikr/ui/config_window.py:161
 msgid "Forge Start Command"
 msgstr "Forge-Startbefehl"
 
-#: src/teikr/ui/config_window.py:149
+#: src/teikr/ui/config_window.py:162
 msgid "SDNext Start Command"
 msgstr "SDNext Startbefehl"
 
-#: src/teikr/ui/config_window.py:150
+#: src/teikr/ui/config_window.py:163
 msgid "SwarmUI Start Command"
 msgstr "SwarmUI-Startbefehl"
 
-#: src/teikr/ui/config_window.py:151
+#: src/teikr/ui/config_window.py:164
 msgid "InvokeAI Start Command"
 msgstr "InvokeAI-Startbefehl"
 
-#: src/teikr/ui/config_window.py:152
+#: src/teikr/ui/config_window.py:165
 msgid "Fooocus Start Command"
 msgstr "Fooocus-Startbefehl"
 
-#: src/teikr/ui/config_window.py:163
+#: src/teikr/ui/config_window.py:176
 msgid "UI"
 msgstr "Benutzeroberfläche"
 
-#: src/teikr/ui/config_window.py:165
+#: src/teikr/ui/config_window.py:178
 msgid "Foreground Color"
 msgstr "Vordergrundfarbe"
 
-#: src/teikr/ui/config_window.py:168
+#: src/teikr/ui/config_window.py:181
 msgid "Background Color"
 msgstr "Hintergrundfarbe"
 
-#: src/teikr/ui/config_window.py:171
+#: src/teikr/ui/config_window.py:184
 msgid "UI Scale Factor"
 msgstr "UI-Skalierungsfaktor"
 
-#: src/teikr/ui/config_window.py:174
+#: src/teikr/ui/config_window.py:187
 msgid "Locale"
 msgstr "Ländereinstellung"
 
-#: src/teikr/ui/config_window.py:178
+#: src/teikr/ui/config_window.py:191
 msgid "Behavior"
 msgstr "Verhalten"
 
-#: src/teikr/ui/config_window.py:180
+#: src/teikr/ui/config_window.py:193
 msgid "Blacklist Prevents Execution"
 msgstr "Die Sperrliste verhindert die Ausführung"
 
-#: src/teikr/ui/config_window.py:183
+#: src/teikr/ui/config_window.py:196
 msgid "Purge Blacklisted Prompts from History"
 msgstr "Einträge auf der Sperrliste aus dem Verlauf löschen"
 
-#: src/teikr/ui/config_window.py:186
+#: src/teikr/ui/config_window.py:199
 msgid "Save Last Prompt"
 msgstr "Letzte Eingabe speichern"
 
-#: src/teikr/ui/config_window.py:189
+#: src/teikr/ui/config_window.py:202
 msgid "Delay After Single Run"
 msgstr "Verzögerung nach einem einzelnen Durchlauf"
 
-#: src/teikr/ui/config_window.py:192
+#: src/teikr/ui/config_window.py:205
 msgid "Force Delay"
 msgstr "Verzögerung erzwingen"
 
-#: src/teikr/ui/config_window.py:195
+#: src/teikr/ui/config_window.py:208
 msgid "Debug Mode"
 msgstr "Debug-Modus"
 
-#: src/teikr/ui/config_window.py:198
+#: src/teikr/ui/config_window.py:211
 msgid "Encrypt Log File"
 msgstr "Logdatei verschlüsseln"
 
-#: src/teikr/ui/config_window.py:201
+#: src/teikr/ui/config_window.py:214
 msgid "Print Settings on Start"
 msgstr "Druckeinstellungen beim Anfang"
 
-#: src/teikr/ui/config_window.py:204
+#: src/teikr/ui/config_window.py:217
 msgid "Max Executor Threads"
 msgstr "Max Ablauffaden"
 
-#: src/teikr/ui/config_window.py:208
+#: src/teikr/ui/config_window.py:220
+msgid "Pause Queue After Failures in a Row (0 = never)"
+msgstr "Warteschlange nach Fehlschlägen in Folge pausieren (0 = nie)"
+
+#: src/teikr/ui/config_window.py:225
 msgid "Server"
 msgstr "Server"
 
-#: src/teikr/ui/config_window.py:210
+#: src/teikr/ui/config_window.py:227
 msgid "Server Host"
 msgstr "Server-Host"
 
-#: src/teikr/ui/config_window.py:213
+#: src/teikr/ui/config_window.py:230
 msgid "Server Port"
 msgstr "Serveranschluss"
 
-#: src/teikr/ui/config_window.py:216
+#: src/teikr/ui/config_window.py:233
 msgid "Server Password"
 msgstr "Serverkennwort"
 
-#: src/teikr/ui/config_window.py:220
+#: src/teikr/ui/config_window.py:237
 msgid "Dictionary Override"
 msgstr "Überschreiben des Wörterbuchs"
 
-#: src/teikr/ui/config_window.py:222
+#: src/teikr/ui/config_window.py:239
 msgid "Override Dictionary Path"
 msgstr "Wörterbuchpfad überschreiben"
 
-#: src/teikr/ui/config_window.py:225
+#: src/teikr/ui/config_window.py:242
 msgid "Append to Default Dictionary"
 msgstr "Zum Standardwörterbuch hinzufügen"
 
-#: src/teikr/ui/config_window.py:228
+#: src/teikr/ui/config_window.py:245
 msgid "Use Urban Dictionary Corpus in NSFW Modes"
 msgstr "Urban Dictionary‑Korpus in NSFW‑Modi verwenden"
 
-#: src/teikr/ui/config_window.py:232 src/teikr/ui/prompts/blacklist_window.py:184
+#: src/teikr/ui/config_window.py:249
+#: src/teikr/ui/prompts/blacklist_window.py:184
 msgid "Similarity Check"
 msgstr "Ähnlichkeitsprüfung"
 
-#: src/teikr/ui/config_window.py:234
+#: src/teikr/ui/config_window.py:251
 msgid "CLIP Model Path"
 msgstr "CLIP-Modellpfad"
 
-#: src/teikr/ui/config_window.py:268
+#: src/teikr/ui/config_window.py:256
+msgid "Reference Image Similarity"
+msgstr "Ähnlichkeit von Referenzbildern"
+
+#: src/teikr/ui/config_window.py:258
+msgid "Image-Text Model (Hugging Face ID, Folder or .pt File)"
+msgstr "Bild-Text-Modell (Hugging Face ID, Ordner oder .pt-Datei)"
+
+#: src/teikr/ui/config_window.py:262
+msgid "Option Template ({0} is the Option)"
+msgstr "Optionsvorlage ({0} ist die Option)"
+
+#: src/teikr/ui/config_window.py:266
+msgid "Device (cpu, cuda or auto)"
+msgstr "Gerät (CPU, CUDA oder Auto)"
+
+#: src/teikr/ui/config_window.py:285
 msgid "Save Config"
 msgstr "Konfiguration speichern"
 
-#: src/teikr/ui/config_window.py:371
+#: src/teikr/ui/config_window.py:406
 msgid "Save Failed"
 msgstr "Speichern fehlgeschlagen"
 
-#: src/teikr/ui/config_window.py:372
+#: src/teikr/ui/config_window.py:407
 msgid ""
 "Could not write config file:\n"
 "\n"
@@ -1174,11 +1294,11 @@ msgstr ""
 "Die Konfigurationsdatei konnte nicht geschrieben werden:\n"
 "\n"
 
-#: src/teikr/ui/config_window.py:379
+#: src/teikr/ui/config_window.py:388 src/teikr/ui/config_window.py:414
 msgid "Config Validation Error"
 msgstr "Fehler bei der Konfigurationsüberprüfung"
 
-#: src/teikr/ui/config_window.py:380
+#: src/teikr/ui/config_window.py:415
 msgid ""
 "Fix these fields before saving:\n"
 "\n"
@@ -1186,11 +1306,11 @@ msgstr ""
 "Bitte korrigieren Sie diese Felder, bevor Sie speichern:\n"
 "\n"
 
-#: src/teikr/ui/config_window.py:391
+#: src/teikr/ui/config_window.py:426
 msgid "Config Saved"
 msgstr "Konfiguration gespeichert"
 
-#: src/teikr/ui/config_window.py:392
+#: src/teikr/ui/config_window.py:427
 msgid ""
 "Settings saved successfully.\n"
 "\n"
@@ -1220,11 +1340,13 @@ msgstr "{0} ist bereit"
 msgid "{0} is still starting"
 msgstr "{0} wird noch gestartet"
 
-#: src/teikr/ui/app_window/app_window.py:970 src/teikr/ui/app_window/app_window.py:978
+#: src/teikr/ui/app_window/app_window.py:970
+#: src/teikr/ui/app_window/app_window.py:978
 msgid "Could not start {0}"
 msgstr "Konnte {0} nicht starten"
 
-#: src/teikr/ui/app_window/app_window.py:1026 src/teikr/ui/app_window/app_window.py:1041
+#: src/teikr/ui/app_window/app_window.py:1026
+#: src/teikr/ui/app_window/app_window.py:1041
 msgid "Updating history for blacklist changes — please wait…"
 msgstr "Aktualisierung der Historie für Sperrliste-Anderungen — warte bitte…"
 
@@ -1249,9 +1371,12 @@ msgstr "Möchten Sie die Anwendung beenden?"
 #: src/teikr/ui/app_window/notification_controller.py:240
 #: src/teikr/ui/auth/app_startup_auth.py:125
 #: src/teikr/ui/auth/password_admin_window.py:128
-#: src/teikr/ui/auth/password_admin_window.py:534 src/teikr/ui/auth/password_dialog.py:306
-#: src/teikr/ui/models/models_window.py:538 src/teikr/ui/models/models_window.py:672
-#: src/teikr/ui/models/models_window.py:679 src/teikr/ui/models/models_window.py:681
+#: src/teikr/ui/auth/password_admin_window.py:534
+#: src/teikr/ui/auth/password_dialog.py:306
+#: src/teikr/ui/models/models_window.py:538
+#: src/teikr/ui/models/models_window.py:672
+#: src/teikr/ui/models/models_window.py:679
+#: src/teikr/ui/models/models_window.py:681
 #: src/teikr/ui/prompts/blacklist_modify_window.py:203
 #: src/teikr/ui/prompts/blacklist_modify_window.py:210
 #: src/teikr/ui/prompts/blacklist_preview_window.py:223
@@ -1263,13 +1388,14 @@ msgstr "Fehler"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:113
 msgid "Run SD Workflows"
-msgstr "SD-Workflows ausführen"
+msgstr "SD-Arbeitsabläufe ausführen"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:119
 msgid "Run Workflows"
 msgstr "Arbeitsabläufen ausführen"
 
-#: src/teikr/ui/app_window/sidebar_panel.py:122 src/teikr/ui/runs/runs_window.py:113
+#: src/teikr/ui/app_window/sidebar_panel.py:122
+#: src/teikr/ui/runs/runs_window.py:113
 msgid "Runs"
 msgstr "Läufe"
 
@@ -1281,7 +1407,8 @@ msgstr "Warteschlange und Ausführungsverlauf anzeigen"
 msgid "Cancel Run"
 msgstr "Lauf abbrechen"
 
-#: src/teikr/ui/app_window/sidebar_panel.py:134 src/teikr/ui/runs/runs_window.py:216
+#: src/teikr/ui/app_window/sidebar_panel.py:134
+#: src/teikr/ui/runs/runs_window.py:216
 msgid "Pause after the current job completes"
 msgstr "Pause nach Abschluss des aktuellen Auftrags"
 
@@ -1289,8 +1416,9 @@ msgstr "Pause nach Abschluss des aktuellen Auftrags"
 msgid "Software"
 msgstr "Programmausstattung"
 
-#: src/teikr/ui/app_window/sidebar_panel.py:173 src/teikr/ui/runs/runs_window.py:157
-#: src/teikr/ui/runs/runs_window.py:166 src/teikr/ui/runs/runs_window.py:442
+#: src/teikr/ui/app_window/sidebar_panel.py:173
+#: src/teikr/ui/runs/runs_window.py:157 src/teikr/ui/runs/runs_window.py:166
+#: src/teikr/ui/runs/runs_window.py:442
 msgid "Workflow"
 msgstr "Arbeitsabläufe"
 
@@ -1324,7 +1452,8 @@ msgid "Model Tags"
 msgstr "Modell-Stichwörter"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:218
-#: src/teikr/ui/app_window/sidebar_panel.py:244 src/teikr/ui/models/models_window.py:64
+#: src/teikr/ui/app_window/sidebar_panel.py:244
+#: src/teikr/ui/models/models_window.py:64
 msgid "Models"
 msgstr "Modelle"
 
@@ -1367,9 +1496,10 @@ msgstr "Dateien IPAdapter"
 msgid "Default IPAdapter Strength"
 msgstr "Standard-IPAdapter-Stärke"
 
-#: src/teikr/ui/app_window/sidebar_panel.py:316 src/teikr/ui/runs/runs_window.py:192
+#: src/teikr/ui/app_window/sidebar_panel.py:316
+#: src/teikr/ui/runs/runs_window.py:192
 msgid "Edit Suffix"
-msgstr "Suffix bearbeiten"
+msgstr "Bearbeitungssuffix"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:322
 msgid "Target Dir"
@@ -1402,7 +1532,8 @@ msgstr "Aufforderungskonfiguration"
 msgid "Preset Schedule"
 msgstr "Vorlageplan"
 
-#: src/teikr/ui/app_window/sidebar_panel.py:383 src/teikr/ui/presets/presets_window.py:91
+#: src/teikr/ui/app_window/sidebar_panel.py:383
+#: src/teikr/ui/presets/presets_window.py:91
 msgid "Presets"
 msgstr "Voreinstellungen"
 
@@ -1487,8 +1618,8 @@ msgstr ""
 msgid "Prompt Massage Tags"
 msgstr "Aufforderungs-Anpassungs-Stichwörter"
 
-#: src/teikr/ui/app_window/sidebar_panel.py:523 src/teikr/ui/runs/runs_window.py:167
-#: src/teikr/ui/runs/runs_window.py:442
+#: src/teikr/ui/app_window/sidebar_panel.py:523
+#: src/teikr/ui/runs/runs_window.py:167 src/teikr/ui/runs/runs_window.py:442
 msgid "Positive Tags"
 msgstr "Positiv Stichwörter"
 
@@ -1526,7 +1657,7 @@ msgstr "Sperrliste-Fensterfehler"
 
 #: src/teikr/ui/app_window/window_launcher.py:77
 msgid "Presets Window Error"
-msgstr "Presets-Fenster-Fehler"
+msgstr "Fehler im Voreinstellungsfenster"
 
 #: src/teikr/ui/app_window/window_launcher.py:84
 msgid "Schedules Window Error"
@@ -1598,7 +1729,8 @@ msgstr "Laufen‑Fenster‑Fehler"
 msgid "Password Admin Window Error"
 msgstr "Kennwort-Admin-Fensterfehler"
 
-#: src/teikr/ui/auth/app_startup_auth.py:29 src/teikr/ui/auth/app_startup_auth.py:42
+#: src/teikr/ui/auth/app_startup_auth.py:29
+#: src/teikr/ui/auth/app_startup_auth.py:42
 msgid "Application Password Required"
 msgstr "Anwendungskennwort erforderlich"
 
@@ -1606,11 +1738,13 @@ msgstr "Anwendungskennwort erforderlich"
 msgid "A password is required to open this application."
 msgstr "Zum Öffnen dieser Softwareanwendung ist ein Passwort erforderlich."
 
-#: src/teikr/ui/auth/app_startup_auth.py:57 src/teikr/ui/auth/password_dialog.py:179
+#: src/teikr/ui/auth/app_startup_auth.py:57
+#: src/teikr/ui/auth/password_dialog.py:179
 msgid "Password:"
 msgstr "Kennwort:"
 
-#: src/teikr/ui/auth/app_startup_auth.py:125 src/teikr/ui/auth/password_dialog.py:307
+#: src/teikr/ui/auth/app_startup_auth.py:125
+#: src/teikr/ui/auth/password_dialog.py:307
 msgid "Incorrect password"
 msgstr "Falsches Kennwort"
 
@@ -1826,7 +1960,8 @@ msgstr "Der Cache konnte nicht als JSON exportiert werden:"
 msgid "⚠ Caps Lock is ON"
 msgstr "⚠ Die Feststelltaste ist aktiviert"
 
-#: src/teikr/ui/auth/password_dialog.py:98 src/teikr/ui/auth/password_dialog.py:153
+#: src/teikr/ui/auth/password_dialog.py:98
+#: src/teikr/ui/auth/password_dialog.py:153
 msgid "Password Required"
 msgstr "Kennwort erforderlich"
 
@@ -1866,7 +2001,8 @@ msgstr "Diese Sicherheitshinweise nicht mehr anzeigen"
 msgid "Continue Without Protection"
 msgstr "Weiter ohne Schutz"
 
-#: src/teikr/ui/auth/password_dialog.py:274 src/teikr/ui/auth/password_dialog.py:292
+#: src/teikr/ui/auth/password_dialog.py:274
+#: src/teikr/ui/auth/password_dialog.py:292
 msgid "Configure Protection"
 msgstr "Schutz konfigurieren"
 
@@ -1887,10 +2023,7 @@ msgid ""
 "The password is stored with quantum-safe (OQS) encryption, which this build "
 "does not include, so protected actions are unavailable. Use a build made "
 "with OQS support."
-msgstr ""
-"Das Kennwort wird mit quantensicherer (OQS) Verschlüsselung gespeichert, die"
-" in diesem Build nicht enthalten ist, daher sind geschützte Aktionen nicht "
-"verfügbar. Verwenden Sie einen Build mit OQS‑Unterstützung."
+msgstr "Das Kennwort wird mit quantensicherer (OQS) Verschlüsselung gespeichert, die in diesem Bau nicht enthalten ist, daher sind geschützte Aktionen nicht verfügbar. Verwenden Sie einen Bau mit OQS‑Unterstützung."
 
 #: src/teikr/ui/models/model_presets_window.py:83
 msgid "New Model Preset"
@@ -1988,8 +2121,10 @@ msgid "Modify"
 msgstr "Ändern"
 
 #: src/teikr/ui/models/model_presets_window.py:315
-#: src/teikr/ui/presets/presets_window.py:298 src/teikr/ui/presets/presets_window.py:327
-#: src/teikr/ui/presets/presets_window.py:356 src/teikr/ui/presets/schedules_window.py:125
+#: src/teikr/ui/presets/presets_window.py:321
+#: src/teikr/ui/presets/presets_window.py:375
+#: src/teikr/ui/presets/presets_window.py:404
+#: src/teikr/ui/presets/schedules_window.py:125
 #: src/teikr/ui/presets/schedules_window.py:266
 #: src/teikr/ui/presets/timed_schedules_window.py:247
 #: src/teikr/ui/prompts/concept_editor_window.py:242
@@ -2016,7 +2151,8 @@ msgstr ""
 "hinzufügen“, um eine zu erstellen."
 
 #: src/teikr/ui/models/model_presets_window.py:361
-#: src/teikr/ui/models/models_window.py:119 src/teikr/ui/models/models_window.py:172
+#: src/teikr/ui/models/models_window.py:119
+#: src/teikr/ui/models/models_window.py:172
 msgid "Architecture"
 msgstr "Architektur"
 
@@ -2061,10 +2197,12 @@ msgstr "LoRAs und Netzteile"
 msgid "HF Hub"
 msgstr "HF Hub"
 
-#: src/teikr/ui/models/models_window.py:108 src/teikr/ui/models/models_window.py:162
+#: src/teikr/ui/models/models_window.py:108
+#: src/teikr/ui/models/models_window.py:162
 #: src/teikr/ui/models/recent_adapters_window.py:179
 #: src/teikr/ui/models/recent_adapters_window.py:224
-#: src/teikr/ui/models/recent_adapters_window.py:269 src/teikr/ui/runs/runs_window.py:434
+#: src/teikr/ui/models/recent_adapters_window.py:269
+#: src/teikr/ui/runs/runs_window.py:434
 msgid "Filter"
 msgstr "Filter"
 
@@ -2072,30 +2210,35 @@ msgstr "Filter"
 msgid "Model Name"
 msgstr "Modellname"
 
-#: src/teikr/ui/models/models_window.py:119 src/teikr/ui/models/models_window.py:172
+#: src/teikr/ui/models/models_window.py:119
+#: src/teikr/ui/models/models_window.py:172
 #: src/teikr/ui/models/recent_adapters_window.py:190
 #: src/teikr/ui/models/recent_adapters_window.py:230
 #: src/teikr/ui/models/recent_adapters_window.py:298
 msgid "Created"
 msgstr "Erstellt"
 
-#: src/teikr/ui/models/models_window.py:134 src/teikr/ui/models/models_window.py:186
+#: src/teikr/ui/models/models_window.py:134
+#: src/teikr/ui/models/models_window.py:186
 #: src/teikr/ui/models/recent_adapters_window.py:196
 msgid "Replace"
 msgstr "Ersetzen"
 
-#: src/teikr/ui/models/models_window.py:137 src/teikr/ui/models/models_window.py:189
+#: src/teikr/ui/models/models_window.py:137
+#: src/teikr/ui/models/models_window.py:189
 #: src/teikr/ui/models/recent_adapters_window.py:196
 msgid "Add"
 msgstr "Hinzufügen"
 
-#: src/teikr/ui/models/models_window.py:140 src/teikr/ui/models/models_window.py:197
-#: src/teikr/ui/models/recent_adapters_window.py:206 src/teikr/ui/runs/runs_window.py:212
-#: src/teikr/ui/runs/runs_window.py:452
+#: src/teikr/ui/models/models_window.py:140
+#: src/teikr/ui/models/models_window.py:197
+#: src/teikr/ui/models/recent_adapters_window.py:206
+#: src/teikr/ui/runs/runs_window.py:212 src/teikr/ui/runs/runs_window.py:452
 msgid "Refresh"
 msgstr "Aktualisieren"
 
-#: src/teikr/ui/models/models_window.py:143 src/teikr/ui/models/models_window.py:200
+#: src/teikr/ui/models/models_window.py:143
+#: src/teikr/ui/models/models_window.py:200
 #: src/teikr/ui/models/models_window.py:503
 msgid "Show Blacklisted"
 msgstr "Schwarzliste anzeigen"
@@ -2108,7 +2251,8 @@ msgstr "LoRA/Adapter-Name"
 msgid "LoRA Info"
 msgstr "LoRA-Info"
 
-#: src/teikr/ui/models/models_window.py:220 src/teikr/ui/models/models_window.py:278
+#: src/teikr/ui/models/models_window.py:220
+#: src/teikr/ui/models/models_window.py:278
 msgid "Search"
 msgstr "Suche"
 
@@ -2116,7 +2260,8 @@ msgstr "Suche"
 msgid "e.g. flux, sdxl, controlnet, ip-adapter"
 msgstr "z.B. Flux, SDXL, ControlNet, IP-Adapter"
 
-#: src/teikr/ui/models/models_window.py:226 src/teikr/ui/models/models_window.py:257
+#: src/teikr/ui/models/models_window.py:226
+#: src/teikr/ui/models/models_window.py:257
 msgid "Task"
 msgstr "Aufgabe"
 
@@ -2176,7 +2321,8 @@ msgstr "Geben Sie einen Dateinamen zuerst ein"
 msgid "Download Complete"
 msgstr "Herunterladen abgeschlossen"
 
-#: src/teikr/ui/models/models_window.py:354 src/teikr/ui/models/models_window.py:381
+#: src/teikr/ui/models/models_window.py:354
+#: src/teikr/ui/models/models_window.py:381
 msgid ""
 "Downloaded to:\n"
 "{0}"
@@ -2513,55 +2659,49 @@ msgstr "Neue Voreinstellung"
 msgid "Clear presets"
 msgstr "Voreinstellungen löschen"
 
-#: src/teikr/ui/presets/presets_window.py:146
+#: src/teikr/ui/presets/presets_window.py:153
 msgid "Stash the current run config"
 msgstr "Aktuelle Run-Konfiguration ablegen"
 
-#: src/teikr/ui/presets/presets_window.py:147
+#: src/teikr/ui/presets/presets_window.py:154
 msgid "New Stash"
 msgstr "Neuer Stash"
 
-#: src/teikr/ui/presets/presets_window.py:150
+#: src/teikr/ui/presets/presets_window.py:157
 msgid "Stash config"
 msgstr "Stash‑Konfiguration"
 
-#: src/teikr/ui/presets/presets_window.py:153
+#: src/teikr/ui/presets/presets_window.py:160
 msgid "Clear stashes"
 msgstr "Stashes leeren"
 
-#: src/teikr/ui/presets/presets_window.py:158
+#: src/teikr/ui/presets/presets_window.py:165
 msgid ""
 "Prompt mode, prompt tags and edit suffix are left untouched when a stash is "
 "applied -- those belong to presets."
-msgstr ""
-"Prompt‑Modus, Prompt‑Tags und Edit‑Suffix bleiben unverändert, wenn ein "
-"Stash angewendet wird – diese gehören zu Presets."
+msgstr "Prompt‑Modus, Prompt‑Tags und Bearbeitungssuffix bleiben unverändert, wenn ein Stash angewendet wird – diese gehören zu Voreinstellungen."
 
-#: src/teikr/ui/presets/presets_window.py:179
+#: src/teikr/ui/presets/presets_window.py:186
 msgid "Run an intermediate generation on the reference image"
 msgstr "Führe eine Zwischengeneration am Referenzbild aus"
 
-#: src/teikr/ui/presets/presets_window.py:185
+#: src/teikr/ui/presets/presets_window.py:192
 msgid ""
 "The intermediate pass transforms the reference image before your own run "
 "uses it, with your current workflow and settings and only the prompt below "
 "changed. Prompt mode and edit suffix always come from the main "
 "configuration."
-msgstr ""
-"Der Zwischenschritt wandelt das Referenzbild um, bevor Ihr eigener Durchlauf"
-" es verwendet, wobei Ihr aktueller Workflow und Ihre Einstellungen "
-"beibehalten werden und nur die untenstehende Eingabeaufforderung geändert "
-"ist. Prompt‑Modus und Edit‑Suffix stammen immer aus der Hauptkonfiguration."
+msgstr "Der Zwischenschritt wandelt das Referenzbild um, bevor Ihr eigener Durchlauf es verwendet, wobei Ihr aktueller Arbeitsablauf und Ihre Einstellungen beibehalten werden und nur die untenstehende Eingabeaufforderung geändert ist. Prompt‑Modus und Bearbeitungssuffix stammen immer aus der Hauptkonfiguration."
 
-#: src/teikr/ui/presets/presets_window.py:196
+#: src/teikr/ui/presets/presets_window.py:203
 msgid "Intermediate workflow"
 msgstr "Zwischenablauf"
 
-#: src/teikr/ui/presets/presets_window.py:211
+#: src/teikr/ui/presets/presets_window.py:218
 msgid "Generate at most"
 msgstr "Höchstens generieren"
 
-#: src/teikr/ui/presets/presets_window.py:220
+#: src/teikr/ui/presets/presets_window.py:227
 msgid ""
 "How many intermediates to make for one source image and prompt before "
 "reusing them. One means the transformation runs once and every later run "
@@ -2572,51 +2712,53 @@ msgstr ""
 "Transformation einmal ausgeführt wird und jeder spätere Durchlauf dieses "
 "Bild verwendet."
 
-#: src/teikr/ui/presets/presets_window.py:228
+#: src/teikr/ui/presets/presets_window.py:235
 msgid "Intermediate positive prompt"
 msgstr "Mittlere positive Eingabe"
 
-#: src/teikr/ui/presets/presets_window.py:236
+#: src/teikr/ui/presets/presets_window.py:243
 msgid "Use the negative prompt below (otherwise inherit the main one)"
 msgstr ""
 "Verwende den nachstehenden Negativ‑Prompt (sonst den Haupt‑Prompt "
 "übernehmen)"
 
-#: src/teikr/ui/presets/presets_window.py:249
+#: src/teikr/ui/presets/presets_window.py:256
 msgid "Save this prompt as"
 msgstr "Prompt speichern unter"
 
-#: src/teikr/ui/presets/presets_window.py:250
+#: src/teikr/ui/presets/presets_window.py:257
 msgid "New Intermediate Prompt"
 msgstr "Neuer Zwischenprompt"
 
-#: src/teikr/ui/presets/presets_window.py:253
+#: src/teikr/ui/presets/presets_window.py:260
 msgid "Save prompt"
 msgstr "Prompt speichern"
 
-#: src/teikr/ui/presets/presets_window.py:256
+#: src/teikr/ui/presets/presets_window.py:263
 msgid "Clear saved"
 msgstr "Gespeichertes löschen"
 
-#: src/teikr/ui/presets/presets_window.py:293 src/teikr/ui/presets/presets_window.py:322
-#: src/teikr/ui/presets/presets_window.py:351 src/teikr/ui/presets/schedules_window.py:256
+#: src/teikr/ui/presets/presets_window.py:316
+#: src/teikr/ui/presets/presets_window.py:370
+#: src/teikr/ui/presets/presets_window.py:399
+#: src/teikr/ui/presets/schedules_window.py:256
 #: src/teikr/ui/prompts/frequent_prompt_tags_window.py:136
 msgid "Set"
 msgstr "Einstellen"
 
-#: src/teikr/ui/presets/presets_window.py:399
+#: src/teikr/ui/presets/presets_window.py:447
 msgid "Enter a name for the intermediate prompt"
 msgstr "Geben Sie einen Namen für die Zwischenaufforderung ein"
 
-#: src/teikr/ui/presets/presets_window.py:403
+#: src/teikr/ui/presets/presets_window.py:451
 msgid "Enter a positive prompt to save"
 msgstr "Geben Sie einen positiven Prompt ein, um zu speichern"
 
-#: src/teikr/ui/presets/presets_window.py:417
+#: src/teikr/ui/presets/presets_window.py:465
 msgid "Confirm Overwrite Prompt"
 msgstr "Überschreiben bestätigen"
 
-#: src/teikr/ui/presets/presets_window.py:418
+#: src/teikr/ui/presets/presets_window.py:466
 msgid ""
 "An intermediate prompt named \"{0}\" already exists.\n"
 "\n"
@@ -2626,19 +2768,19 @@ msgstr ""
 "\n"
 "Ersetzen?"
 
-#: src/teikr/ui/presets/presets_window.py:438
+#: src/teikr/ui/presets/presets_window.py:486
 msgid "Saved intermediate prompt: {0}"
 msgstr "Zwischengespeicherte Eingabeaufforderung: {0}"
 
-#: src/teikr/ui/presets/presets_window.py:456
+#: src/teikr/ui/presets/presets_window.py:504
 msgid "Applied intermediate prompt: {0}"
 msgstr "Angewendeter Zwischen-Prompt: {0}"
 
-#: src/teikr/ui/presets/presets_window.py:468
+#: src/teikr/ui/presets/presets_window.py:516
 msgid "Confirm Clear Intermediate Prompts"
 msgstr "Zwischenaufforderungen löschen bestätigen"
 
-#: src/teikr/ui/presets/presets_window.py:469
+#: src/teikr/ui/presets/presets_window.py:517
 msgid ""
 "Delete all saved intermediate prompts?\n"
 "\n"
@@ -2652,15 +2794,15 @@ msgstr ""
 "\n"
 "Möchten Sie fortfahren?"
 
-#: src/teikr/ui/presets/presets_window.py:487
+#: src/teikr/ui/presets/presets_window.py:535
 msgid "Enter a name for the stash"
 msgstr "Geben Sie einen Namen für den Stash ein"
 
-#: src/teikr/ui/presets/presets_window.py:492
+#: src/teikr/ui/presets/presets_window.py:540
 msgid "Confirm Overwrite Stash"
 msgstr "Überschreiben des Stash bestätigen"
 
-#: src/teikr/ui/presets/presets_window.py:493
+#: src/teikr/ui/presets/presets_window.py:541
 msgid ""
 "A stashed config named \"{0}\" already exists.\n"
 "\n"
@@ -2670,19 +2812,19 @@ msgstr ""
 "\n"
 "Mit der aktuellen Laufkonfiguration ersetzen?"
 
-#: src/teikr/ui/presets/presets_window.py:505
+#: src/teikr/ui/presets/presets_window.py:553
 msgid "Stashed run config: {0}"
 msgstr "Zwischengespeicherte Laufkonfiguration: {0}"
 
-#: src/teikr/ui/presets/presets_window.py:510
+#: src/teikr/ui/presets/presets_window.py:558
 msgid "Applied stashed config: {0}"
 msgstr "Angewendete zwischengespeicherte Config: {0}"
 
-#: src/teikr/ui/presets/presets_window.py:522
+#: src/teikr/ui/presets/presets_window.py:570
 msgid "Confirm Clear Stashes"
 msgstr "Stashes leeren bestätigen"
 
-#: src/teikr/ui/presets/presets_window.py:523
+#: src/teikr/ui/presets/presets_window.py:571
 msgid ""
 "Delete all stashed run configs?\n"
 "\n"
@@ -2696,7 +2838,7 @@ msgstr ""
 "\n"
 "Möchten Sie fortfahren?"
 
-#: src/teikr/ui/presets/presets_window.py:543
+#: src/teikr/ui/presets/presets_window.py:591
 msgid "Invalid preset: {0}"
 msgstr "Ungültige Voreinstellung: {0}"
 
@@ -4451,6 +4593,26 @@ msgstr "Befehl"
 msgid "Args"
 msgstr "Argumente"
 
+#: src/teikr/ui/runs/runs_window.py:195
+msgid ""
+"Edit Suffix is the suffix stored on the job or staged request. Origin is the"
+" client id shown in the Origin column."
+msgstr "Bearbeitungssuffix ist das Suffix, das für den Auftrag oder die vorbereitete Anfrage gespeichert ist. Herkunft ist die Client-ID, die in der Spalte Herkunft angezeigt wird."
+
+#: src/teikr/ui/runs/runs_window.py:200
+msgid "exact value"
+msgstr "genauer Wert"
+
+#: src/teikr/ui/runs/runs_window.py:203
+msgid "Remove Matching"
+msgstr "Übereinstimmungen entfernen"
+
+#: src/teikr/ui/runs/runs_window.py:205
+msgid "Remove pending jobs and staged requests that match exactly"
+msgstr ""
+"Ausstehende Aufträge und in die Warteschlange gestellte Anfragen entfernen, "
+"die genau übereinstimmen"
+
 #: src/teikr/ui/runs/runs_window.py:220
 msgid "Start processing pending jobs"
 msgstr "Ausstehende Aufträge verarbeiten"
@@ -4499,6 +4661,20 @@ msgstr ""
 "Status: Angehalten — {0} Aufträge aus der vorherigen Sitzung wurden "
 "wiederhergestellt"
 
+#: src/teikr/ui/runs/runs_window.py:316
+msgid "Enter a filter value first"
+msgstr "Geben Sie zunächst einen Filterwert ein"
+
+#: src/teikr/ui/runs/runs_window.py:334
+msgid "No matching queue entries"
+msgstr "Keine passenden Warteschlangeneinträge"
+
+#: src/teikr/ui/runs/runs_window.py:337
+msgid "Removed {0} pending job(s) and {1} staged request(s)"
+msgstr ""
+"{0} ausstehende Aufträge und {1} in der Warteschlange befindliche Anfragen "
+"wurden entfernt."
+
 #: src/teikr/ui/runs/runs_window.py:349
 msgid "Select a pending job first"
 msgstr "Wählen Sie zunächst einen ausstehenden Auftrag aus"
@@ -4543,153 +4719,178 @@ msgstr "Die Konfiguration konnte nicht wiederhergestellt werden"
 msgid "Not loaded"
 msgstr "Nicht geladen"
 
-#: src/teikr/globals.py:74
-msgid "Replace word/phrase (with a random allowed word)"
-msgstr "Wort/Ausdruck ersetzen (durch ein zufälliges zulässiges Wort)"
+#: src/teikr/runs/run.py:431
+msgid "Image not found, not used: {0}"
+msgstr "Bild nicht gefunden, nicht verwendet: {0}"
 
-#: src/teikr/generators/base.py:349
-msgid "[[~...]] choice sets are resolved at random for this run: {0}"
-msgstr ""
-"[[~...]] Auswahlmengen werden für diesen Durchlauf zufällig festgelegt: {0}"
+#: src/teikr/runs/run.py:388 tests/unit/test_run_missing_images.py:77
+msgid "{0} ({1} characters, over the Windows limit of {2})"
+msgstr "{0} ({1} Zeichen, über der Windows-Grenze von {2})"
 
-#: src/teikr/generators/base.py:817
+#: src/teikr/runs/run.py:405
+msgid "Workflow '{0}' needs an image, but none of these files exists: {1}"
+msgstr "Arbeitsablauf „{0}“ benötigt ein Bild, aber keine dieser Dateien existiert: {1}"
+
+#: src/teikr/runs/run_controller.py:467
+msgid "Skipped run {0}: {1}"
+msgstr "Lauf {0} übersprungen: {1}"
+
+#: src/teikr/runtime/unpack_cleanup.py:72
+msgid "Could not list running processes: {0}"
+msgstr "Laufende Prozesse konnten nicht aufgelistet werden: {0}"
+
+#: src/teikr/runtime/unpack_cleanup.py:88
+msgid "Not cleaning up old build folders: {0} is not an unpack folder"
+msgstr "Ordner früherer Bauten werden nicht aufgeräumt: {0} ist kein Entpackordner"
+
+#: src/teikr/runtime/unpack_cleanup.py:93
+msgid "Not cleaning up old build folders: running processes cannot be listed"
+msgstr "Ordner früherer Bauten werden nicht aufgeräumt: laufende Prozesse können nicht aufgelistet werden"
+
+#: src/teikr/runtime/unpack_cleanup.py:121
+msgid "Could not list {0}: {1}"
+msgstr "Inhalt von {0} konnte nicht gelesen werden: {1}"
+
+#: src/teikr/runtime/unpack_cleanup.py:135
+msgid "Not removing {0}: a running build uses it"
+msgstr "{0} wird nicht entfernt: ein laufender Bau verwendet ihn"
+
+#: src/teikr/runtime/unpack_cleanup.py:146
+msgid "Not removing {0}, possibly in use: {1}"
+msgstr "{0} wird nicht entfernt, möglicherweise in Verwendung: {1}"
+
+#: src/teikr/runtime/unpack_cleanup.py:151
+msgid "Could not fully remove {0}; trying again at the next start"
+msgstr "{0} konnte nicht vollständig entfernt werden; beim nächsten Start wird es erneut versucht"
+
+#: src/teikr/runtime/unpack_cleanup.py:153
+msgid "Removed old build folder {0}"
+msgstr "Ordner eines früheren Baus entfernt: {0}"
+
+#: src/teikr/app_paths.py:30
+msgid "The environment variable {0} is no longer read; rename it to {1}."
+msgstr "Die Umgebungsvariable {0} wird nicht mehr gelesen; benennen Sie sie in {1} um."
+
+#: src/teikr/config.py:467
 msgid ""
-"Skipped redo of {0}: no prompt text found to check against the blacklist"
-msgstr ""
-"Wiederholung von {0} übersprungen: Es wurde kein Eingabeaufforderungstext "
-"gefunden, der mit der Sperrliste abgeglichen werden könnte"
+"Setting {0} pointed into the former app data folder; changed {1} to {2}"
+msgstr "Die Einstellung {0} verwies in den früheren Anwendungsdatenordner; {1} wurde in {2} geändert"
 
-#: src/teikr/persistence/cache_controller.py:259
-msgid "Failed to serialize the running run: {0}"
-msgstr "Die Serialisierung des laufenden Durchlaufs ist fehlgeschlagen: {0}"
-
-#: src/teikr/prompts/blacklist.py:751 tests/unit/test_blacklist_replace_mode.py:138
-msgid "Blacklisted words in one or more tags were replaced with random words."
-msgstr ""
-"Wörter, die in einem oder mehreren Tags auf der Sperrliste standen, wurden "
-"durch zufällige Wörter ersetzt."
-
-#: src/teikr/prompts/blacklist.py:1111
-msgid "Could not load the dictionary for blacklist replacement: {0}"
-msgstr ""
-"Das Wörterbuch für die Ersetzung von Einträgen auf der Sperrliste konnte "
-"nicht geladen werden: {0}"
-
-#: src/teikr/prompts/prompter.py:565
-msgid "Replaced blacklisted words in extracted prompt: {0}"
-msgstr ""
-"Wörter auf der Sperrliste in der extrahierter Aufforderung ersetzt: {0}"
-
-#: src/teikr/prompts/prompter.py:567
-msgid "Removed blacklisted tags from extracted prompt: {0}"
-msgstr ""
-"Aus der extrahierten Eingabeaufforderung wurden die auf der Sperrliste "
-"stehenden Tags entfernt: {0}"
-
-#: src/teikr/prompts/reference_similarity.py:161
-msgid "Reference similarity: using the {0} backend"
-msgstr "Referenzähnlichkeit: Verwendung des {0}-Unterbau"
-
-#: src/teikr/prompts/reference_similarity.py:165
+#: src/teikr/config.py:473
 msgid ""
-"Reference similarity is unavailable, so [[~...]] choice sets are resolved at"
-" random: {0}"
-msgstr ""
-"Da keine Referenzähnlichkeit vorliegt, werden die Auswahlmengen [[~...]] "
-"zufällig aufgelöst: {0}"
+"Could not save the relocated paths to {0}; they are relocated again at the "
+"next start: {1}"
+msgstr "Die verlegten Pfade konnten nicht in {0} gespeichert werden; sie werden beim nächsten Start erneut verlegt: {1}"
 
-#: src/teikr/prompts/reference_similarity.py:180
-msgid "reference_similarity_model is not set"
-msgstr "`reference_similarity_model` ist nicht festgelegt"
+#: src/teikr/config.py:546
+msgid "path_variables must map names to paths, not {0!r}"
+msgstr "path_variables muss Namen auf Pfade abbilden, nicht {0!r}"
 
-#: src/teikr/prompts/reference_similarity.py:203
-#: src/teikr/prompts/reference_similarity.py:221
-msgid "Reference similarity: cannot read image {0}: {1}"
-msgstr "Referenzähnlichkeit: Bild {0} kann nicht gelesen werden: {1}"
-
-#: src/teikr/prompts/similarity_choices.py:107
+#: src/teikr/config.py:550
 msgid ""
-"A range cannot be chosen by image similarity, so it is resolved at random: "
-"{0}"
+"Path variable {0!r}: a name is letters, digits and underscores, and does not"
+" start with a digit"
 msgstr ""
-"Ein Bereich kann nicht anhand der Bildähnlichkeit ausgewählt werden, daher "
-"wird er zufällig festgelegt: {0}"
+"Pfadvariable {0!r}: ein Name besteht aus Buchstaben, Ziffern und "
+"Unterstrichen und beginnt nicht mit einer Ziffer"
 
-#: src/teikr/prompts/similarity_choices.py:167
-msgid "the reference image could not be scored"
-msgstr "Das Referenzbild konnte nicht bewertet werden"
+#: src/teikr/config.py:553
+msgid "Path variable {0}: the name is built in"
+msgstr "Pfadvariable {0}: der Name ist vordefiniert"
 
-#: src/teikr/prompts/similarity_choices.py:169
-msgid "no similarity model is available"
-msgstr "Es ist kein Ähnlichkeitsmodell verfügbar"
+#: src/teikr/config.py:555
+msgid "Path variable {0}: its value is not a path"
+msgstr "Pfadvariable {0}: ihr Wert ist kein Pfad"
 
-#: src/teikr/prompts/similarity_choices.py:171
-msgid "there is no reference image"
-msgstr "Es gibt kein Referenzbild"
+#: src/teikr/config.py:564
+msgid "Ignoring an entry of path_variables: {0}"
+msgstr "Ein Eintrag in path_variables wird ignoriert: {0}"
 
-#: src/teikr/runs/run_controller.py:402
+#: src/teikr/config.py:581
 msgid ""
-"{0} generations failed in a row, so the queue was paused with {1} runs still waiting. Resume it once the backend works again.\n"
-"\n"
-"Last error: {2}"
-msgstr ""
-"{0} Generationen sind nacheinander fehlgeschlagen, sodass die Warteschlange angehalten wurde, während noch {1} Läufe ausstehen. Setzen Sie den Vorgang fort, sobald das Backend wieder funktioniert.\n"
-"\n"
-"Letzter Fehler: {2}"
+"{0} in the configured path {1} is not a defined path variable; add it to "
+"path_variables"
+msgstr "{0} im konfigurierten Pfad {1} ist keine definierte Pfadvariable; fügen Sie sie zu path_variables hinzu"
 
-#: src/teikr/runs/run_controller.py:412 tests/unit/test_failure_streak.py:137
-msgid "Queue Paused"
-msgstr "Warteschlange angehalten"
-
-#: src/teikr/ui/config_window.py:239
-msgid "Reference Image Similarity"
-msgstr "Ähnlichkeit von Referenzbildern"
-
-#: src/teikr/ui/config_window.py:241
-msgid "Image-Text Model (Hugging Face ID, Folder or .pt File)"
-msgstr "Bild-Text-Modell (Hugging Face ID, Ordner oder .pt-Datei)"
-
-#: src/teikr/ui/config_window.py:245
-msgid "Option Template ({0} is the Option)"
-msgstr "Optionsvorlage ({0} ist die Option)"
-
-#: src/teikr/ui/config_window.py:249
-msgid "Device (cpu, cuda or auto)"
-msgstr "Gerät (CPU, CUDA oder Auto)"
-
-#: src/teikr/ui/runs/runs_window.py:195
+#: src/teikr/persistence/key_identity.py:62
 msgid ""
-"Edit Suffix is the suffix stored on the job or staged request. Origin is the"
-" client id shown in the Origin column."
+"Copied the encryption keys from '{0}' to '{1}'. The keys under '{0}' were "
+"left in place; remove them only once everything opens under '{1}'."
+msgstr "Die Verschlüsselungsschlüssel wurden von '{0}' nach '{1}' kopiert. Die Schlüssel unter '{0}' bleiben erhalten; entfernen Sie sie erst, wenn sich unter '{1}' alles öffnen lässt."
+
+#: src/teikr/persistence/key_identity.py:106
+msgid ""
+"No key store was found for '{0}'; '{0}' stays in use, and its keys are "
+"copied to '{1}' at a start that finds one."
+msgstr "Für '{0}' wurde kein Schlüsselspeicher gefunden; '{0}' bleibt in Verwendung, und seine Schlüssel werden bei einem Start, der einen findet, nach '{1}' kopiert."
+
+#: src/teikr/persistence/key_identity.py:114
+msgid ""
+"The passphrase for the encryption keys under '{0}' could not be read; '{0}' "
+"stays in use until a later start copies them to '{1}'."
+msgstr "Der Kennwortsatz für die Verschlüsselungsschlüssel unter '{0}' konnte nicht gelesen werden; '{0}' bleibt in Verwendung, bis ein späterer Start sie nach '{1}' kopiert."
+
+#: src/teikr/persistence/key_identity.py:132
+msgid ""
+"Could not copy the encryption keys from '{0}' to '{1}'; '{0}' stays in use "
+"until a later start succeeds: {2}"
+msgstr "Die Verschlüsselungsschlüssel konnten nicht von '{0}' nach '{1}' kopiert werden; '{0}' bleibt in Verwendung, bis ein späterer Start erfolgreich ist: {2}"
+
+#: src/teikr/presets/presets_state.py:185
+msgid ""
+"{0} active presets share the edit suffix \"{1}\": {2}. Picked \"{3}\" at "
+"random."
+msgstr "{0} aktive Voreinstellungen teilen das Bearbeitungssuffix „{1}“: {2}. „{3}“ wurde zufällig gewählt."
+
+#: src/teikr/ui/config_window.py:87
+msgid "Path Variables"
+msgstr "Pfadvariablen"
+
+#: src/teikr/ui/config_window.py:89
+msgid ""
+"A path below can start with {NAME}, e.g. {EXTERNAL_DRIVE}\\models, to use "
+"the value of the path variable NAME. To move every such path to another "
+"drive, change the variable. Blank removes it."
 msgstr ""
-"Suffix bearbeiten ist das Suffix, das für den Auftrag oder die vorbereitete "
-"Anfrage gespeichert ist. Herkunft ist die Client-ID, die in der Spalte "
-"Herkunft angezeigt wird."
+"Ein Pfad weiter unten kann mit {NAME} beginnen, z. B. "
+"{EXTERNAL_DRIVE}\\models, um den Wert der Pfadvariablen NAME zu verwenden. "
+"Um jeden solchen Pfad auf ein anderes Laufwerk zu verschieben, ändern Sie "
+"die Variable. Durch Leeren wird sie entfernt."
 
-#: src/teikr/ui/runs/runs_window.py:200
-msgid "exact value"
-msgstr "genauer Wert"
+#: src/teikr/ui/config_window.py:96
+msgid "New Variable Name"
+msgstr "Neuer Variablenname"
 
-#: src/teikr/ui/runs/runs_window.py:203
-msgid "Remove Matching"
-msgstr "Übereinstimmungen entfernen"
+#: src/teikr/ui/config_window.py:97
+msgid "New Variable Value"
+msgstr "Wert der neuen Variable"
 
-#: src/teikr/ui/runs/runs_window.py:205
-msgid "Remove pending jobs and staged requests that match exactly"
-msgstr ""
-"Ausstehende Aufträge und in die Warteschlange gestellte Anfragen entfernen, "
-"die genau übereinstimmen"
+#: src/teikr/ui/config_window.py:389
+msgid "A new path variable needs both a name and a value."
+msgstr "Eine neue Pfadvariable benötigt sowohl einen Namen als auch einen Wert."
 
-#: src/teikr/ui/runs/runs_window.py:316
-msgid "Enter a filter value first"
-msgstr "Geben Sie zunächst einen Filterwert ein"
+#: src/teikr/ui/presets/presets_window.py:297
+msgid "(edit suffix: {0})"
+msgstr "(Bearbeitungssuffix: {0})"
 
-#: src/teikr/ui/runs/runs_window.py:334
-msgid "No matching queue entries"
-msgstr "Keine passenden Warteschlangeneinträge"
+#: src/teikr/ui/presets/presets_window.py:304
+msgid "Active"
+msgstr "Aktiv"
 
-#: src/teikr/ui/runs/runs_window.py:337
-msgid "Removed {0} pending job(s) and {1} staged request(s)"
-msgstr ""
-"{0} ausstehende Aufträge und {1} in der Warteschlange befindliche Anfragen "
-"wurden entfernt."
+#: src/teikr/ui/presets/presets_window.py:308
+msgid ""
+"Only an active preset is selected by the edit suffix of a server request. "
+"Set and preset schedules use any preset."
+msgstr "Über das Bearbeitungssuffix einer Serveranfrage wird nur eine aktive Voreinstellung ausgewählt. Zeitpläne für Sätze und für Voreinstellungen verwenden jede Voreinstellung."
+
+#: src/teikr/ui/presets/presets_window.py:336
+msgid ""
+"Active presets share the edit suffix \"{0}\": {1}. A request with it picks "
+"one of them at random."
+msgstr "Aktive Voreinstellungen teilen das Bearbeitungssuffix „{0}“: {1}. Eine Anfrage damit wählt zufällig eine davon."
+
+#: src/teikr/ui/presets/presets_window.py:348
+msgid ""
+"{0} active presets now have the edit suffix \"{1}\"; a request with it picks"
+" one of them at random."
+msgstr "{0} aktive Voreinstellungen haben jetzt das Bearbeitungssuffix „{1}“; eine Anfrage damit wählt zufällig eine davon."
