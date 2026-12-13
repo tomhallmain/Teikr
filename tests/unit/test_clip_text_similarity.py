@@ -234,6 +234,25 @@ class TestTextSimilarityEngineBuild:
         engine = TextSimilarityEngine.build(None)
         assert engine.backend_name == "ngram"
 
+    def test_build_no_path_reason_names_the_setting(self):
+        engine = TextSimilarityEngine.build(None)
+        assert engine.fallback_reason
+        assert "clip_model_path" in engine.fallback_reason
+
+    def test_build_failure_reason_names_path_and_error(self):
+        with patch.dict("sys.modules", {"clip": None, "torch": None}):
+            engine = TextSimilarityEngine.build("/some/clip_model")
+        assert "/some/clip_model" in engine.fallback_reason
+        assert "clip" in engine.fallback_reason
+
+    def test_build_success_has_no_fallback_reason(self):
+        with patch(
+            "teikr.prompts.clip_text_similarity.TorchClipBackend",
+            return_value=MagicMock(name="torch_clip"),
+        ):
+            engine = TextSimilarityEngine.build("ViT-B/32")
+        assert engine.fallback_reason is None
+
 
 # ---------------------------------------------------------------------------
 # Blacklist similarity integration
@@ -295,6 +314,17 @@ class TestBlacklistSimilarity:
         Blacklist.set_similarity_phrases(["test phrase"])
         assert Blacklist._similarity_engine is not None
         assert Blacklist._similarity_engine.backend_name == "ngram"
+
+    def test_rebuild_picks_up_changed_clip_model_path(self):
+        from teikr.config import config
+        Blacklist.set_similarity_phrases(["test phrase"])
+        first = Blacklist.get_similarity_engine()
+        with patch.object(config, "clip_model_path", "/other/model"), \
+                patch.dict("sys.modules", {"clip": None, "torch": None}):
+            Blacklist.rebuild_similarity_engine()
+        rebuilt = Blacklist.get_similarity_engine()
+        assert rebuilt is not first
+        assert "/other/model" in rebuilt.fallback_reason
 
     def test_similarity_respects_threshold(self):
         Blacklist.set_similarity_enabled(True)

@@ -292,7 +292,7 @@ The similarity engine is selected automatically in priority order:
 | Torch CLIP | `clip` package + `torch` | Full semantic similarity |
 | N-gram (fallback) | `numpy` only — always available | Character-level similarity; catches misspellings and substitution tricks but not unrelated synonyms |
 
-**Setup for CLIP backends:** Set `clip_model_path` in **Config → Similarity Check** to the path of your `.onnx` CLIP text encoder file (for ONNX) or a named Torch CLIP model (e.g. `ViT-B/32`). With no path set the n-gram backend is used automatically with no additional dependencies. The optional `onnxruntime` package can be uncommented in `requirements.txt`.
+**Setup for CLIP backends:** Set `clip_model_path` in **Config → Similarity Check** to the path of your `.onnx` CLIP text encoder file (for ONNX) or a named Torch CLIP model. The default is `ViT-B/32`, whose weights the `clip` package downloads to `~/.cache/clip` on first use. With the field left blank, or when the CLIP backend cannot load, the n-gram backend is used, with no additional dependencies. The optional `onnxruntime` package can be uncommented in `requirements.txt`.
 
 A similarity violation always prevents execution regardless of the blacklist mode setting, and respects the **Silent Removal** toggle for alert visibility.
 

@@ -1,14 +1,14 @@
 # Translations template for APPLICATION.
-# Copyright (C) 2026 AUTHOR NAME <author@example.com>
+# Copyright (C) 2026 THOMAS HALL <tomhall.main@gmail.com>
 # This file is distributed under the same license as the APPLICATION project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: APPLICATION 1.0\n"
-"Report-Msgid-Bugs-To: Translator Name <translator@example.com>\n"
-"POT-Creation-Date: 2026-12-12 22:45-0500\n"
-"PO-Revision-Date: 2026-12-12 22:45-0500\n"
+"Report-Msgid-Bugs-To: Thomas Hall <tomhall.main@gmail.com>\n"
+"POT-Creation-Date: 2026-12-12 23:38-0500\n"
+"PO-Revision-Date: 2026-12-12 23:38-0500\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -45,7 +45,7 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: lib/custom_title_bar.py:291 src/teikr/ui/prompts/blacklist_window.py:1066
+#: lib/custom_title_bar.py:291 src/teikr/ui/prompts/blacklist_window.py:1084
 msgid "Restore"
 msgstr ""
 
@@ -139,35 +139,35 @@ msgstr ""
 msgid "The environment variable {0} is no longer read; rename it to {1}."
 msgstr ""
 
-#: src/teikr/config.py:467
+#: src/teikr/config.py:470
 msgid "Setting {0} pointed into the former app data folder; changed {1} to {2}"
 msgstr ""
 
-#: src/teikr/config.py:473
+#: src/teikr/config.py:476
 msgid "Could not save the relocated paths to {0}; they are relocated again at the next start: {1}"
 msgstr ""
 
-#: src/teikr/config.py:546
+#: src/teikr/config.py:549
 msgid "path_variables must map names to paths, not {0!r}"
 msgstr ""
 
-#: src/teikr/config.py:550
+#: src/teikr/config.py:553
 msgid "Path variable {0!r}: a name is letters, digits and underscores, and does not start with a digit"
 msgstr ""
 
-#: src/teikr/config.py:553
+#: src/teikr/config.py:556
 msgid "Path variable {0}: the name is built in"
 msgstr ""
 
-#: src/teikr/config.py:555
+#: src/teikr/config.py:558
 msgid "Path variable {0}: its value is not a path"
 msgstr ""
 
-#: src/teikr/config.py:564
+#: src/teikr/config.py:567
 msgid "Ignoring an entry of path_variables: {0}"
 msgstr ""
 
-#: src/teikr/config.py:581
+#: src/teikr/config.py:584
 msgid "{0} in the configured path {1} is not a defined path variable; add it to path_variables"
 msgstr ""
 
@@ -733,6 +733,29 @@ msgstr ""
 
 #: src/teikr/prompts/blacklist.py:1111
 msgid "Could not load the dictionary for blacklist replacement: {0}"
+msgstr ""
+
+#: src/teikr/prompts/clip_text_similarity.py:276
+msgid ""
+"No CLIP model path is set (\"CLIP Model Path\" in the Config window, clip_model_path in config.json). Set it to an "
+".onnx file, a .pt file or a clip model name such as ViT-B/32 to compare meaning; until then the similarity check "
+"compares character n-grams only."
+msgstr ""
+
+#: src/teikr/prompts/clip_text_similarity.py:288
+msgid "Similarity check: using the ONNX CLIP backend ({0})"
+msgstr ""
+
+#: src/teikr/prompts/clip_text_similarity.py:292
+msgid "The ONNX CLIP backend could not be loaded from {0}: {1}. The similarity check compares character n-grams only."
+msgstr ""
+
+#: src/teikr/prompts/clip_text_similarity.py:298
+msgid "Similarity check: using the Torch CLIP backend ({0})"
+msgstr ""
+
+#: src/teikr/prompts/clip_text_similarity.py:302
+msgid "The Torch CLIP backend could not be loaded from {0}: {1}. The similarity check compares character n-grams only."
 msgstr ""
 
 #: src/teikr/prompts/concepts.py:1359
@@ -1311,7 +1334,7 @@ msgstr ""
 msgid "Save Config"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:388 src/teikr/ui/config_window.py:414
+#: src/teikr/ui/config_window.py:388 src/teikr/ui/config_window.py:415
 msgid "Config Validation Error"
 msgstr ""
 
@@ -1319,27 +1342,27 @@ msgstr ""
 msgid "A new path variable needs both a name and a value."
 msgstr ""
 
-#: src/teikr/ui/config_window.py:406
+#: src/teikr/ui/config_window.py:407
 msgid "Save Failed"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:407
+#: src/teikr/ui/config_window.py:408
 msgid ""
 "Could not write config file:\n"
 "\n"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:415
+#: src/teikr/ui/config_window.py:416
 msgid ""
 "Fix these fields before saving:\n"
 "\n"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:426
+#: src/teikr/ui/config_window.py:431
 msgid "Config Saved"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:427
+#: src/teikr/ui/config_window.py:432
 msgid ""
 "Settings saved successfully.\n"
 "\n"
@@ -2887,7 +2910,7 @@ msgid "Language"
 msgstr ""
 
 #: src/teikr/ui/prompts/blacklist_modify_window.py:138 src/teikr/ui/prompts/blacklist_modify_window.py:144
-#: src/teikr/ui/prompts/blacklist_modify_window.py:179 src/teikr/ui/prompts/blacklist_window.py:789
+#: src/teikr/ui/prompts/blacklist_modify_window.py:179 src/teikr/ui/prompts/blacklist_window.py:807
 msgid "No language"
 msgstr ""
 
@@ -3139,7 +3162,7 @@ msgstr ""
 msgid "Language:"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:279 src/teikr/ui/prompts/blacklist_window.py:788
+#: src/teikr/ui/prompts/blacklist_window.py:279 src/teikr/ui/prompts/blacklist_window.py:806
 msgid "All"
 msgstr ""
 
@@ -3196,7 +3219,7 @@ msgid "Item"
 msgstr ""
 
 #: src/teikr/ui/prompts/blacklist_window.py:455 src/teikr/ui/prompts/blacklist_window.py:499
-#: src/teikr/ui/prompts/blacklist_window.py:868 src/teikr/ui/prompts/blacklist_window.py:969
+#: src/teikr/ui/prompts/blacklist_window.py:886 src/teikr/ui/prompts/blacklist_window.py:987
 msgid "Disabled"
 msgstr ""
 
@@ -3245,55 +3268,67 @@ msgstr ""
 
 #: src/teikr/ui/prompts/blacklist_window.py:652
 msgid ""
-"Backend: ONNX CLIP if an .onnx model path is set in Config → Torch CLIP if the clip package is available → n-gram "
-"cosine (always available, character-level only)."
+"Backend: ONNX CLIP when the CLIP model path in Config ends in .onnx, Torch CLIP (clip package) for any other path or "
+"model name, n-gram cosine (character-level only) when no path is set or the CLIP backend fails to load."
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:661
+#: src/teikr/ui/prompts/blacklist_window.py:666
 msgid "Apply && Save"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:663
+#: src/teikr/ui/prompts/blacklist_window.py:668
 msgid "Apply settings and rebuild the similarity engine."
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:670
+#: src/teikr/ui/prompts/blacklist_window.py:676
+msgid "Backend in use: none (no enabled phrases)."
+msgstr ""
+
+#: src/teikr/ui/prompts/blacklist_window.py:678
+msgid "Backend in use: n-gram cosine. {0}"
+msgstr ""
+
+#: src/teikr/ui/prompts/blacklist_window.py:682
+msgid "Backend in use: {0}"
+msgstr ""
+
+#: src/teikr/ui/prompts/blacklist_window.py:687
 msgid "Add Phrase"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:670
+#: src/teikr/ui/prompts/blacklist_window.py:687
 msgid "Enter blocked concept:"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:696
+#: src/teikr/ui/prompts/blacklist_window.py:714
 msgid "Similarity settings saved ({0} phrases, threshold {1:.0%})"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:855
+#: src/teikr/ui/prompts/blacklist_window.py:873
 msgid "Removed item: {0}"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:871
+#: src/teikr/ui/prompts/blacklist_window.py:889
 msgid "Item \"{0}\" is now {1}"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:873 src/teikr/ui/prompts/blacklist_window.py:973
+#: src/teikr/ui/prompts/blacklist_window.py:891 src/teikr/ui/prompts/blacklist_window.py:991
 msgid "enabled"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:873 src/teikr/ui/prompts/blacklist_window.py:973
+#: src/teikr/ui/prompts/blacklist_window.py:891 src/teikr/ui/prompts/blacklist_window.py:991
 msgid "disabled"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:886
+#: src/teikr/ui/prompts/blacklist_window.py:904
 msgid "Concepts revealed"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:901
+#: src/teikr/ui/prompts/blacklist_window.py:919
 msgid "Confirm Clear Blacklist"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:902
+#: src/teikr/ui/prompts/blacklist_window.py:920
 msgid ""
 "Are you sure you want to clear all blacklist items?\n"
 "\n"
@@ -3302,15 +3337,15 @@ msgid ""
 "Do you want to continue?"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:914
+#: src/teikr/ui/prompts/blacklist_window.py:932
 msgid "Cleared item blacklist"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:922
+#: src/teikr/ui/prompts/blacklist_window.py:940
 msgid "Confirm Load Default Blacklist"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:923
+#: src/teikr/ui/prompts/blacklist_window.py:941
 msgid ""
 "Are you sure you want to load the default blacklist?\n"
 "\n"
@@ -3319,31 +3354,31 @@ msgid ""
 "Do you want to continue?"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:931
+#: src/teikr/ui/prompts/blacklist_window.py:949
 msgid "Loaded default blacklist"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:935
+#: src/teikr/ui/prompts/blacklist_window.py:953
 msgid "Error loading default blacklist"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:936
+#: src/teikr/ui/prompts/blacklist_window.py:954
 msgid "Could not decrypt or load the default blacklist."
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:957
+#: src/teikr/ui/prompts/blacklist_window.py:975
 msgid "Removed model blacklist item: {0}"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:971
+#: src/teikr/ui/prompts/blacklist_window.py:989
 msgid "Model item '{0}' is now {1}"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:981
+#: src/teikr/ui/prompts/blacklist_window.py:999
 msgid "Confirm Clear Model Blacklist"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:982
+#: src/teikr/ui/prompts/blacklist_window.py:1000
 msgid ""
 "Are you sure you want to clear all model blacklist items?\n"
 "\n"
@@ -3352,31 +3387,31 @@ msgid ""
 "Do you want to continue?"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:994
+#: src/teikr/ui/prompts/blacklist_window.py:1012
 msgid "Cleared model blacklist items"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1005
+#: src/teikr/ui/prompts/blacklist_window.py:1023
 msgid "A backup is kept for {0} days and can be restored from this window."
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1007
+#: src/teikr/ui/prompts/blacklist_window.py:1025
 msgid "A backup is kept until you restore or discard it from this window."
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1019
+#: src/teikr/ui/prompts/blacklist_window.py:1037
 msgid "Restored {0} tag blacklist items"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1032
+#: src/teikr/ui/prompts/blacklist_window.py:1050
 msgid "Restored {0} model blacklist items"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1047
+#: src/teikr/ui/prompts/blacklist_window.py:1065
 msgid "Confirm Discard Backup"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1048
+#: src/teikr/ui/prompts/blacklist_window.py:1066
 msgid ""
 "Permanently delete the backup of the cleared items?\n"
 "\n"
@@ -3385,111 +3420,111 @@ msgid ""
 "Do you want to continue?"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1056
+#: src/teikr/ui/prompts/blacklist_window.py:1074
 msgid "Discarded blacklist backup"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1069
+#: src/teikr/ui/prompts/blacklist_window.py:1087
 msgid "Discard backup"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1091
+#: src/teikr/ui/prompts/blacklist_window.py:1109
 msgid "{0} cleared items can be restored"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1098
+#: src/teikr/ui/prompts/blacklist_window.py:1116
 msgid "Not Implemented"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1099
+#: src/teikr/ui/prompts/blacklist_window.py:1117
 msgid "Preview all models not implemented yet."
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1140
+#: src/teikr/ui/prompts/blacklist_window.py:1158
 msgid "Added item to blacklist: {0}"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1140
+#: src/teikr/ui/prompts/blacklist_window.py:1158
 msgid "Modified blacklist item: {0}"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1158
+#: src/teikr/ui/prompts/blacklist_window.py:1176
 msgid "Model blacklist updated: {0}"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1176
+#: src/teikr/ui/prompts/blacklist_window.py:1194
 msgid "Blacklist mode set to: {0}"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1185
+#: src/teikr/ui/prompts/blacklist_window.py:1203
 msgid "Blacklist prompt mode set to: {0}"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1194
+#: src/teikr/ui/prompts/blacklist_window.py:1212
 msgid "Model blacklist mode set to: {0}"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1205
+#: src/teikr/ui/prompts/blacklist_window.py:1223
 msgid "Silent removal set to: {0}"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1216
+#: src/teikr/ui/prompts/blacklist_window.py:1234
 msgid "Name matched blacklist item set to: {0}"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1224
+#: src/teikr/ui/prompts/blacklist_window.py:1242
 msgid "Import Blacklist"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1225 src/teikr/ui/prompts/blacklist_window.py:1274
+#: src/teikr/ui/prompts/blacklist_window.py:1243 src/teikr/ui/prompts/blacklist_window.py:1292
 msgid "All supported (*.csv *.json *.txt);;CSV (*.csv);;JSON (*.json);;Text (*.txt)"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1237
+#: src/teikr/ui/prompts/blacklist_window.py:1255
 msgid "Successfully imported blacklist"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1240 src/teikr/ui/prompts/blacklist_window.py:1289
+#: src/teikr/ui/prompts/blacklist_window.py:1258 src/teikr/ui/prompts/blacklist_window.py:1307
 msgid "Import Error"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1245
+#: src/teikr/ui/prompts/blacklist_window.py:1263
 msgid "Import Warnings"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1254
+#: src/teikr/ui/prompts/blacklist_window.py:1272
 msgid "Export Blacklist"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1255
+#: src/teikr/ui/prompts/blacklist_window.py:1273
 msgid "CSV (*.csv);;JSON (*.json);;Text (*.txt)"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1266
+#: src/teikr/ui/prompts/blacklist_window.py:1284
 msgid "Successfully exported blacklist"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1268 src/teikr/ui/prompts/blacklist_window.py:1303
+#: src/teikr/ui/prompts/blacklist_window.py:1286 src/teikr/ui/prompts/blacklist_window.py:1321
 msgid "Export Error"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1273
+#: src/teikr/ui/prompts/blacklist_window.py:1291
 msgid "Import Model Blacklist"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1286
+#: src/teikr/ui/prompts/blacklist_window.py:1304
 msgid "Successfully imported model blacklist"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1294
+#: src/teikr/ui/prompts/blacklist_window.py:1312
 msgid "Export Model Blacklist"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1295
+#: src/teikr/ui/prompts/blacklist_window.py:1313
 msgid "JSON (*.json)"
 msgstr ""
 
-#: src/teikr/ui/prompts/blacklist_window.py:1301
+#: src/teikr/ui/prompts/blacklist_window.py:1319
 msgid "Successfully exported model blacklist"
 msgstr ""
 

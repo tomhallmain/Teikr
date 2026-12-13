@@ -36,6 +36,10 @@ transformers >= 4.37
 torch
 torchvision
 
+# The blacklist's similarity check with a Torch CLIP model (clip_model_path,
+# ViT-B/32 by default); without it the check compares character n-grams.
+openai-clip
+
 # VLM backend, both optional:
 #   accelerate    — loads the model without briefly holding the weights twice
 #                   in RAM. Skipped automatically when absent.

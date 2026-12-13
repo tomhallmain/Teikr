@@ -649,12 +649,17 @@ class BlacklistWindow(SmartDialog):
 
         # ── Backend note ──────────────────────────────────────────
         note = QLabel(
-            _("Backend: ONNX CLIP if an .onnx model path is set in Config → "
-              "Torch CLIP if the clip package is available → n-gram cosine "
-              "(always available, character-level only).")
+            _("Backend: ONNX CLIP when the CLIP model path in Config ends in "
+              ".onnx, Torch CLIP (clip package) for any other path or model "
+              "name, n-gram cosine (character-level only) when no path is set "
+              "or the CLIP backend fails to load.")
         )
         note.setWordWrap(True)
         layout.addWidget(note)
+        self._sim_backend_label = QLabel()
+        self._sim_backend_label.setWordWrap(True)
+        layout.addWidget(self._sim_backend_label)
+        self._refresh_similarity_backend_label()
 
         # ── Apply button ──────────────────────────────────────────
         btn_row = QHBoxLayout()
@@ -664,6 +669,18 @@ class BlacklistWindow(SmartDialog):
         btn_row.addStretch()
         btn_row.addWidget(apply_btn)
         layout.addLayout(btn_row)
+
+    def _refresh_similarity_backend_label(self) -> None:
+        engine = Blacklist.get_similarity_engine()
+        if engine is None:
+            text = _("Backend in use: none (no enabled phrases).")
+        elif engine.fallback_reason:
+            text = _("Backend in use: n-gram cosine. {0}").format(engine.fallback_reason)
+        else:
+            display_names = {"onnx_clip": "ONNX CLIP", "torch_clip": "Torch CLIP"}
+            name = display_names.get(engine.backend_name, engine.backend_name)
+            text = _("Backend in use: {0}").format(name)
+        self._sim_backend_label.setText(text)
 
     def _sim_add_phrase(self) -> None:
         text, ok = QInputDialog.getText(
@@ -691,6 +708,7 @@ class BlacklistWindow(SmartDialog):
         Blacklist.set_similarity_threshold(self._sim_threshold_spin.value())
         Blacklist.set_similarity_phrase_items(items)
         blacklist_state.store_blacklist()
+        self._refresh_similarity_backend_label()
         enabled_count = sum(1 for it in items if it.enabled)
         self._app_actions.toast(
             _("Similarity settings saved ({0} phrases, threshold {1:.0%})").format(

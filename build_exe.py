@@ -391,12 +391,16 @@ def _common_args(exe_name: str, unpack_prefix: str, version: str, build_id: str,
         "--include-distribution-metadata=keyring",
         *[f"--include-distribution-metadata={p}" for p in TRANSFORMERS_PROBED_DISTRIBUTIONS],
         # TorchScript compiles Python functions from their source, which a
-        # build does not ship; nothing in the app uses it.
+        # build does not ship. This also breaks torch.jit.load, which OpenAI's
+        # CLIP weights need; lib/clip_loader.py loads those without it.
         "--module-parameter=torch-disable-jit=yes",
         # The MCP SDK reads its own version from package metadata, and uvicorn
         # loads its protocol and event-loop modules by name.
         "--include-distribution-metadata=mcp",
         "--include-package=uvicorn",
+        # clip reads its BPE vocab (bpe_simple_vocab_16e6.txt.gz) from beside
+        # its modules.
+        "--include-package-data=clip",
         *[f"--include-package={p}" for p in PILLOW_PLUGINS],
         # SD Prompt Reader is loaded from its own checkout (sd_prompt_reader_loc)
         # at runtime, so its dependencies must be in the build.

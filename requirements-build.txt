@@ -32,4 +32,5 @@ onnxruntime
 transformers >= 4.37
 torch
 torchvision
+openai-clip
 mcp
