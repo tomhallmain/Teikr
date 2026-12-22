@@ -223,18 +223,12 @@ fabric
 felt
 honeycomb
 ivory
-jasper
 lamp oil
 leather
 lumber
-mica
 mohair
 nacre
-nephrite
 noil
-obsidian
-onyx
-peridot
 plaster
 pumice
 pyroxene
@@ -310,7 +304,6 @@ driftwood
 horseshoe
 mulch
 pumice
-rock crystal (clear quartz)
 rock face
 rubble
 sand
@@ -320,13 +313,9 @@ spiderweb
 spiderwebs
 stone
 
-# Gemstones and minerals
-agate
+# Minerals
 amphibole
-beryl
-carnelian
 electrum
-feldspar
 gypsum
 limestone
 marble
@@ -444,7 +433,6 @@ roundel
 satellites
 scales
 scoop
-shining diamond
 situla
 spring-loaded
 squinch
@@ -492,7 +480,6 @@ wreckage
 zip tie
 
 $$random_word sandwich
-agate
 airplane safety brochure
 aluminum foil
 alumni
@@ -503,7 +490,6 @@ bag of $$random_word
 bar chart
 barrel distortion
 barrel-vaulted
-beryl
 bronze
 box set
 brazier
@@ -513,7 +499,6 @@ calico fabric
 Capodimonte porcelain
 card
 cargo
-carnelian
 cement render
 chart
 circuit
@@ -535,7 +520,6 @@ earthenware
 electrum
 enamel
 faille fabric
-feldspar
 floor lights
 floor plan
 foam
@@ -605,7 +589,6 @@ pediment
 pentium
 periodic table
 blizzard
-crystal
 dna and proteins
 fireflies
 gesso
@@ -628,7 +611,6 @@ Queen Anne towers
 quilt
 reflection in the [[side,windshield,window,glasses]] of $$random_word
 rivets
-rock crystal (clear quartz)
 roentgens
 rotor
 Royalty
@@ -754,7 +736,6 @@ screw
 seal
 servo
 sheep
-shining diamond
 silver
 sinews
 sky
@@ -903,40 +884,6 @@ wing commander
 x-com ufo defense
 x-men
 yoshi's island
-alexandrite
-aquamarine
-black diamond
-black opal
-blue diamond
-blue sapphire
-citrine
-diamond
-fire opal
-garnet
-green sapphire
-jet
-kornerupine
-kunzite
-lapis lazuli
-moonstone
-morganite
-opal
-pearl
-pink diamond
-pink sapphire
-quartz
-red diamond
-red garnet
-red spinel
-spinels
-spinel
-tanzanite
-topaz
-tourmaline
-tsavorite
-yellow diamond
-yellow sapphire
-zircon
 ability
 abroad
 access

@@ -92,7 +92,7 @@ WILDCARD_TO_TARGET: dict[str, str | None] = {
 
     # ── object.txt (existing) ───────────────────────────────────────────────
     "game":               "object.txt",
-    "gem":                "object.txt",
+    "gem":                "objects_gems.txt",
     "noun-general":       "object.txt",    # large; review before bulk import
     "ship":               "object.txt",
     "still-life":         "object.txt",

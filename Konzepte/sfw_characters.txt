@@ -6294,8 +6294,6 @@ Elfen
 Explosion
 Reißzahn
 Gestalt
-Edelsteine
-Edelsteine
 Sanfter Wind
 Kobold
 Kobolde

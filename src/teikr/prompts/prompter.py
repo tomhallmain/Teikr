@@ -1286,6 +1286,8 @@ class Prompter:
             concept = Prompter._choose(concepts.get_media_features(ConceptConfiguration(1, 1)))
         elif name.startswith("obj"):
             concept = Prompter._choose(concepts.get_objects(ConceptConfiguration(1, 1)))
+        elif name in ("gem", "gems"):
+            concept = Prompter._choose(concepts.get_gems(ConceptConfiguration(1, 1)))
         elif name.startswith("plant") or name.startswith("flora"):
             concept = Prompter._choose(concepts.get_plants(ConceptConfiguration(1, 1)))
         elif name.startswith("concept"):

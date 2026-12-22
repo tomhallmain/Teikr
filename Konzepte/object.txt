@@ -207,18 +207,12 @@ Stoff
 Filz
 Wabe
 Elfenbein
-Jaspis
 Lampenöl
 Leder
 Schnittholz
-Glimmer
 Mohair
 Perlmutt
-Nephrit
 Noil
-Obsidian
-Onyx
-Peridot
 Gips
 Bimsstein
 Pyroxen
@@ -284,7 +278,6 @@ Treibholz
 Hufeisen
 Mulch
 Bimsstein
-Bergkristall (klarer Quarz)
 Felswand
 Schutt
 Sand
@@ -293,12 +286,8 @@ Speläothem
 Spinnennetz
 Spinnennetze
 Stein
-Achat
 Amphibol
-Beryll
-Karneol
 Elektrum
-Feldspat
 Gips
 Kalkstein
 Marmor
@@ -410,7 +399,6 @@ Rundrelief
 Satelliten
 Waage
 Schaufel
-leuchtender Diamant
 Situla
 federgeladen
 Trachttrommel
@@ -447,7 +435,6 @@ Schnur
 Trümmer
 Kabelbinder
 $$random_word Sandwich
-Achat
 Flugzeug-Sicherheitsbroschüre
 Aluminiumfolie
 Alumni
@@ -458,7 +445,6 @@ Tasche mit $$random_word
 Balkendiagramm
 Tonnenverzeichnung
 tonnengewölbt
-Beryll
 Bronze
 Box-Set
 Kohlenbecken
@@ -468,7 +454,6 @@ Kaliko-Stoff
 Capodimonte-Porzellan
 Karte
 Fracht
-Karneol
 Zementputz
 Diagramm
 Schaltkreis
@@ -490,7 +475,6 @@ Steinzeug
 Elektrum
 Emaille
 Faille-Stoff
-Feldspat
 Bodenleuchten
 Grundriss
 Schaum
@@ -562,7 +546,6 @@ Giebel
 Pentium
 Periodensystem
 Blizzard
-Kristall
 DNA und Proteine
 Glühwürmchen
 Gesso
@@ -585,7 +568,6 @@ Queen-Anne-Türme
 Quilt
 Reflexion im [[Seitenspiegel,Frontscheibe,Fenster,Brille]] von $$random_word
 Nieten
-Bergkristall (klarer Quarz)
 Röntgenstrahlen
 Rotor
 Königshaus
@@ -711,7 +693,6 @@ Schraube
 Dichtung
 Servo
 Schaf
-leuchtender Diamant
 Silber
 Sehnen
 Himmel
@@ -857,40 +838,6 @@ Wing Commander
 X-COM: UFO Defense
 X-Men
 Yoshi's Island
-Alexandrit
-Aquamarin
-schwarzer Diamant
-schwarzer Opal
-blauer Diamant
-blauer Saphir
-Citrin
-Diamant
-Feueropal
-Granat
-grüner Saphir
-Jet
-Kornerupin
-Kunzit
-Lapislazuli
-Mondstein
-Morganit
-Opal
-Perle
-rosa Diamant
-rosa Saphir
-Quarz
-roter Diamant
-roter Granat
-roter Spinell
-Spinelle
-Spinell
-Tansanit
-Topas
-Turmalin
-Tsavorit
-gelber Diamant
-gelber Saphir
-Zirkon
 Fähigkeit
 im Ausland
 Zugang

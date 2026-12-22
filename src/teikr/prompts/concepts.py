@@ -719,9 +719,14 @@ class Concepts:
         objects.extend(Concepts.load(SFW.objects_cosmic))
         objects.extend(Concepts.load(SFW.objects_food))
         objects.extend(Concepts.load(SFW.objects_furniture))
+        objects.extend(Concepts.load(SFW.objects_gems))
         objects.extend(Concepts.load(SFW.objects_rpg))
         objects.extend(Concepts.load(SFW.objects_scifi))
         return Concepts.sample_whitelisted(objects, low, high, self.prompt_mode)
+
+    def get_gems(self, concept_config: ConceptConfiguration, multiplier: float = 1.0) -> list[str]:
+        low, high = concept_config.get_adjusted_range(multiplier)
+        return Concepts.sample_whitelisted(Concepts.load(SFW.objects_gems), low, high, self.prompt_mode)
 
     def get_plants(self, concept_config: ConceptConfiguration, multiplier: float = 1.0) -> list[str]:
         low, high = concept_config.get_adjusted_range(multiplier)
@@ -1467,6 +1472,7 @@ class SFW:
     objects_cosmic = "objects_cosmic.txt"
     objects_food = "objects_food.txt"
     objects_furniture = "objects_furniture.txt"
+    objects_gems = "objects_gems.txt"
     objects_rpg = "objects_rpg.txt"
     objects_scifi = "objects_scifi.txt"
     plants = "plants.txt"

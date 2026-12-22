@@ -6315,8 +6315,6 @@ Elves
 Explosion
 Fang
 Figure
-Gems
-Gemstones
 Gentle Wind
 Goblin
 Goblins

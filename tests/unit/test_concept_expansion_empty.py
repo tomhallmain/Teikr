@@ -10,7 +10,7 @@ color and then drop it if it happened to be "rainbow".
 
 import pytest
 
-from teikr.prompts.concepts import Concepts, ConceptConfiguration
+from teikr.prompts.concepts import SFW, Concepts, ConceptConfiguration
 from teikr.prompts.prompter import Prompter
 from teikr.globals import PromptMode
 
@@ -115,3 +115,25 @@ class TestApplyExpansionsWithEmptyCategory:
         result = Prompter.apply_expansions("a $color sunset", concepts=concepts)
         assert "$color" not in result
         assert "rainbow" in result
+
+
+# ---------------------------------------------------------------------------
+# $$gem draws from the gems file only
+# ---------------------------------------------------------------------------
+
+class TestGemVariable:
+    @pytest.fixture
+    def file_concepts(self, monkeypatch):
+        """A Concepts instance whose every category file yields its own filename."""
+        monkeypatch.setattr(Concepts, "load", staticmethod(lambda filename: [filename]))
+        monkeypatch.setattr(Concepts, "ensure_dictionary_loaded", staticmethod(lambda: None))
+        return Concepts(PromptMode.SFW, get_specific_locations=False)
+
+    @pytest.mark.parametrize("name", ["gem", "gems"])
+    def test_selects_from_the_gems_file(self, file_concepts, name):
+        assert Prompter._select_concept(name, file_concepts) == SFW.objects_gems
+
+    @pytest.mark.parametrize("template", ["$$gem necklace", "$$gem-Halskette"])
+    def test_expands_inside_a_concept(self, file_concepts, template):
+        expanded = Prompter.apply_expansions(template, concepts=file_concepts)
+        assert expanded == template.replace("$$gem", SFW.objects_gems)
