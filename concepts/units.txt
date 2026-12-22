@@ -61,6 +61,7 @@ liters
 milliliters
 pints
 quarts
+steres
 tablespoons
 teaspoons
 

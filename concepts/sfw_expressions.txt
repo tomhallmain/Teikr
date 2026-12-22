@@ -4,6 +4,7 @@
 acrimony
 afeared
 Agitated
+agreed
 ahem
 alas
 alert
@@ -35,6 +36,7 @@ Bitter
 blah blah
 blank expression
 blank stare
+blimey
 Blissful
 blithe
 blushing
@@ -45,6 +47,7 @@ Carefree
 Cautious
 chagrin
 Cheerful
+chipper
 chortle
 Composed
 concerned
@@ -56,6 +59,9 @@ contented
 conundrum
 crabby
 creepy smile
+criminy
+cripes
+crivvens
 cross-eyed
 crying
 Curious
@@ -89,6 +95,7 @@ frenzied
 fretful
 fury
 fussy
+gadzooks
 gibe
 gleeful
 gratified
@@ -208,6 +215,7 @@ none the wiser
 nonplussed
 nope
 nuh-uh
+odds bodkins
 oh no
 Oho!
 Okay...
@@ -223,6 +231,7 @@ Panicked
 peevish
 panache
 Pensive
+perchance
 Perplexed
 Pessimistic
 petulant
@@ -261,6 +270,7 @@ scruple
 shame
 sheepish
 shrug
+shush
 Shy
 side-eye
 sighing
@@ -286,6 +296,7 @@ Solemn
 somber
 sourpuss
 Spirited
+spurned
 standoffish
 staring intensely
 staring surreptitiously
@@ -296,11 +307,13 @@ stinkeye
 stoic
 straining
 Stressed
+strewth
 sulk
 sulky
 sullen
 surly
 surprised
+surreptitious
 suspicion
 Suspicious
 Tearful
@@ -311,6 +324,7 @@ then again
 thinking face
 Thoughtful
 thrilled
+Tiralala
 tired
 trained eye
 tranquil

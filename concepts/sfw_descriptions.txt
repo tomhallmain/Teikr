@@ -31,6 +31,8 @@ akin to $$random_word
 aligned with $$random_word
 alike
 all shook up
+all-expenses-paid
+all-inclusive
 all-time
 allegorical
 allowable
@@ -48,6 +50,7 @@ anomalous
 approximate
 aptitude
 arable
+arbitrary
 arcane
 archaic
 archetypal
@@ -57,6 +60,7 @@ arioso
 arisen
 as thin as a hair
 ascendant
+askant
 aspiration
 astute
 at a loss
@@ -81,6 +85,7 @@ backdated
 ballistic
 balmy
 bar none
+barbed
 bare-knuckle
 barren
 based
@@ -117,12 +122,14 @@ by-the-book
 callous
 cantankerous
 capricious
+centrifugal
 certain
 chancy
 charade
 charred
 chatlyant
 cheap
+cheeky
 chock-a-block
 clamped-on
 cleft
@@ -132,12 +139,14 @@ cogent
 cognizant
 coherent
 collapsed
+colloquial
 color-coded
 committed
 compacted
 complementary
 complimentary
 comprehensive
+concatenated
 concealed
 conceited
 conditional
@@ -146,6 +155,7 @@ conscience
 conscientious
 conscious
 consecutive
+consistent
 constant
 crafty
 crooked
@@ -250,6 +260,7 @@ favorable
 feathered
 feeble
 feral
+festooned
 fettered
 feudal
 fibrous
@@ -301,6 +312,7 @@ glacial
 glib
 glistening
 glorious
+go-to
 godlike
 godly
 good-tempered
@@ -312,6 +324,7 @@ gratis
 groovy
 guarded
 habitual
+hair-raising
 hale
 hard-hearted
 hardened
@@ -350,6 +363,8 @@ in a tizzy
 in high regard
 in jest
 in shape
+in such a manner
+in such a way as to
 in tip-top shape
 in use
 incarnate
@@ -357,6 +372,7 @@ incidental
 incendiary
 inconsistent
 incremental
+incriminating
 indefinite
 inept
 inert
@@ -433,11 +449,13 @@ marred
 marvelous
 massless
 matter-of-fact
+maxed-out
 meager
 mean
 measly
 medial
 medium-sized
+merited
 meritous
 merry
 metric
@@ -494,6 +512,7 @@ of great stature
 on a diet
 on-demand
 one of the good ones
+one-way
 oomph
 operational
 opportunistic
@@ -506,6 +525,8 @@ osseous
 ostentatious
 otiose
 overbearing
+overeager
+overkill
 overloaded
 overt
 packed
@@ -541,6 +562,7 @@ potted
 powerful
 precipitous
 premier
+prepaid
 preworn
 pricey
 primal
@@ -554,6 +576,7 @@ promoted
 proscriptive
 prosperous
 protozoic
+pulchritudinous
 pursuant to $$random_word
 quadratic
 quaint
@@ -670,6 +693,7 @@ sincere
 single file
 skinny
 slangy
+slapdash
 slated
 slick
 slim
@@ -725,6 +749,8 @@ sublime
 subpar
 subsidiary
 subtle
+successive
+successively
 such and such
 superdry
 superficial
@@ -803,6 +829,7 @@ unguarded
 unilateral
 united
 unkillable
+unmerited
 unmoving
 unnatural
 unobtrusive
@@ -1072,6 +1099,7 @@ annual
 another
 antique
 any
+any old
 apprehensive
 appropriate
 apt
@@ -1145,6 +1173,7 @@ clueless
 clumsy
 cluttered
 coarse
+cocky
 colorless
 colossal
 comfortable
@@ -1162,8 +1191,10 @@ coordinated
 corny
 corrupt
 costly
+counterproductive
 courageous
 courteous
+couth
 crazy
 creative
 creepy
@@ -1379,6 +1410,7 @@ hideous
 high-level
 hilarious
 hoarse
+hodgepodge
 homely
 honored
 horrible
@@ -1396,6 +1428,7 @@ identical
 idle
 idiotic
 idolized
+igneous
 ignorant
 illegal
 ill-fated
@@ -1595,6 +1628,7 @@ peppery
 perfect
 perfumed
 perky
+pert
 pertinent
 pesky
 phony
@@ -1656,6 +1690,7 @@ quirky
 quixotic
 quizzical
 ragged
+rakish
 rapid
 rash
 raw
@@ -1693,6 +1728,7 @@ salty
 same
 sane
 sarcastic
+saucy
 scaly
 scarce
 scared
@@ -1766,6 +1802,7 @@ starry
 sticky
 stimulating
 straight
+straightforward
 strict
 strident
 studious
@@ -1800,6 +1837,8 @@ thirsty
 thorough
 thorny
 those
+thoughtful
+thoughtless
 threadbare
 thrifty
 thunderous
@@ -1891,6 +1930,7 @@ warmhearted
 wary
 wasteful
 watchful
+waterborne
 waterlogged
 watery
 wavy
@@ -1921,6 +1961,7 @@ wide-eyed
 wiggly
 willing
 wilted
+windborne
 winding
 winged
 wiry
@@ -1948,6 +1989,7 @@ yellowish
 young
 yummy
 zesty
+zingy
 ash blonde
 beige blonde
 blonde highlights

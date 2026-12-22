@@ -47,6 +47,7 @@ adapting
 adding on to
 addressing
 administering
+admiring
 admitting
 admonishing
 adoring
@@ -96,6 +97,7 @@ appeasement
 applying
 appointing
 appreciated
+apprising
 approaching
 archeological dig
 archery
@@ -117,6 +119,7 @@ arts and crafts
 as I suspected
 as long as $$random_word is $$random_word
 asking
+asking too much
 aspiring
 assaying
 assembling
@@ -150,6 +153,7 @@ backseat driving
 bad joke
 badgering
 badminton
+bagging up
 bailing
 baking
 baking a cake
@@ -240,6 +244,7 @@ bouncing
 bouncing around
 bowling
 boxing
+bragging
 braiding
 brain teasers
 bravo
@@ -253,6 +258,7 @@ breakout
 breastfeeding
 brewery games
 Brewing
+bring to a boil
 bringing
 broadcasting
 brouhaha
@@ -277,6 +283,7 @@ buying a round
 buzz off
 buzzer
 buzzing
+bypass
 c-c-c-combo!
 cacophony
 cadence
@@ -353,6 +360,7 @@ Choreographing
 chores
 churning
 churning butter
+claiming
 clamor
 clamping
 clattering
@@ -407,6 +415,7 @@ concealing
 concert or choir photography
 Concocting
 confabulation
+confiscating
 confuting
 conjecture
 conjuring
@@ -641,6 +650,7 @@ emote
 employing
 emulation
 en garde
+enamoring
 encoding
 encouraging
 end up $$random_word
@@ -650,6 +660,7 @@ endorsing
 endowing
 engulfing
 enhance!
+enlightening
 enlivening
 ensnared
 entering
@@ -670,6 +681,7 @@ evaporating
 even I knew that
 evening [[it,the $$random_word]] out
 evening out
+evincing
 evoking
 exacting
 exalting
@@ -747,6 +759,7 @@ fine-tuning
 firing
 firing a petard
 fishing
+fist bump
 fitness
 fixing to $$random_word
 flagging
@@ -787,6 +800,7 @@ Forming
 fought
 found [[you,it]] !
 freaking out
+free throw
 freezing
 fretting
 frisbee
@@ -816,6 +830,7 @@ Garnishing
 gathering
 gearing up
 generating
+genuflecting
 Germinating
 Gesticulating
 gesturing
@@ -869,6 +884,7 @@ got the morbs
 gracing
 grand slam
 granting
+grappling
 grasping
 greetings
 grinding
@@ -884,6 +900,7 @@ gunfire
 Gusting
 gusts
 gymnastics
+gyrations
 haggling
 Hail!
 hair styling
@@ -891,6 +908,7 @@ halt!
 halving
 hand lettering
 handing it over
+handing off
 handing out $$random_word
 handoff
 hanging
@@ -938,6 +956,7 @@ here they come!
 hiding
 hiding from $$random_word
 high school
+hijacking
 hindering
 hinting
 hinting at
@@ -982,6 +1001,7 @@ how dare you!
 how go ye?
 howling
 hubbub
+huff and puff
 hugging
 hugging a friend
 Hullaballooing
@@ -996,6 +1016,7 @@ hushing
 hustling
 hypermilling
 Hyperspacing
+hyperventilating
 I can't do it
 I double dog dare you
 I haven't the faintest idea!
@@ -1047,6 +1068,7 @@ Infusing
 inhaling
 inheritance
 innovating
+inquest
 inquiring
 inscribing
 insisting
@@ -1137,6 +1159,7 @@ laundry
 lawn games
 lawsuit
 laying
+layover
 lazy day
 leading
 leading [[me,you,him,her,it,us,them]] in
@@ -1180,6 +1203,7 @@ locking on[[to it,]]
 log rolling
 logging
 Lollygagging
+longing for
 looking
 looking at $$random_word
 looking down
@@ -1219,6 +1243,7 @@ making breakfast
 making dolls
 making dream catchers
 making fun of $$random_word
+making inroads
 making money
 maligning
 malingering
@@ -1233,8 +1258,10 @@ marking down
 marking up
 marooned
 mason jars (vintage)
+maxing out
 mea culpa
 meandering
+meaning to
 measuring
 measuring up to $$random_word
 meddling
@@ -1298,6 +1325,7 @@ mounting
 moving
 mowing the lawn
 muahahaha... he fell right into my "$$random_word trap!"
+mugging up
 Mulling
 mulling it over
 murmur
@@ -1370,6 +1398,7 @@ opening
 opening a can
 opening a door
 operating
+opposing
 opposite day
 orating
 Orbiting
@@ -1467,6 +1496,7 @@ pilates
 pinching
 ping
 pioneer
+piquing
 pirouette
 pitching
 pitter-patter
@@ -1551,8 +1581,10 @@ providing
 proving
 prowling
 pruning
+prying
 prying open
 public hearing
+publicity stunt
 pulling
 pulling $$random_word out of a hat
 pulling a U-ie
@@ -1560,6 +1592,7 @@ pulling away
 pulling down
 pulling over
 pulling through
+pulling together
 pulling up
 pumping iron
 punching
@@ -1585,6 +1618,7 @@ on a quest
 quadrupling
 Quantumizing
 quarreling
+quashing
 questing
 question
 quibbling
@@ -1670,6 +1704,7 @@ reloading
 relying
 remaining
 remanding
+remap
 remark
 remastering
 remonstrating
@@ -1679,6 +1714,7 @@ renouncing
 rent to own
 reopening
 repairing
+repartee
 repast
 repaving
 repelling
@@ -1690,6 +1726,7 @@ requiring
 rescuing
 resealing
 reselling
+resembling
 resetting
 resigning
 resisting
@@ -1955,6 +1992,7 @@ Sock-hopping
 soldering
 soliciting
 solving
+somersault
 song and dance
 sought
 sowing seeds
@@ -1970,6 +2008,7 @@ spelling bee
 spelunking
 spending
 spices from around the world
+spin-dry
 spinning
 spirit bottles
 splicing
@@ -2000,6 +2039,7 @@ star gazing
 starting [[anew,fresh,over]]
 starting the $$random_word
 starting the car
+starting to turn
 stashing
 statement
 stationed at his post
@@ -2096,6 +2136,7 @@ taking attendance
 taking fingerprints
 taking it easy
 taking notes
+taking off from the runway
 taking pills
 taking pity on [[him,her,it,them,us,me]]
 taking turns
@@ -2172,6 +2213,7 @@ Topsy-turvying
 torrent
 tossing
 toting
+toting around
 touchdown!
 tour
 touting
@@ -2231,6 +2273,7 @@ try me
 turning
 typing on a keyboard
 ultimatum
+unboxing
 unburdening
 under a spell
 under siege
@@ -2261,6 +2304,7 @@ upend
 upending
 upkeep
 upraising
+uprighting
 uproar
 upsot
 ushering in
@@ -2304,6 +2348,7 @@ waiting on
 walking a tightrope
 wallop
 waltzing
+waltzing in
 wandering
 waning
 wanting
@@ -2386,6 +2431,7 @@ writing
 writing poetry
 yakking
 yammering
+yawing
 yeaning
 yeesh
 yeeting

@@ -12,6 +12,7 @@ adjacent to
 afar
 ahead
 akimbo
+albeit
 all along the $$random_word
 all over
 aloft
@@ -101,14 +102,17 @@ head
 head down
 head forward
 head propped on hand
+head to head
 head turned
 hiding place
 high
 high up
 homeward
+in all directions
 in front of
 in here
 in line
+in one direction
 in or out?
 in the back
 in the front

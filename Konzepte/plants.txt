@@ -166,12 +166,14 @@ Boronia
 Bouvardie
 Buchsbaum
 Afrikanischer Buchsbaum
+Brassica
 Diosma
 Laubbaum
 Buntblättriger Kreuzdorn
 Schmetterlingsflieder
 Günsel
 Bupleurum
+Butterblume
 Schmetterlingsflieder
 Schmetterlingsorchidee
 Kohlpflanze
@@ -277,6 +279,7 @@ Huckleberry-Strauch
 Hortensie
 Bitterer Schleifkraut
 Inkalilie
+Färberwaid
 Efeuranke
 Japhette-Orchidee
 Jasminblüte
@@ -327,6 +330,7 @@ Jungfer im Grünen
 Olivenbaum
 Zwiebelpflanze
 Milchstern
+Korbweide
 Pfingstrose
 Papyrus
 Papyrus Löwenkopf

@@ -1,3 +1,4 @@
+...at no additional cost!
 10 out of 10
 23 skidoo
 [[$$random_word is a ,]]Paper Tiger
@@ -69,6 +70,7 @@ A bull and cow
 A cat may look at a king
 A chain is only as strong as its weakest link
 A chip on [[my,your,his,her,their,one's]] shoulder
+A cinch
 A cut above
 A day late and a dollar short
 A dead ringer
@@ -202,6 +204,8 @@ An eye for an eye, a tooth for a tooth
 An honest man doesn't need to remember much
 An open and shut case
 An ounce of prevention is worth a pound of cure
+And here we are!
+And the rest is history
 And they're off!
 Another day, another dollar
 Another happy landing
@@ -211,6 +215,8 @@ Anything worth doing is hard
 Apples and pears
 April showers bring forth May flowers
 Are you with me so far?
+Are you with me?
+Aren't you coming?
 As a matter of course
 As a matter of fact
 As a tree bends, so shall it grow
@@ -322,6 +328,7 @@ Brown bread
 Brownie points
 Brum brum
 Bucket list
+Buckle up
 Bully for you
 Burn bridges
 Burn the midnight oil
@@ -385,6 +392,7 @@ cold turkey
 Come hell or high water
 Come on down
 Come rain or shine
+Comes to pass
 Company man
 Comparisons are odious
 Compassion fatigue
@@ -418,12 +426,15 @@ Damn with faint praise
 Day surgery
 Dead men tell no tales
 Deal or no deal
+Dear me!
 Denial is not a river in Egypt
 Designated driver
 Designer stubble
 Devil take the hindmost
 Devil's advocate
 Dial [[it,$$random_word]] down
+Dibs on the $$random_word
+Dibs!
 Differently abled
 Dirt bag
 Discretion is the better part of valour
@@ -583,6 +594,7 @@ Fools rush in (where angels fear to tread)
 For here or to go?
 For Hire
 For the birds
+For the lack of $$random_word
 For want of a nail the shoe was lost; for want of a shoe the horse was lost; and for want of a horse the man was lost
 For what it's worth
 Forewarned is forearmed
@@ -635,6 +647,7 @@ Giving it the old college try
 Glass ceiling
 Glass half full
 Go against the grain
+Go ahead please enlighten us
 Go ahead... make my day
 Go back to the drawing board
 Go belly up
@@ -659,9 +672,11 @@ Good to go
 Goody, goody gumdrops
 Gordon Bennett!
 Got my mojo working
+Got your nose
 Graveyard shift
 Great balls of fire
 Great minds think alike
+Great Scott!
 Green with envy
 Gregory Peck
 Gridlock
@@ -747,6 +762,7 @@ Hunt and peck
 Hush puppies
 I come in peace
 I have nothing to declare but my genius
+I just called to say
 I reckon
 I rest my case
 I seem to recall...
@@ -853,6 +869,7 @@ It takes two to tango
 It was meant to be
 It will be the same a hundred years hence
 It will come back and haunt you
+It's a go
 It's a job
 It's a secret
 It's a small world
@@ -893,6 +910,7 @@ Keep your eyes peeled
 Keep your friends close and your enemies closer
 Keep your powder dry
 Keep your secrets
+Keeping it hush-hush
 Keeping up with the Joneses
 Kick the bucket
 Kill the chicken to scare the monkey
@@ -912,6 +930,7 @@ Knowledge is power, guard it well
 La-la land
 Lame duck
 Land ho!
+Larger than life
 Last but not least
 Late lunch makes day go faster
 Laugh all the way to the bank
@@ -990,6 +1009,7 @@ Make him an offer he can't refuse
 Make it so
 Make love not war
 Make or break
+Make the most of $$random_word
 Makes [[my,your,his,her,our,their]] skin [[crawl,creep]]
 Man cave
 Man does not live by bread alone
@@ -1047,6 +1067,7 @@ Mutt and Jeff
 My bad
 My old china
 My old Dutch
+My treat
 My way or the highway
 Nary a one
 Nature abhors a vacuum
@@ -1087,6 +1108,7 @@ No names no pack-drill
 No news is good news
 No one can make you feel inferior without your consent
 No pain no gain
+No reason
 No rest for the wicked
 No room to swing a cat
 No rush
@@ -1179,6 +1201,7 @@ Over the top
 P. D. Q.
 Paddle your own canoe
 Paint the town red
+Pair up
 Parsley seed goes nine times to the Devil
 Partner up
 Pass the buck
@@ -1187,6 +1210,7 @@ Pay the piper
 Peachy keen
 Pearls of wisdom
 Pedal to the metal
+Peekaboo I see you
 Peg out
 Pen and ink
 Pennies from heaven
@@ -1194,6 +1218,7 @@ Penny for your thoughts
 A penny saved makes many
 Penny wise and pound foolish
 Perfect pitch
+Persona non grata
 Pester power
 Pet owners tend to look like their pets
 Peter out
@@ -1277,6 +1302,7 @@ Risk it for a biscuit
 Risk it for the biscuit
 Road apples
 Road rage
+Rock-a-bye baby
 Roll bones
 Rolling in the deep
 Rome [[wasn't,was not]] built in [[a,one]] day
@@ -1310,6 +1336,7 @@ See the light
 Seeing is believing
 Seek and ye shall find
 Selling like hot cakes
+Settle for less
 Sexton Blake
 Shafted
 Shaggy dog story
@@ -1318,6 +1345,7 @@ Shiny are the distant hills
 Shoot down in flames
 Shoot straight
 Shoot the breeze
+Should I stay or should I go
 Shovel ready
 Shrouds have no pockets
 Silver bullet
@@ -1364,6 +1392,7 @@ Spelling-bee
 Spill the beans
 Spin doctor
 Spring forward, fall back
+Stamp of approval
 Stand-up guy
 Start from scratch
 Steal someone's thunder
@@ -1569,6 +1598,7 @@ To each his own
 To err is human, to forgive divine
 To learn a language is to have one more window from which to look at the world
 To make matters worse
+To the contrary!
 To the nth degree
 To the victor go the spoils
 To travel hopefully is a better thing than to arrive
@@ -1585,8 +1615,10 @@ Too many cooks spoil the broth
 Too much rain makes a flood
 Top notch
 Touchy-feely
+Trash or treasure?
 Trick or treat?
 Trouble and strife
+Truer words were never spoken
 Trust but verify
 Truth is more valuable if it takes you a few years to find it
 Truth is stranger than fiction
@@ -1663,6 +1695,7 @@ What the eye does not see (the heart does not grieve over)
 What the eye does not see, the heart does not grieve over
 What you lose on the swings you gain on the roundabouts
 What you see is what you get (wysiwyg)
+What's gotten into you?
 What's not to like?
 What's the harm
 What's the sitch?
@@ -1689,6 +1722,7 @@ Whether you think you can or you think you can't, you're right
 While there is life there is hope
 Whistle and flute
 White elephant
+Who am I kidding?
 Who did this--was it [[you,him,her,them]]?
 Who will bell the cat?
 Who'da thunk it
@@ -1758,3 +1792,4 @@ Youth is wasted on the young
 Zeal without knowledge is fire without light
 Zero tolerance
 Zip [[your,his,her,their]] lip
+Zip it

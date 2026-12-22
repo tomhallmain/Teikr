@@ -23,6 +23,7 @@ first of all
 first up
 formerly
 henceforth
+hiatus
 holiday
 instant
 it's been a minute
@@ -49,6 +50,7 @@ dusk
 not long now
 one more time
 parsec
+postgame
 prolonged
 recently
 since then

@@ -3,6 +3,7 @@ Adventure Racing
 Alpinismus
 Quadfahren
 BASE-Jumping
+Sichern
 BMX-Fahren
 Bobfahren
 Bodyboarding

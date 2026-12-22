@@ -1,8 +1,10 @@
+A Coruña
 Anglia
 Antwerp
 Appomattax
 Arcadia
 Asia Minor
+Avon
 Bosra
 Cairo - Egypt
 Catalonia
@@ -82,6 +84,8 @@ Auxerre - France
 Banff National Park - Canada
 Basque Country
 Bavaria
+Belfast
+Belvedere
 Berlin TV Tower - Germany
 Big Ben - England
 Blood Falls - Red Water Flow
@@ -106,6 +110,7 @@ CN Tower - Canada
 Confluence Of Rhone And Arve Rivers
 Copacabana Beach - Brazil
 Cornwall
+Corunna
 Crater Lake
 Crooked Forest - Spooky Yet Beautiful
 Danakil Depression - The Place With Acid Pools
@@ -118,10 +123,12 @@ Empire State Building - The United States
 Eternal Flame Falls - Nature's Unique Phenomena
 Fairmont Le Château Frontenac - Canada
 Falling Water Pennsylvania
+Ferrol
 Fingal's Cave - Symmeterical Natural Wonder
 Fish River Canyon - Namibia
 Frank Lloyd Wright
 French Riviera
+Galicia
 Gardens by the Bay - Singapore
 Gebel Musa
 Giant Crystal Cave
@@ -136,6 +143,7 @@ Guggenheim Bilbao - Spain
 Gyeongbokgung and Changgyeon Palaces - South Korea
 Hagia Sophia of Thessalonica Church - Greece
 Halong Bay - Vietnam
+Hilo, Hawaii
 Hiroshima Peace Memorial Park - Japan
 Hoover Dam - The United States
 Horseshoe Bend
@@ -149,6 +157,7 @@ Jeronimos Monastery - Lisbon
 Kinkaku-Ji - Golden Pavilion Summer palace
 Koekohe Beach - Beach With Giant Boulders
 La Sagrada Familia - Spain
+Lake Minnehaha
 Lake Natron - Scariest Lake
 Lake Retba - Witness The Pink Waterbody
 Lalibela Rock-Hewn Churches - Ethiopia
@@ -188,6 +197,7 @@ Painted Hills
 Pancake Rocks - Natural Staircases
 Peggy’s Point Lighthouse - Canada
 Pena National Palace - Sintra
+Peoria
 Petra - Jordan
 Petronas Towers - Malaysia
 Picadilly Circus - England
@@ -216,6 +226,7 @@ Seoul Tower - South Korea
 Shwedagon Pagoda - Myanmar
 Skyline Drive
 Slope Point - Windy Spot
+Sorbonne
 Sossusvlei - Namibia
 Spanish Steps - Italy
 Spotted Lake Khiluk - Puddles Of Water
@@ -248,6 +259,7 @@ The Giant's Causeway - Ancient Volcanic Eruption
 The Grand Canyon - The United States
 The Great Mosque of Cordoba - Spain
 The Great Wall of China
+The Groyne
 The Hollywood Sign - The United States
 The Imperial Palace - Japan
 The Liberty Bell
@@ -276,6 +288,7 @@ Tunnel Of Love - Walk Amidst The Greenery
 Uluru - Australia
 Underwater Park - Fun Below The Water
 Victoria Falls - Zimbabwe & Zambia
+Vigo
 Vinicunca Rainbow Mountain
 Washington Monument - The United States
 Wembley Stadium - England

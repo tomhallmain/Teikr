@@ -265,6 +265,7 @@ Biopic
 Doppelbrechung
 Geburtsrecht
 halbierend
+Bister
 Bitmap
 schwarze Ränder
 Schwarzlicht
@@ -330,6 +331,7 @@ Boje
 verbrannt
 verblasste Farben
 überladen
+Besetztzeichen
 Schmetterlingsgarten
 Strebewerk
 Kauf eins, bekomme eins gratis
@@ -490,6 +492,7 @@ vergleichende Analyse
 komplex
 Compluvium
 Komponente
+Verkettung
 konkav
 konkav
 Konzept
@@ -712,6 +715,7 @@ dynamischer Winkel
 dynamisches System
 Dynastie
 Dyn
+E-Print
 Echo
 Verkörperung
 Flair
@@ -893,6 +897,7 @@ Flotte
 flüchtig
 Grillen
 Treibgut
+Schnörkel
 fließend
 Flubber
 Schwankungen
@@ -1288,6 +1293,7 @@ Stufe [[$$number,A,B,G]]
 Stufe $$number
 Schweben
 Lexikon
+Lizenz
 Lebenszyklus
 Lifestyle
 Lichtstreuung
@@ -1341,6 +1347,7 @@ Low-Key-Bild
 Low-Key-Bild
 Tiefpassfilter
 Low-Poly-3D-Render
+die wichtigsten Infos
 niedrigste Auflösung
 GmbH
 lichttragender Äther
@@ -1356,6 +1363,7 @@ Makramee
 Makro
 Makromolekül
 Makulatur
+Färberkrapp
 Mahlstrom
 Maestro
 Magazincover
@@ -1425,6 +1433,7 @@ Mittelalter
 Mihrab
 militärischer Standard
 Millionen
+verhüllender Fluch
 Mindmap
 Mindmap
 Minimalismus
@@ -1664,6 +1673,7 @@ parabolisch
 Paradigma
 Paradoxon
 Absatz
+Absatzzeichen
 Parallaxe
 parallel
 Parallelismus
@@ -1902,6 +1912,7 @@ Rückstoß
 rechteckig
 Schwärzungen
 Rotverschiebung
+redux
 Referenz
 reflektierend
 Spiegelung auf klarem Wasser
@@ -2059,6 +2070,7 @@ Sebka
 Sekante
 Schnitt
 Schnitt
+Paragrafenzeichen
 segmentiert
 segmentiert
 Sektor
@@ -2145,6 +2157,7 @@ verzerrt
 verzerrt
 Reifenspuren
 dünn
+Schädelstudien
 Platte
 schlaff
 Slang
@@ -2349,6 +2362,7 @@ symbolisch
 symbolisch
 Synkope
 symmetrisch
+Synkretisierung
 Synekdoche
 Synopsis
 Syntax
@@ -2380,6 +2394,7 @@ Fernsehantenne
 Tempera
 Spannung
 Zehntel
+tenuto
 Terrakotta
 Terraforming
 Tesla-Spule
@@ -2708,6 +2723,7 @@ Jahrbuchfotos
 Jahrbuchfotos
 Yellow Journalism
 Gelbe Seiten
+Zeichentrickstil des Films Yellow Submarine
 Zebrastreifen
 Zebrastreifen
 Zeitgeist

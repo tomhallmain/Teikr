@@ -12,6 +12,7 @@ angrenzend an
 in der Ferne
 voraus
 Hände in die Hüften gestemmt
+wenngleich
 die ganze $$random_word entlang
 überall
 hoch oben
@@ -101,14 +102,17 @@ Kopf
 Kopf gesenkt
 Kopf nach vorn
 Kopf auf die Hand gestützt
+Kopf an Kopf
 Kopf gedreht
 Versteck
 hoch
 hoch oben
 heimwärts
+in alle Richtungen
 vor
 hier drinnen
 in einer Reihe
+in eine Richtung
 drinnen oder draußen?
 hinten
 vorne

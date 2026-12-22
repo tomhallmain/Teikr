@@ -48,6 +48,7 @@ Anpassen
 Erweitern
 Anreden
 Verwalten
+bewundern
 Zugeben
 Ermahnen
 Verehren
@@ -97,6 +98,7 @@ Beschwichtigung
 Anwenden
 Ernennen
 Gewürdigt
+in Kenntnis setzen
 Sich nähern
 Archäologische Ausgrabung
 Bogenschießen
@@ -118,6 +120,7 @@ Kunst und Handwerk
 Wie ich vermutet habe
 solange $$random_word $$random_word ist
 Fragen
+zu viel verlangen
 Anstreben
 Prüfen
 Zusammenbauen
@@ -151,6 +154,7 @@ Einmischung von der Rückbank
 Schlechter Witz
 Belästigen
 Badminton
+eintüten
 Kaution stellen
 Backen
 Kuchen backen
@@ -241,6 +245,7 @@ Hüpfen
 Herumhüpfen
 Bowling
 Boxen
+prahlen
 Flechten
 Knobelaufgaben
 Bravo
@@ -254,6 +259,7 @@ Ausbruch
 Stillen
 Brauereispiele
 Brauen
+zum Kochen bringen
 Bringen
 Senden
 Tumult
@@ -278,6 +284,7 @@ Eine Runde ausgeben
 Verschwinde
 Summer
 Summen
+umgehen
 c-c-c-Combo!
 Kakophonie
 Kadenz
@@ -354,6 +361,7 @@ Choreografieren
 Hausarbeit
 Umrühren
 Butter buttern
+beanspruchen
 Lärm
 Klemmen
 Klappern
@@ -408,6 +416,7 @@ Verbergen
 Konzert- oder Chor-Fotografie
 Zusammenbrauen
 Konfabulation
+beschlagnahmen
 Widerlegen
 Vermutung
 Herbeizaubern
@@ -642,6 +651,7 @@ Emote
 Beschäftigen
 Emulation
 En garde
+betören
 Kodieren
 Ermutigen
 Bei $$random_word landen
@@ -651,6 +661,7 @@ Befürworten
 Ausstatten
 Verschlingen
 Verstärken!
+aufklären
 Beleben
 Gefangen
 Betreten
@@ -671,6 +682,7 @@ Verdampfen
 Sogar ich wusste das
 [[Es,Das $$random_word]] ausgleichen
 Ausgleichen
+bekunden
 Hervorrufen
 Exakt
 Erheben
@@ -748,6 +760,7 @@ Feinabstimmung
 Feuern
 Einen Sprengsatz zünden
 Angeln
+Faustgruß
 Fitness
 Im Begriff, $$random_word zu
 Markieren
@@ -788,6 +801,7 @@ Formen
 Gekämpft
 [[Dich,Es]] gefunden!
 Ausflippen
+Freiwurf
 Einfrieren
 Grämen
 Frisbee
@@ -817,6 +831,7 @@ Garnieren
 Sammeln
 Sich rüsten
 Generieren
+das Knie beugen
 Keimen
 Gestikulieren
 Gestikulieren
@@ -870,6 +885,7 @@ Melancholisch sein
 Zieren
 Grand Slam
 Gewähren
+ringen
 Greifen
 Grüße
 Schleifen
@@ -885,6 +901,7 @@ Schussfeuer
 Böen
 Böen
 Gymnastik
+kreisende Bewegungen
 Feilschen
 Heil!
 Frisieren
@@ -892,6 +909,7 @@ Halt!
 Halbieren
 Handlettering
 Übergeben
+übergeben
 $$random_word austeilen
 Übergabe
 Hängen
@@ -939,6 +957,7 @@ Da kommen sie!
 Verstecken
 Vor $$random_word verstecken
 Highschool
+kapern
 Behindern
 Andeuten
 Anspielen auf
@@ -983,6 +1002,7 @@ Wie kannst du es wagen!
 Wie geht es euch?
 Heulen
 Tumult
+schnaufen und keuchen
 Umarmen
 Einen Freund umarmen
 Tumult machen
@@ -997,6 +1017,7 @@ Stillen
 Hetzen
 Hypermiling
 Hyperspace
+hyperventilieren
 Ich kann es nicht
 Ich fordere dich doppelt heraus
 Ich habe keinen blassen Schimmer!
@@ -1048,6 +1069,7 @@ Einweichen
 Einatmen
 Erbschaft
 Innovieren
+gerichtliche Untersuchung
 Nachfragen
 Eingravieren
 Bestehen
@@ -1075,7 +1097,7 @@ Machen wir es?
 Ach so?
 Das ist Schwindel
 Es passiert
-Es ist nicht $$random _word an sich
+Es ist nicht $$random_word an sich
 Es geht los!
 Jucken
 Ich lade ein
@@ -1138,6 +1160,7 @@ Wäsche
 Rasenspiele
 Klage
 Legen
+Zwischenstopp
 Fauler Tag
 Führen
 [[Führe mich,Führe dich,Führe ihn,Führe sie,Führe es,Führe uns,Führe sie]] hinein
@@ -1182,6 +1205,7 @@ Sperren[[ darauf,]]
 Baumstammrollen
 Protokollieren
 Trödeln
+sich sehnen nach
 Schauen
 $$random_word ansehen
 Nach unten schauen
@@ -1221,6 +1245,7 @@ Frühstück machen
 Puppen machen
 Traumfänger basteln
 Sich über $$random_word lustig machen
+Fuß fassen
 Geld verdienen
 Verleumden
 Simulieren
@@ -1235,8 +1260,10 @@ Herabsetzen
 Heraufsetzen
 Stranden
 Einmachgläser (Vintage)
+voll ausreizen
 Mea culpa
 Schlängeln
+vorhaben
 Messen
 $$random_word gewachsen sein
 Einmischen
@@ -1299,7 +1326,8 @@ Moshpit
 Montieren
 Bewegen
 Rasen mähen
-muahahaha... er ist direkt in meine „$random_word-Falle!“ getappt
+muahahaha... er ist direkt in meine „$$random_word-Falle!“ getappt
+büffeln
 Grübeln
 Darüber nachdenken
 Gemurmel
@@ -1372,6 +1400,7 @@ Ansturm
 Eine Dose öffnen
 Eine Tür öffnen
 Bedienen
+sich widersetzen
 Gegenteiltag
 Reden halten
 Umkreisen
@@ -1469,6 +1498,7 @@ Pilates
 kneifen
 Ping
 Pionier
+Neugier wecken
 Pirouette
 werfen
 tripp-trapp
@@ -1553,8 +1583,10 @@ bereitstellen
 beweisen
 schleichen
 beschneiden
+herumschnüffeln
 aufhebeln
 öffentliche Anhörung
+Werbegag
 ziehen
 $$random_word aus einem Hut ziehen
 eine Kehrtwende machen
@@ -1562,6 +1594,7 @@ wegziehen
 herunterziehen
 an den Rand fahren
 durchhalten
+an einem Strang ziehen
 hochziehen
 Eisen pumpen
 schlagen
@@ -1587,6 +1620,7 @@ auf Quest
 vervierfachen
 quantumisieren
 zanken
+abschmettern
 questen
 Frage
 nörgeln
@@ -1672,6 +1706,7 @@ nachladen
 sich verlassen
 verbleiben
 überstellen
+neu zuordnen
 Bemerkung
 remastern
 protestieren
@@ -1681,6 +1716,7 @@ verzichten
 Mietkauf
 wiedereröffnen
 reparieren
+Schlagabtausch
 Mahlzeit
 neu pflastern
 abwehren
@@ -1692,6 +1728,7 @@ erfordern
 retten
 neu versiegeln
 weiterverkaufen
+ähneln
 zurücksetzen
 zurücktreten
 widerstehen
@@ -1951,12 +1988,13 @@ so was!
 Seife herstellen und verpacken
 segeln
 schluchzen
-und dann sag ich zu dem Typen, ich sag „ $random_word !“
+und dann sag ich zu dem Typen, ich sag „$$random_word!“
 Fußball
 Sock Hop
 löten
 werbend ansprechen
 lösen
+Purzelbaum
 Song and Dance
 gesucht
 Samen säen
@@ -1972,6 +2010,7 @@ Buchstabierwettbewerb
 Höhlenforschen
 ausgeben
 Gewürze aus aller Welt
+trockenschleudern
 spinnen
 Spirituosenflaschen
 spleißen
@@ -2002,6 +2041,7 @@ Sterne beobachten
 [[neu,frisch,von vorne]] anfangen
 den $$random_word starten
 das Auto starten
+sich zu drehen beginnen
 verstecken
 Aussage
 an seinem Posten stationiert
@@ -2098,6 +2138,7 @@ Anwesenheit kontrollieren
 Fingerabdrücke nehmen
 es locker angehen
 Notizen machen
+von der Startbahn abheben
 Tabletten nehmen
 Mitleid haben mit [[ihm,ihr,es,ihnen,uns,mir]]
 abwechseln
@@ -2174,6 +2215,7 @@ auf den Kopf stellen
 Sturzflut
 werfen
 Schleppen
+mit sich herumschleppen
 Touchdown!
 Tour
 anpreisen
@@ -2233,6 +2275,7 @@ her damit
 drehen
 auf einer Tastatur tippen
 Ultimatum
+Unboxing
 entlasten
 unter einem Zauber
 belagert
@@ -2263,6 +2306,7 @@ umkippen
 umkippen
 Instandhaltung
 hochheben
+aufrichten
 Aufruhr
 Aufruhr
 einläuten
@@ -2306,6 +2350,7 @@ bedienen
 auf dem Drahtseil gehen
 Schlag
 walzen
+hereinspaziert kommen
 umherwandern
 schwinden
 wollen
@@ -2388,6 +2433,7 @@ schreiben
 Gedichte schreiben
 quasseln
 labern
+um die Hochachse gieren
 lämmern
 puh
 yeeten

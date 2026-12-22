@@ -172,12 +172,14 @@ Boronia
 Bouvardia
 boxwood
 Boxwood African
+Brassica
 Diosma
 broadleaf tree
 Buckthorn Variegated
 Buddleia
 bugleweed
 Bupleurum
+Buttercup
 Butterfly Bush
 Butterfly Orchid
 cabbage plant
@@ -283,6 +285,7 @@ huckleberry bush
 Hydrangea
 Iberis amara
 Inca Lily
+Isatis tinctoria
 ivy vine
 Japhette Orchid
 jasmine flower
@@ -333,6 +336,7 @@ Nigella
 olive tree
 onion plant
 Ornithogalum
+Osier
 Paeonia
 Paper Reed
 Papyrus lion's head

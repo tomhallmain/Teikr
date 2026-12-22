@@ -512,6 +512,7 @@ Sweatshirt
 Jogginganzug
 Badeanzug
 T-Shirt
+Frack
 maßgeschneiderter Smoking
 Tam-Hut
 Tanktop
@@ -1022,7 +1023,7 @@ Federboa
 Brille um den Hals
 Kopfhörer um den Hals
 Jabot
-__gem__-Halskette
+$$gem-Halskette
 Ketten-Halskette
 Blumen-Halskette
 Freundschaftsanhänger

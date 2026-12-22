@@ -1,7 +1,8 @@
+...ohne Aufpreis!
 10 von 10
 Nichts wie weg!
 [[$$random_word ist ein ,]]Papiertiger
-[[[Er hat,Sie hat ,]]zwei linke Füße
+[[[Er hat,Sie hat] ,]]zwei linke Füße
 [[[Ich habe,du hast,wir haben,sie haben,],[er,sie,es] hat,]] noch eine Rechnung offen
 
 Ein ungeschliffener Diamant
@@ -78,6 +79,7 @@ A bull and cow
 Auch eine Katze darf einen König ansehen
 Eine Kette ist nur so stark wie ihr schwächstes Glied
 Einen Groll mit sich herumtragen
+Ein Klacks
 Eine Klasse besser
 Einen Tag zu spät und einen Dollar zu wenig
 Wie aus dem Gesicht geschnitten
@@ -214,6 +216,8 @@ Auge um Auge, Zahn um Zahn
 Ein ehrlicher Mensch muss sich nicht viel merken
 Ein klarer Fall
 Eine Unze Vorbeugung ist ein Pfund Heilung wert
+Und da wären wir!
+Und der Rest ist Geschichte
 Und sie laufen!
 Ein neuer Tag, ein neuer Dollar
 Noch eine glückliche Landung
@@ -223,6 +227,8 @@ Alles, was sich lohnt, ist schwer
 Apples and pears
 Aprilschauer bringen Maiblumen hervor
 Bist du soweit bei mir?
+Kannst du mir folgen?
+Kommst du nicht mit?
 Selbstverständlich
 Tatsächlich
 Wie der Baum sich biegt, so wächst er
@@ -336,6 +342,7 @@ Brown bread
 Pluspunkte
 Brumm brumm
 Löffelliste
+Anschnallen bitte
 Schön für dich
 Brücken abbrennen
 Bis tief in die Nacht arbeiten
@@ -399,6 +406,7 @@ kalter Entzug
 Komme, was da wolle
 Kommen Sie nach vorne!
 Bei Regen oder Sonnenschein
+Es begibt sich
 Firmentreuer Mitarbeiter
 Vergleiche hinken
 Mitleidsmüdigkeit
@@ -432,12 +440,15 @@ Mit halbherzigem Lob verdammen
 Ambulante Operation
 Tote Männer plaudern nicht
 Deal oder kein Deal
+Ach du meine Güte!
 Leugnung ist kein Nil-Fluss
 Fahrer vom Dienst
 Dreitagebart
 Der Teufel hole die Langsamsten
 Advokatus Diaboli
 [[Einen Gang zurückschalten,$$random_word herunterfahren]]
+$$random_word gehört mir
+Meins!
 Anders befähigt
 Mistkerl
 Klugheit ist die bessere Hälfte des Mutes
@@ -599,6 +610,7 @@ Narren stürmen sich (wo Engel sich scheuen)
 Hier essen oder zum Mitnehmen?
 Zu vermieten
 Für die Vögel
+Aus Mangel an $$random_word
 Wegen eines Nagels verlor man den Hufeisen; wegen des Hufeisens das Pferd; wegen des Pferdes den Mann
 
 
@@ -655,6 +667,7 @@ Sein Bestes geben
 Gläserne Decke
 Das Glas ist halb voll
 Gegen den Strich gehen
+Nur zu klär uns bitte auf
 Mein Tag ist gemacht
 Zurück zum Reißbrett
 Pleitegehen
@@ -679,9 +692,11 @@ Startklar
 Fein, fein!
 Ach du grüne Neune!
 Voll in meinem Element
+Ich hab deine Nase
 Nachtschicht
 Heiliger Strohsack!
 Gleiche Geister denken gleich
+Großer Gott!
 Grün vor Neid
 Gregory Peck
 Totaler Stillstand
@@ -767,6 +782,7 @@ Adlersuchsystem
 Frittierte Maisbällchen
 Ich komme in Frieden
 Ich habe nichts zu verzollen außer meinem Genie
+Ich rufe nur an um zu sagen
 Ich schätze mal
 Ich ruhe meinen Fall
 Ich glaube mich zu erinnern...
@@ -885,6 +901,7 @@ Es braucht zwei zum Tango
 Es war so bestimmt
 In hundert Jahren wird es genauso sein
 Es wird dich heimsuchen
+Die Sache steigt
 Das ist ein Job
 Es ist ein Geheimnis
 Die Welt ist klein
@@ -925,6 +942,7 @@ Augen offen halten
 Halte deine Freunde nah und deine Feinde näher
 Halte dein Pulver trocken
 Bewahre deine Geheimnisse
+Es unter Verschluss halten
 Mit den Nachbarn mithalten wollen
 Den Löffel abgeben
 Den Hahn töten, um den Affen zu erschrecken
@@ -946,6 +964,7 @@ Wissen ist Macht, hütet es wohl
 Wolkenkuckucksheim
 Lahme Ente
 Land in Sicht!
+Überlebensgroß
 Zu guter Letzt
 Spätes Mittagessen lässt den Tag schneller vergehen
 Lachend bis zur Bank
@@ -1025,6 +1044,7 @@ Ich mache ihm ein Angebot, das er nicht ablehnen kann
 Macht es so
 Macht Liebe, nicht Krieg
 Erfolg oder Untergang
+Das Beste aus $$random_word machen
 Da läuft es [[mir,dir,ihm,ihr,uns,ihnen]] kalt den Rücken herunter
 Männerhöhle
 Der Mensch lebt nicht vom Brot allein
@@ -1084,6 +1104,7 @@ Mutt and Jeff
 Mein Fehler
 My old china
 My old Dutch
+Ich lade dich ein
 Friss oder stirb
 Kein einziger
 Die Natur hasst ein Vakuum
@@ -1124,6 +1145,7 @@ Keine Namen, kein Packdrill
 Keine Nachricht ist gute Nachricht
 Niemand kann dich ohne deine Zustimmung minderwertig fühlen lassen
 Kein Schmerz, kein Gewinn
+Nur so
 Keine Ruhe für die Bösen
 Kaum Platz zum Umdrehen
 Keine Eile
@@ -1218,6 +1240,7 @@ Völlig übertrieben
 Aber dalli!
 Seines eigenen Glückes Schmied sein
 Die Stadt rot anmalen
+Paare bilden
 Petersiliensamen geht neunmal zum Teufel
 Sich zusammentun
 Den Schwarzen Peter weitergeben
@@ -1226,6 +1249,7 @@ Den Piper bezahlen
 Alles in Butter
 Perlen der Weisheit
 Vollgas geben
+Kuckuck ich seh dich
 Das Zeitliche segnen
 Pen and ink
 Ein warmer Regen
@@ -1233,6 +1257,7 @@ Was denkst du gerade?
 Pfennig um Pfennig wird viel
 Am falschen Ende sparen
 Absolutes Gehör
+Persona non grata
 Quengelmacht der Kinder
 Tierbesitzer sehen oft aus wie ihre Haustiere
 Im Sande verlaufen
@@ -1316,6 +1341,7 @@ Riskier es für einen Keks
 Riskier es für den Keks
 Pferdeäpfel
 Wut am Steuer
+Schlaf Kindlein schlaf
 Würfel werfen
 Tief drin stecken
 Rom [[wurde nicht,wurde nicht]] an [[einem,einem]] Tag erbaut
@@ -1351,6 +1377,7 @@ Das Licht sehen
 Sehen heißt glauben
 Suche, und du wirst finden
 Weggehen wie warme Semmeln
+Sich mit weniger zufriedengeben
 Sexton Blake
 Über den Tisch gezogen
 Eine Geschichte ohne Pointe
@@ -1359,6 +1386,7 @@ In der Ferne glänzen die Hügel
 In der Luft zerreißen
 Klartext reden
 Ein Schwätzchen halten
+Soll ich bleiben oder soll ich gehen
 Baureif
 Leichentücher haben keine Taschen
 Allheilmittel
@@ -1407,6 +1435,7 @@ Buchstabierwettbewerb
 Aus dem Nähkästchen plaudern
 Spindoktor
 Im Frühling vor, im Herbst zurück
+Gütesiegel
 Ein Ehrenmann
 Von vorne anfangen
 Jemandem den Donner stehlen
@@ -1614,6 +1643,7 @@ Irren ist menschlich, vergeben göttlich
 Eine Sprache lernen heißt, ein weiteres Fenster zu haben, durch das man die Welt betrachtet
 
 Um das Übel noch schlimmer zu machen
+Ganz im Gegenteil!
 Bis zum Gehtnichtmehr
 Die Beute gehört dem Sieger
 Hoffnungsvoll zu reisen ist besser als anzukommen
@@ -1630,8 +1660,10 @@ Viele Köche verderben den Brei
 Zu viel Regen macht eine Flut
 Erste Sahne
 Gefühlsduselig
+Schrott oder Schatz?
 Süßes oder Saures?
 Trouble and strife
+Nie wurde etwas Wahreres gesagt
 Vertraue, aber prüfe
 Wahrheit ist wertvoller, wenn man Jahre braucht, sie zu finden
 Wahrheit ist oft seltsamer als Fiktion
@@ -1710,6 +1742,7 @@ Was das Auge nicht sieht, (bekümmert das Herz nicht)
 Aus den Augen, aus dem Sinn
 Was du auf der Schaukel verlierst, gewinnst du auf dem Karussell
 Was man sieht, bekommt man auch (WYSIWYG)
+Was ist denn in dich gefahren?
 Was will man mehr?
 Was schadet es?
 Was ist die Lage?
@@ -1738,6 +1771,7 @@ Ob du denkst, du kannst, oder du kannst nicht – du hast recht
 Solange Leben ist, ist Hoffnung
 Whistle and flute
 Weißer Elefant
+Wem mache ich hier etwas vor?
 Wer hat das getan – [[du,er,sie,sie]]?
 Wer traut sich, der Katze die Glocke umzuhängen?
 Wer hätte das gedacht
@@ -1808,3 +1842,4 @@ Jugend ist auf junge Menschen verschwendet
 Eifer ohne Erkenntnis ist Feuer ohne Licht
 Null Toleranz
 Halt den Mund
+Halt die Klappe

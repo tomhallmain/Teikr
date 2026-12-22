@@ -17,12 +17,14 @@ abbey
 abode
 air pocket
 air taxi
+air-raid shelter
 airbnb
 airship
 alee
 ambulance
 amusement park gate
 animal hospital
+annex
 apartment
 apiary
 apothecarium
@@ -89,6 +91,7 @@ cordoned off
 corral
 corridor
 coulee
+couloir
 country house
 country road
 covered bridge
@@ -182,6 +185,7 @@ Irish pub
 jetty
 joke shop
 karst
+kennel
 kiosk
 kitchenette
 lane
@@ -196,6 +200,7 @@ liquor store
 Livery company
 location
 locus
+lodge
 lot
 lounge
 low altitude
@@ -224,6 +229,7 @@ niche
 No Entry
 No Exit
 nursery
+oblast
 observation platform
 observation room
 Odeon
@@ -252,6 +258,7 @@ platform
 plaza
 pop-up bar
 public house
+quiz show
 radio station
 radio tower
 railing
@@ -260,6 +267,7 @@ raised house
 raised platform
 raised porch
 ramp
+rampart
 ravine
 realm
 recreation center
@@ -432,6 +440,7 @@ boonies
 botanical gardens
 brewery
 bridge
+burrow
 bus station
 bus stop
 busy crowded town square
@@ -773,6 +782,7 @@ seaplane
 seaport
 secluded grove
 see-saw
+serac
 service desk
 settlement
 shack
@@ -810,7 +820,9 @@ storefront
 strait
 street
 street lights
+stronghold
 studio
+stupa
 suburb
 subway
 summer camp

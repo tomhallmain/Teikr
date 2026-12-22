@@ -3,6 +3,7 @@
 
 # Household / furniture
 $$random_word processor
+$$random_word-ware
 aileron
 armrest
 balloon
@@ -39,6 +40,7 @@ high pressure area
 hutch
 jowl
 jute
+kayak
 kelvinator
 kilim
 kit
@@ -51,6 +53,8 @@ minus
 paper plane
 phenol
 pillow
+plumage
+plume
 plus symbol
 prow
 purls
@@ -545,8 +549,10 @@ geometry diagram
 gills
 glass fibers
 glass former
+Gore-Tex
 government
 graph paper
+grappling hook
 gravel
 Guinness Book of World Records record for [biggest,tallest,smallest,longest,widest,most] $$random_word
 gypsum
@@ -556,7 +562,9 @@ HVAC
 ICBMs
 ice chips
 icing
+igneous rock
 industrial enamel
+inroads
 invertebrate
 Jacquard card
 King
@@ -701,6 +709,7 @@ graph of complex equation
 grid
 grid of four
 grilled meats
+head count
 heads-up display
 Higgs boson
 horse
@@ -722,6 +731,7 @@ muons
 musculoskeletal system
 museum display
 museum exhibit
+musket powder horn
 nervous system
 neutrinos
 nuclear missile
@@ -840,6 +850,7 @@ nintendo
 nintendo n64
 path of exile
 plants vs zombies
+playset
 playstation 1
 playstation 2
 prince of persia
@@ -968,12 +979,14 @@ appearance
 apple
 application
 appointment
+arch support
 argument
 arm
 army
 art
 article
 ask
+asking price
 assignment
 assist
 assistance
@@ -985,6 +998,7 @@ attack
 attention
 attitude
 audience
+augury
 author
 award
 awareness
@@ -992,12 +1006,14 @@ background
 bad
 bake
 balance
+balance beam
 ball
 band
 base
 basis
 basket
 battle
+beam
 beat
 bed
 beer
@@ -1056,8 +1072,10 @@ buyer
 cabinet
 cable
 cake
+Calder mobile
 calendar
 call
+cameo
 camera
 camp
 campaign
@@ -1078,6 +1096,7 @@ catch
 category
 cause
 cell
+centrifuge
 chain
 chair
 challenge
@@ -1111,11 +1130,13 @@ club
 clue
 coach
 coast
+coaster
 code
 coffee
 collection
 combination
 combine
+comeuppance
 comfort
 comfortable
 command
@@ -1144,6 +1165,7 @@ connection
 consequence
 consideration
 consist
+consistency
 construction
 contact
 contest
@@ -1167,6 +1189,7 @@ cover
 crack
 craft
 crash
+crate
 crazy
 creative
 credit
@@ -1214,6 +1237,7 @@ diet
 difference
 difficulty
 dig
+dinghy
 dinner
 direction
 dirt
@@ -1228,9 +1252,11 @@ distance
 distribution
 district
 divide
+divot
 doctor
 document
 door
+door knocker
 double
 doubt
 drag
@@ -1296,6 +1322,7 @@ factor
 failure
 familiar
 fan
+Fata Morgana
 fault
 fear
 feature
@@ -1354,11 +1381,14 @@ glove
 go
 goal
 good
+goods
 grab
+grab bag
 grandfather
 grandmother
 grass
 great
+grip
 grocery
 ground
 growth
@@ -1367,6 +1397,7 @@ guard
 guess
 guidance
 guide
+guidon
 guitar
 habit
 hair
@@ -1378,6 +1409,7 @@ hang
 harm
 hate
 health
+hearsay
 heart
 heat
 height
@@ -1413,6 +1445,7 @@ impress
 impression
 improvement
 income
+inconsistency
 increase
 independence
 independent
@@ -1426,6 +1459,7 @@ information
 initial
 initiative
 injury
+insole
 inspection
 inspector
 instance
@@ -1589,6 +1623,7 @@ ordinary
 organization
 other
 outcome
+outlay
 outside
 oven
 owner
@@ -1615,6 +1650,7 @@ payment
 peace
 peak
 penalty
+penchant
 pension
 percentage
 perception
@@ -1633,7 +1669,9 @@ pie
 piece
 pin
 pipe
+piping bag
 pitch
+piton
 pizza
 place
 plan
@@ -1770,8 +1808,10 @@ revolution
 reward
 rice
 ride
+right of way
 rip
 rise
+riser
 river
 road
 rock
@@ -1856,6 +1896,7 @@ snow
 society
 sock
 software
+solar panel
 solution
 somewhere
 song
@@ -1891,6 +1932,7 @@ steak
 steal
 step
 stick
+stiffener
 still
 stock
 stomach
@@ -1917,6 +1959,7 @@ sugar
 suggestion
 sun
 support
+surcharge
 surgery
 surprise
 surround
@@ -1943,7 +1986,9 @@ tear
 telephone
 tell
 temperature
+temporary filling
 term
+terrarium
 test
 text
 thanks
@@ -1990,6 +2035,7 @@ twist
 two
 type
 uncle
+undertow
 union
 university
 upper
@@ -2017,6 +2063,7 @@ wake
 walk
 wall
 war
+wares
 wash
 watch
 water
@@ -2035,6 +2082,7 @@ western
 whereas
 while
 whole
+width
 wife
 will
 win

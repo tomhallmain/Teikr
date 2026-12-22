@@ -4,6 +4,7 @@ Donnerwetter!
 Bitterkeit
 bange
 aufgebracht
+einverstanden
 ähem
 leider
 wachsam
@@ -35,6 +36,7 @@ verbittert
 blabla
 leerer Ausdruck
 leerer Blick
+Donnerwetter
 selig
 unbekümmert
 errötend
@@ -45,6 +47,7 @@ sorglos
 vorsichtig
 Verdruss
 heiter
+putzmunter
 kichernd
 gelassen
 besorgt
@@ -56,6 +59,9 @@ zufrieden
 Rätsel
 mürrisch
 unheimliches Lächeln
+Herrjemine
+Herrje
+Jesses
 schielend
 weinend
 neugierig
@@ -89,6 +95,7 @@ rasend
 ängstlich
 Wut
 heikel
+Potzblitz
 Spott
 frohlockend
 befriedigt
@@ -208,6 +215,7 @@ nicht schlauer
 verblüfft
 nein
 nein
+Potztausend
 oh nein
 Oho!
 Okay...
@@ -223,6 +231,7 @@ in Panik
 gereizt
 Schneid
 nachdenklich
+vielleicht
 verblüfft
 pessimistisch
 launisch
@@ -261,6 +270,7 @@ Skrupel
 Scham
 schüchtern
 achselzuckend
+pst
 schüchtern
 seitlicher Blick
 seufzend
@@ -286,6 +296,7 @@ feierlich
 düster
 Sauergrätscher
 lebhaft
+verschmäht
 reserviert
 intensiv starrend
 heimlich starrend
@@ -296,11 +307,13 @@ böser Blick
 stoisch
 angestrengt
 gestresst
+Herrgott noch mal
 schmollend
 schmollend
 mürrisch
 unfreundlich
 überrascht
+verstohlen
 Verdacht
 misstrauisch
 tränenreich
@@ -311,6 +324,7 @@ andererseits
 nachdenkliches Gesicht
 nachdenklich
 begeistert
+Tirallala
 müde
 geübtes Auge
 ruhig

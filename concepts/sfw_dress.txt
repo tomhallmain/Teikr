@@ -512,6 +512,7 @@ sweatshirt
 sweatsuit
 swimsuit
 T-shirt
+tailcoat
 Tailored Tuxedo
 tam hat
 tank top

@@ -472,6 +472,7 @@ ARexx - Amiga Rexx programming language
 arg - Argument of
 argmax - Argument of the maximum
 argmin - Argument of the minimum
+Argot
 Argus - Argus programming language
 ARIMA - Autoregressive integrated moving average
 ARIN - American Registry for Internet Numbers
@@ -537,6 +538,7 @@ AVC - Advanced Video Coding
 Averest - Averest
 AVG - Average
 AVI - Audio Video Interleaved
+Avidin
 AVL tree - Adelson-Velsky and Landis tree
 AWFL - Acronym With Four Letters
 AWGN - Additive white Gaussian noise
@@ -2687,6 +2689,7 @@ MOLA - Model transformation Language
 MOLAP - Multidimensional Online Analytical Processing (OLAP)
 MOLS - Mutually orthogonal Latin squares
 MOM - Message-Oriented Middleware
+Monatomic
 Monoid
 Monoid factorization
 MOO - MUD Object Oriented
@@ -3131,6 +3134,7 @@ PEMDAS - Parentheses, Expoentiation, Multiplication, Division, Addition, Subtrac
 PeopleCode - PeopleCode
 PEP - Performance-enhancing proxy
 PEPA - Performance Evaluation Process Algebra
+Perigenesis
 Periodogram
 PERL - Packet Error Ratio
 PERL - Practical Extraction and Reporting Language
@@ -3142,6 +3146,7 @@ Petri net
 PFA - Please Find Attachment
 PG - Peripheral Gateway
 PGA - Pin Grid Array
+PGA - Professional Golfers' Association
 PGA - Programmable Gate Array
 PGAS - Partitioned global address space
 PGL(n, F) - Projective Linear Group of degree n over field F
@@ -3429,6 +3434,7 @@ RDP - Remote Desktop Protocol
 RDQL - RDF query language
 RDS - Remote Data Services
 REA - Resources, events, agents model
+Reactance
 Read-once function
 Reaktor - Reaktor
 REASON - Regularized Epoch-based Admm for Stochastic Optimization in high-dimensioN

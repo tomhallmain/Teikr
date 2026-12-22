@@ -25,6 +25,7 @@ Harsh lighting
 Illuminated
 Impersonal lighting
 Intimate lighting
+lantern glow
 Lens flare
 Moody lighting
 moonlit

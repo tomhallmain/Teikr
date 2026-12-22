@@ -1,6 +1,6 @@
 $$number st.
-$$random _word Nord
-$$random _word Süd
+$$random_word Nord
+$$random_word Süd
 $$random_word Abteilung
 $$random_word Ost
 $$random_word Anwesen
@@ -16,12 +16,14 @@ Abtei
 Behausung
 Lufttasche
 Lufttaxi
+Luftschutzbunker
 Airbnb
 Luftschiff
 Allee
 Krankenwagen
 Vergnügungsparktor
 Tierklinik
+Nebengebäude
 Wohnung
 Bienenhaus
 Apotheke
@@ -88,6 +90,7 @@ abgesperrt
 Pferdekoppel
 Korridor
 Schlucht
+Couloir
 Landhaus
 Landstraße
 Überdachte Brücke
@@ -181,6 +184,7 @@ Irischer Pub
 Anlegestelle
 Scherzartikelladen
 Karst
+Hundezwinger
 Kiosk
 Küchenzeile
 Gasse
@@ -195,6 +199,7 @@ Spirituosengeschäft
 Innungsgesellschaft
 Ort
 Ort
+Lodge
 Grundstück
 Lounge
 geringe Höhe
@@ -223,6 +228,7 @@ Nische
 Kein Zutritt
 Kein Ausgang
 Kindergarten
+Oblast
 Aussichtsplattform
 Beobachtungsraum
 Odeon
@@ -251,6 +257,7 @@ Plattform
 Plaza
 Pop-up-Bar
 Kneipe
+Quizshow
 Radiosender
 Funkmast
 Geländer
@@ -259,6 +266,7 @@ erhöhtes Haus
 erhöhte Plattform
 erhöhte Veranda
 Rampe
+Festungswall
 Schlucht
 Reich
 Freizeitzentrum
@@ -430,6 +438,7 @@ Provinz
 botanischer Garten
 Brauerei
 Brücke
+Tierbau
 Busbahnhof
 Bushaltestelle
 belebter überfüllter Marktplatz
@@ -771,6 +780,7 @@ Wasserflugzeug
 Seehafen
 abgelegener Hain
 Wippe
+Serac
 Service-Schalter
 Siedlung
 Hütte
@@ -808,7 +818,9 @@ Schaufenster
 Meerenge
 Straße
 Straßenlaternen
+Bollwerk
 Studio
+Stupa
 Vorort
 U-Bahn
 Ferienlager

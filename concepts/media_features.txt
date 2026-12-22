@@ -269,6 +269,7 @@ biopic
 birefringence
 birthright
 bisecting
+bister
 bitmap
 black borders
 black light
@@ -334,6 +335,7 @@ buoy
 burnt
 burnt-out colors
 busy
+busy signal
 Butterfly Garden
 buttressing
 Buy one get one free
@@ -494,6 +496,7 @@ comparative analysis
 complex
 compluvium
 component
+concatenation
 concave
 concave
 conceit
@@ -716,6 +719,7 @@ dynamic angle
 dynamical system
 dynasty
 dyne
+E-print
 echo
 embodiment
 flair
@@ -897,6 +901,7 @@ fleet
 fleeting
 flight of fancy
 flotsam and jetsam
+flourish
 flowing
 flubber
 fluctuations
@@ -1292,6 +1297,7 @@ level [[$$number,A,B,G]]
 level $$number
 levitation
 lexicon
+license
 life cycle
 lifestyle
 light scattering
@@ -1345,6 +1351,7 @@ low-key image
 low-key image
 low-pass filter
 low-poly 3D render
+lowdown
 lowest resolution
 Ltd.
 luminiferous aether
@@ -1360,6 +1367,7 @@ macramé
 macro
 macromolecule
 maculations
+madder dye
 maelstrom
 maestro
 magazine cover
@@ -1429,6 +1437,7 @@ Middle Ages
 mihrab
 military standard
 millions
+minced oath
 mind map
 mind map
 minimalism
@@ -1668,6 +1677,7 @@ parabolic
 paradigm
 paradox
 paragraph
+paragraph symbol
 parallax
 parallel
 parallelism
@@ -1905,6 +1915,7 @@ recoil
 rectilinear
 redactions
 redshift
+redux
 reference
 reflecting
 reflection on clear water
@@ -2062,6 +2073,7 @@ sebka
 secant
 section
 section
+section symbol
 sectioned
 sectioned
 sector
@@ -2148,6 +2160,7 @@ skewed
 skewed
 skid marks
 skinny
+skull studies
 slab
 slack
 slang
@@ -2352,6 +2365,7 @@ symbolic
 symbolic
 syncopation
 symmetrical
+syncretization
 synecdoche
 synopsis
 syntax
@@ -2383,6 +2397,7 @@ television aerial
 tempera
 tension
 tenths
+tenuto
 terra cotta
 terraforming
 Tesla coil
@@ -2711,6 +2726,7 @@ yearbook pictures
 yearbook pictures
 yellow journalism
 Yellow Pages
+Yellow Submarine film animation style
 zebra stripes
 zebra stripes
 zeitgeist

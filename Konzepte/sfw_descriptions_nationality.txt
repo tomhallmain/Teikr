@@ -22,6 +22,7 @@ japanisch
 chinesisch
 koreanisch
 russisch
+abessinisch
 afghanisch
 albanisch
 amerikanisch
@@ -56,6 +57,7 @@ kambodschanisch
 kamerunisch
 kanadisch
 kapverdisch
+karthagisch
 Kaimaninsulaner
 zentralafrikanisch
 tschadisch
@@ -82,6 +84,7 @@ Emirati
 äquatorialguineisch
 eritreisch
 estnisch
+etruskisch
 färöisch
 fidschianisch
 philippinisch
@@ -152,6 +155,7 @@ nigrisch
 niueanisch
 nordkoreanisch
 nordirisch
+olmekisch
 omanisch
 pakistanisch
 palauisch
@@ -160,11 +164,13 @@ panamaisch
 papua-neuguineisch
 paraguayisch
 peruanisch
+phönizisch
 Pitcairninsulaner
 polnisch
 britisch
 puerto-ricanisch
 katarisch
+römisch
 rumänisch
 ruandisch
 salvadorianisch

@@ -23,6 +23,7 @@ zuerst
 zuerst
 früher
 von nun an
+Unterbrechung
 Feiertag
 augenblicklich
 ist schon eine Weile her
@@ -49,6 +50,7 @@ Dämmerung
 nicht mehr lange
 noch einmal
 Parsec
+nach dem Spiel
 langandauernd
 kürzlich
 seitdem

@@ -47,6 +47,7 @@ angel
 anguiped
 anubis
 Anzu
+apparition
 arachne
 Argonian
 Arimaspian

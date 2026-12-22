@@ -2,6 +2,8 @@ irgendjemand
 Zuschauer
 Begleiter
 Älterer
+alle
+alle anderen
 Mitmensch
 Freund
 Mädels
@@ -25,6 +27,7 @@ Zuschauer
 Kumpel
 Kumpel
 Menschen
+Fußvolk
 Herr
 jemand
 sie

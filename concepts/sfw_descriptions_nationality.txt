@@ -26,6 +26,7 @@ Russian
 
 
 # --- sd-wildcards merge ---
+Abyssinian
 Afghan
 Albanian
 American
@@ -60,6 +61,7 @@ Cambodian
 Cameroonian
 Canadian
 Cape Verdean
+Carthaginian
 Cayman Islander
 Central African
 Chadian
@@ -86,6 +88,7 @@ Emirati
 Equatorial Guinean
 Eritrean
 Estonian
+Etruscan
 Faroese
 Fijian
 Filipino
@@ -156,6 +159,7 @@ Nigerien
 Niuean
 North Korean
 Northern Irish
+Olmec
 Omani
 Pakistani
 Palauan
@@ -164,11 +168,13 @@ Panamanian
 Papua New Guinean
 Paraguayan
 Peruvian
+Phoenician
 Pitcairn Islander
 Polish
 Prydeinig
 Puerto Rican
 Qatari
+Roman
 Romanian
 Rwandan
 Salvadorean

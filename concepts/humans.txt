@@ -3,6 +3,8 @@ anyone
 bystanders
 companion
 elder
+everyone
+everyone else
 fellow
 friend
 gals
@@ -26,6 +28,7 @@ onlookers
 pal
 pals
 people
+rank and file
 Sir
 someone
 them

@@ -3,6 +3,7 @@ adventure racing
 alpinism
 ATV riding
 BASE jumping
+belaying
 BMX riding
 bobsleigh
 bodyboarding
