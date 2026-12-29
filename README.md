@@ -317,7 +317,7 @@ the keys back from a backup if the cache can no longer be opened.
 
 ## Server
 
-Set configuration options for a server port to make use of the server while the UI is running. Calls to the server made with Python's multiprocessing client run alongside whatever you are doing in the UI. This can be helpful to use in conjunction with other applications that involve images. For an example, see [this class](https://github.com/tomhallmain/Weidr/blob/master/extensions/sd_runner_client.py).
+Set configuration options for a server port to make use of the server while the UI is running. Calls to the server made with Python's multiprocessing client run alongside whatever you are doing in the UI. This can be helpful to use in conjunction with other applications that involve images. For an example, see [this class](https://github.com/tomhallmain/Weidr/blob/master/extensions/teikr_client.py).
 
 A request that carries its own parameters (`renoiser`, `control_net`, `ip_adapter`, `image_edit`, `img2img`, `redo_prompt`, `take_prompt`) runs without disturbing the sidebar: anything it does not specify — the model, resolutions, counts and the rest — comes from your current settings, and the request's own values are not saved over them. Such runs are marked in the progress label with the name of the client that asked for them, and shown under an Origin column in the runs window; they queue behind any run already in progress, and once that queue is full they are staged instead — saved with the rest of the cache, so a restart resumes them rather than dropping them. The `last_settings` request is the exception — reusing what is currently set in the UI is the point of that command — and `cancel` and `revert_to_simple_gen` act on the UI directly.
 
