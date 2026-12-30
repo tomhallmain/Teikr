@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-12-12 23:38-0500\n"
-"PO-Revision-Date: 2026-12-12 23:38-0500\n"
+"PO-Revision-Date: 2026-12-30 16:11-0500\n"
 "Last-Translator: Thomas Hall <tomhall.main@gmail.com>\n"
 "Language-Team: en Team <<EMAIL>>\n"
 "Language: en\n"
@@ -798,7 +798,7 @@ msgstr "Filtering concepts for blacklist: "
 msgid "Could not load the dictionary for blacklist replacement: {0}"
 msgstr "Could not load the dictionary for blacklist replacement: {0}"
 
-#: src/teikr/prompts/concepts.py:1359
+#: src/teikr/prompts/concepts.py:1364
 msgid "{0} -> blacklisted"
 msgstr "{0} -> blacklisted"
 
@@ -3612,16 +3612,6 @@ msgstr "Add phrase..."
 #: src/teikr/ui/prompts/blacklist_window.py:644
 msgid "Remove selected"
 msgstr "Remove selected"
-
-#: src/teikr/ui/prompts/blacklist_window.py:652
-msgid ""
-"Backend: ONNX CLIP if an .onnx model path is set in Config → Torch CLIP if "
-"the clip package is available → n-gram cosine (always available, character-"
-"level only)."
-msgstr ""
-"Backend: ONNX CLIP if an .onnx model path is set in Config → Torch CLIP if "
-"the clip package is available → n-gram cosine (always available, character-"
-"level only)."
 
 #: src/teikr/ui/prompts/blacklist_window.py:666
 msgid "Apply && Save"

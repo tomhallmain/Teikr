@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-12-12 23:13-0500\n"
-"PO-Revision-Date: 2026-12-12 23:13-0500\n"
+"PO-Revision-Date: 2026-12-30 16:16-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: zh Team <<EMAIL>>\n"
 "Language: zh\n"
@@ -46,7 +46,7 @@ msgstr "最大化"
 msgid "Close"
 msgstr "关闭"
 
-#: lib/custom_title_bar.py:291 src/teikr/ui/prompts/blacklist_window.py:1066
+#: lib/custom_title_bar.py:291 src/teikr/ui/prompts/blacklist_window.py:1084
 msgid "Restore"
 msgstr "恢复"
 
@@ -699,7 +699,37 @@ msgstr "黑名单的过滤概念： "
 msgid "Could not load the dictionary for blacklist replacement: {0}"
 msgstr "无法加载用于黑名单替换的词典：{0}"
 
-#: src/teikr/prompts/concepts.py:1359
+#: src/teikr/prompts/clip_text_similarity.py:276
+msgid ""
+"No CLIP model path is set (\"CLIP Model Path\" in the Config window, "
+"clip_model_path in config.json). Set it to an .onnx file, a .pt file or a "
+"clip model name such as ViT-B/32 to compare meaning; until then the "
+"similarity check compares character n-grams only."
+msgstr ""
+"未设置 CLIP 模型路径（“配置”窗口中的“CLIP 模型路径”，config.json 中的 clip_model_path）。请将其设置为 "
+".onnx 文件、.pt 文件或 ViT-B/32 等 CLIP 模型名称，以便比较语义；在此之前，相似度检查只比较字符 n-gram。"
+
+#: src/teikr/prompts/clip_text_similarity.py:288
+msgid "Similarity check: using the ONNX CLIP backend ({0})"
+msgstr "相似度检查：使用 ONNX CLIP 后端（{0}）"
+
+#: src/teikr/prompts/clip_text_similarity.py:292
+msgid ""
+"The ONNX CLIP backend could not be loaded from {0}: {1}. The similarity "
+"check compares character n-grams only."
+msgstr "无法从 {0} 加载 ONNX CLIP 后端：{1}。相似性检查仅比较字符 n-gram。"
+
+#: src/teikr/prompts/clip_text_similarity.py:298
+msgid "Similarity check: using the Torch CLIP backend ({0})"
+msgstr "相似检查：使用 Torch CLIP 后端（{0}）"
+
+#: src/teikr/prompts/clip_text_similarity.py:302
+msgid ""
+"The Torch CLIP backend could not be loaded from {0}: {1}. The similarity "
+"check compares character n-grams only."
+msgstr "无法从 {0} 加载 Torch CLIP 后端：{1}。相似性检查仅比较字符 n-gram。"
+
+#: src/teikr/prompts/concepts.py:1364
 msgid "{0} -> blacklisted"
 msgstr "{0} -> 已列入黑名单"
 
@@ -1247,11 +1277,11 @@ msgstr "设备（CPU、CUDA 或自动）"
 msgid "Save Config"
 msgstr "保存配置"
 
-#: src/teikr/ui/config_window.py:406
+#: src/teikr/ui/config_window.py:407
 msgid "Save Failed"
 msgstr "保存失败"
 
-#: src/teikr/ui/config_window.py:407
+#: src/teikr/ui/config_window.py:408
 msgid ""
 "Could not write config file:\n"
 "\n"
@@ -1259,11 +1289,11 @@ msgstr ""
 "无法写入配置文件：\n"
 "\n"
 
-#: src/teikr/ui/config_window.py:388 src/teikr/ui/config_window.py:414
+#: src/teikr/ui/config_window.py:388 src/teikr/ui/config_window.py:415
 msgid "Config Validation Error"
 msgstr "配置验证错误"
 
-#: src/teikr/ui/config_window.py:415
+#: src/teikr/ui/config_window.py:416
 msgid ""
 "Fix these fields before saving:\n"
 "\n"
@@ -1271,11 +1301,11 @@ msgstr ""
 "保存前请修正以下字段：\n"
 "\n"
 
-#: src/teikr/ui/config_window.py:426
+#: src/teikr/ui/config_window.py:431
 msgid "Config Saved"
 msgstr "配置已保存"
 
-#: src/teikr/ui/config_window.py:427
+#: src/teikr/ui/config_window.py:432
 msgid ""
 "Settings saved successfully.\n"
 "\n"
@@ -2939,7 +2969,7 @@ msgstr "语言"
 #: src/teikr/ui/prompts/blacklist_modify_window.py:138
 #: src/teikr/ui/prompts/blacklist_modify_window.py:144
 #: src/teikr/ui/prompts/blacklist_modify_window.py:179
-#: src/teikr/ui/prompts/blacklist_window.py:789
+#: src/teikr/ui/prompts/blacklist_window.py:807
 msgid "No language"
 msgstr "无语言"
 
@@ -3225,7 +3255,7 @@ msgid "Language:"
 msgstr "语言:"
 
 #: src/teikr/ui/prompts/blacklist_window.py:279
-#: src/teikr/ui/prompts/blacklist_window.py:788
+#: src/teikr/ui/prompts/blacklist_window.py:806
 msgid "All"
 msgstr "全部"
 
@@ -3285,8 +3315,8 @@ msgstr "项目"
 
 #: src/teikr/ui/prompts/blacklist_window.py:455
 #: src/teikr/ui/prompts/blacklist_window.py:499
-#: src/teikr/ui/prompts/blacklist_window.py:868
-#: src/teikr/ui/prompts/blacklist_window.py:969
+#: src/teikr/ui/prompts/blacklist_window.py:886
+#: src/teikr/ui/prompts/blacklist_window.py:987
 msgid "Disabled"
 msgstr "未启用"
 
@@ -3345,60 +3375,73 @@ msgstr "取消选中"
 
 #: src/teikr/ui/prompts/blacklist_window.py:652
 msgid ""
-"Backend: ONNX CLIP if an .onnx model path is set in Config → Torch CLIP if "
-"the clip package is available → n-gram cosine (always available, character-"
-"level only)."
+"Backend: ONNX CLIP when the CLIP model path in Config ends in .onnx, Torch "
+"CLIP (clip package) for any other path or model name, n-gram cosine "
+"(character-level only) when no path is set or the CLIP backend fails to "
+"load."
 msgstr ""
-"后端：如果在“配置”中设置了 .onnx 模型路径，则使用 ONNX CLIP；如果 clip 包可用，则使用 Torch CLIP；否则使用 "
-"n-gram 余弦相似度（始终可用，仅限字符级别）。"
+"后端：配置中的 CLIP 模型路径以 .onnx 结尾时使用 ONNX CLIP，其他路径或模型名称使用 Torch CLIP（clip "
+"包），未设置路径或 CLIP 后端加载失败时使用 n-gram 余弦（仅字符级）。"
 
-#: src/teikr/ui/prompts/blacklist_window.py:661
+#: src/teikr/ui/prompts/blacklist_window.py:666
 msgid "Apply && Save"
 msgstr "应用 && 保存"
 
-#: src/teikr/ui/prompts/blacklist_window.py:663
+#: src/teikr/ui/prompts/blacklist_window.py:668
 msgid "Apply settings and rebuild the similarity engine."
 msgstr "应用设置并重建相似度引擎。"
 
-#: src/teikr/ui/prompts/blacklist_window.py:670
+#: src/teikr/ui/prompts/blacklist_window.py:676
+msgid "Backend in use: none (no enabled phrases)."
+msgstr "使用的后端：无（无启用的短语）。"
+
+#: src/teikr/ui/prompts/blacklist_window.py:678
+msgid "Backend in use: n-gram cosine. {0}"
+msgstr "正在使用的后端：n-gram 余弦。 {0}"
+
+#: src/teikr/ui/prompts/blacklist_window.py:682
+msgid "Backend in use: {0}"
+msgstr "正在使用的后端：{0}"
+
+#: src/teikr/ui/prompts/blacklist_window.py:687
 msgid "Add Phrase"
 msgstr "添加短语"
 
-#: src/teikr/ui/prompts/blacklist_window.py:670
+#: src/teikr/ui/prompts/blacklist_window.py:687
 msgid "Enter blocked concept:"
 msgstr "输入被屏蔽的概念："
 
-#: src/teikr/ui/prompts/blacklist_window.py:696
+#: src/teikr/ui/prompts/blacklist_window.py:714
 msgid "Similarity settings saved ({0} phrases, threshold {1:.0%})"
 msgstr "已保存相似度设置（{0} 个短语，阈值 {1:.0%}）"
 
-#: src/teikr/ui/prompts/blacklist_window.py:855
+#: src/teikr/ui/prompts/blacklist_window.py:873
 msgid "Removed item: {0}"
 msgstr "删除的项目： {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:871
+#: src/teikr/ui/prompts/blacklist_window.py:889
 msgid "Item \"{0}\" is now {1}"
 msgstr "项目“{0}”现在是{1}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:873
-#: src/teikr/ui/prompts/blacklist_window.py:973
+#: src/teikr/ui/prompts/blacklist_window.py:891
+#: src/teikr/ui/prompts/blacklist_window.py:991
 msgid "enabled"
 msgstr "启用"
 
-#: src/teikr/ui/prompts/blacklist_window.py:873
-#: src/teikr/ui/prompts/blacklist_window.py:973
+#: src/teikr/ui/prompts/blacklist_window.py:891
+#: src/teikr/ui/prompts/blacklist_window.py:991
 msgid "disabled"
 msgstr "已禁用"
 
-#: src/teikr/ui/prompts/blacklist_window.py:886
+#: src/teikr/ui/prompts/blacklist_window.py:904
 msgid "Concepts revealed"
 msgstr "揭示的概念"
 
-#: src/teikr/ui/prompts/blacklist_window.py:901
+#: src/teikr/ui/prompts/blacklist_window.py:919
 msgid "Confirm Clear Blacklist"
 msgstr "确认清除黑名单"
 
-#: src/teikr/ui/prompts/blacklist_window.py:902
+#: src/teikr/ui/prompts/blacklist_window.py:920
 msgid ""
 "Are you sure you want to clear all blacklist items?\n"
 "\n"
@@ -3412,15 +3455,15 @@ msgstr ""
 "\n"
 "要继续吗？"
 
-#: src/teikr/ui/prompts/blacklist_window.py:914
+#: src/teikr/ui/prompts/blacklist_window.py:932
 msgid "Cleared item blacklist"
 msgstr "清除项目黑名单"
 
-#: src/teikr/ui/prompts/blacklist_window.py:922
+#: src/teikr/ui/prompts/blacklist_window.py:940
 msgid "Confirm Load Default Blacklist"
 msgstr "确认加载默认黑名单"
 
-#: src/teikr/ui/prompts/blacklist_window.py:923
+#: src/teikr/ui/prompts/blacklist_window.py:941
 msgid ""
 "Are you sure you want to load the default blacklist?\n"
 "\n"
@@ -3434,31 +3477,31 @@ msgstr ""
 "\n"
 "您想继续吗？"
 
-#: src/teikr/ui/prompts/blacklist_window.py:931
+#: src/teikr/ui/prompts/blacklist_window.py:949
 msgid "Loaded default blacklist"
 msgstr "已加载默认黑名单"
 
-#: src/teikr/ui/prompts/blacklist_window.py:935
+#: src/teikr/ui/prompts/blacklist_window.py:953
 msgid "Error loading default blacklist"
 msgstr "加载默认黑名单出错"
 
-#: src/teikr/ui/prompts/blacklist_window.py:936
+#: src/teikr/ui/prompts/blacklist_window.py:954
 msgid "Could not decrypt or load the default blacklist."
 msgstr "无法解密或加载默认黑名单。"
 
-#: src/teikr/ui/prompts/blacklist_window.py:957
+#: src/teikr/ui/prompts/blacklist_window.py:975
 msgid "Removed model blacklist item: {0}"
 msgstr "已移除模型黑名单项：{0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:971
+#: src/teikr/ui/prompts/blacklist_window.py:989
 msgid "Model item '{0}' is now {1}"
 msgstr "模型项 ‘{0}’ 现为 {1}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:981
+#: src/teikr/ui/prompts/blacklist_window.py:999
 msgid "Confirm Clear Model Blacklist"
 msgstr "确认清除模型黑名单"
 
-#: src/teikr/ui/prompts/blacklist_window.py:982
+#: src/teikr/ui/prompts/blacklist_window.py:1000
 msgid ""
 "Are you sure you want to clear all model blacklist items?\n"
 "\n"
@@ -3472,31 +3515,31 @@ msgstr ""
 "\n"
 "要继续吗？"
 
-#: src/teikr/ui/prompts/blacklist_window.py:994
+#: src/teikr/ui/prompts/blacklist_window.py:1012
 msgid "Cleared model blacklist items"
 msgstr "已清除模型黑名单项"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1005
+#: src/teikr/ui/prompts/blacklist_window.py:1023
 msgid "A backup is kept for {0} days and can be restored from this window."
 msgstr "备份保留 {0} 天，可在此窗口内进行恢复。"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1007
+#: src/teikr/ui/prompts/blacklist_window.py:1025
 msgid "A backup is kept until you restore or discard it from this window."
 msgstr "备份会保留，直到您在此窗口中恢复或丢弃它。"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1019
+#: src/teikr/ui/prompts/blacklist_window.py:1037
 msgid "Restored {0} tag blacklist items"
 msgstr "已恢复{0}个标签黑名单项目"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1032
+#: src/teikr/ui/prompts/blacklist_window.py:1050
 msgid "Restored {0} model blacklist items"
 msgstr "已恢复 {0} 条模型黑名单项目"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1047
+#: src/teikr/ui/prompts/blacklist_window.py:1065
 msgid "Confirm Discard Backup"
 msgstr "确认放弃备份"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1048
+#: src/teikr/ui/prompts/blacklist_window.py:1066
 msgid ""
 "Permanently delete the backup of the cleared items?\n"
 "\n"
@@ -3510,115 +3553,115 @@ msgstr ""
 "\n"
 "是否继续？"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1056
+#: src/teikr/ui/prompts/blacklist_window.py:1074
 msgid "Discarded blacklist backup"
 msgstr "已丢弃的黑名单备份"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1069
+#: src/teikr/ui/prompts/blacklist_window.py:1087
 msgid "Discard backup"
 msgstr "放弃备份"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1091
+#: src/teikr/ui/prompts/blacklist_window.py:1109
 msgid "{0} cleared items can be restored"
 msgstr "{0} 已清除的项目可以恢复"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1098
+#: src/teikr/ui/prompts/blacklist_window.py:1116
 msgid "Not Implemented"
 msgstr "未实现"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1099
+#: src/teikr/ui/prompts/blacklist_window.py:1117
 msgid "Preview all models not implemented yet."
 msgstr "预览所有尚未实现的模型。"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1140
+#: src/teikr/ui/prompts/blacklist_window.py:1158
 msgid "Added item to blacklist: {0}"
 msgstr "已将项目添加到黑名单： {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1140
+#: src/teikr/ui/prompts/blacklist_window.py:1158
 msgid "Modified blacklist item: {0}"
 msgstr "修改了黑名单项目： {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1158
+#: src/teikr/ui/prompts/blacklist_window.py:1176
 msgid "Model blacklist updated: {0}"
 msgstr "模型黑名单已更新：{0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1176
+#: src/teikr/ui/prompts/blacklist_window.py:1194
 msgid "Blacklist mode set to: {0}"
 msgstr "黑名单模式设置为 {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1185
+#: src/teikr/ui/prompts/blacklist_window.py:1203
 msgid "Blacklist prompt mode set to: {0}"
 msgstr "黑名单提示模式设置为：{0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1194
+#: src/teikr/ui/prompts/blacklist_window.py:1212
 msgid "Model blacklist mode set to: {0}"
 msgstr "模型黑名单模式设置为：{0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1205
+#: src/teikr/ui/prompts/blacklist_window.py:1223
 msgid "Silent removal set to: {0}"
 msgstr "静音移除设置为： {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1216
+#: src/teikr/ui/prompts/blacklist_window.py:1234
 msgid "Name matched blacklist item set to: {0}"
 msgstr "匹配的黑名单项名称已设置为：{0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1224
+#: src/teikr/ui/prompts/blacklist_window.py:1242
 msgid "Import Blacklist"
 msgstr "导入黑名单"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1225
-#: src/teikr/ui/prompts/blacklist_window.py:1274
+#: src/teikr/ui/prompts/blacklist_window.py:1243
+#: src/teikr/ui/prompts/blacklist_window.py:1292
 msgid ""
 "All supported (*.csv *.json *.txt);;CSV (*.csv);;JSON (*.json);;Text (*.txt)"
 msgstr "支持的格式 (*.csv *.json *.txt);;CSV (*.csv);;JSON (*.json);;文本 (*.txt)"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1237
+#: src/teikr/ui/prompts/blacklist_window.py:1255
 msgid "Successfully imported blacklist"
 msgstr "成功导入黑名单"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1240
-#: src/teikr/ui/prompts/blacklist_window.py:1289
+#: src/teikr/ui/prompts/blacklist_window.py:1258
+#: src/teikr/ui/prompts/blacklist_window.py:1307
 msgid "Import Error"
 msgstr "导入错误"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1245
+#: src/teikr/ui/prompts/blacklist_window.py:1263
 msgid "Import Warnings"
 msgstr "导入警告"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1254
+#: src/teikr/ui/prompts/blacklist_window.py:1272
 msgid "Export Blacklist"
 msgstr "导出黑名单"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1255
+#: src/teikr/ui/prompts/blacklist_window.py:1273
 msgid "CSV (*.csv);;JSON (*.json);;Text (*.txt)"
 msgstr "CSV（*.csv）;;JSON（*.json）;;文本（*.txt）"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1266
+#: src/teikr/ui/prompts/blacklist_window.py:1284
 msgid "Successfully exported blacklist"
 msgstr "成功导出黑名单"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1268
-#: src/teikr/ui/prompts/blacklist_window.py:1303
+#: src/teikr/ui/prompts/blacklist_window.py:1286
+#: src/teikr/ui/prompts/blacklist_window.py:1321
 msgid "Export Error"
 msgstr "出口错误"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1273
+#: src/teikr/ui/prompts/blacklist_window.py:1291
 msgid "Import Model Blacklist"
 msgstr "导入模型黑名单"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1286
+#: src/teikr/ui/prompts/blacklist_window.py:1304
 msgid "Successfully imported model blacklist"
 msgstr "成功导入模型黑名单"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1294
+#: src/teikr/ui/prompts/blacklist_window.py:1312
 msgid "Export Model Blacklist"
 msgstr "导出模型黑名单"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1295
+#: src/teikr/ui/prompts/blacklist_window.py:1313
 msgid "JSON (*.json)"
 msgstr "JSON (*.json)"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1301
+#: src/teikr/ui/prompts/blacklist_window.py:1319
 msgid "Successfully exported model blacklist"
 msgstr "成功导出模型黑名单"
 
@@ -4610,40 +4653,40 @@ msgstr "已删除旧构建文件夹 {0}"
 msgid "The environment variable {0} is no longer read; rename it to {1}."
 msgstr "环境变量 {0} 已不再读取；请将其重命名为 {1}。"
 
-#: src/teikr/config.py:467
+#: src/teikr/config.py:470
 msgid ""
 "Setting {0} pointed into the former app data folder; changed {1} to {2}"
 msgstr "设置 {0} 指向旧的应用数据文件夹；已将 {1} 改为 {2}"
 
-#: src/teikr/config.py:473
+#: src/teikr/config.py:476
 msgid ""
 "Could not save the relocated paths to {0}; they are relocated again at the "
 "next start: {1}"
 msgstr "无法将重新定位的路径保存到 {0}；下次启动时将再次重新定位：{1}"
 
-#: src/teikr/config.py:546
+#: src/teikr/config.py:549
 msgid "path_variables must map names to paths, not {0!r}"
 msgstr "path_variables 必须将名称映射到路径，而不是 {0!r}"
 
-#: src/teikr/config.py:550
+#: src/teikr/config.py:553
 msgid ""
 "Path variable {0!r}: a name is letters, digits and underscores, and does not"
 " start with a digit"
 msgstr "路径变量 {0!r}: 名称由字母、数字和下划线组成，不能以数字开头"
 
-#: src/teikr/config.py:553
+#: src/teikr/config.py:556
 msgid "Path variable {0}: the name is built in"
 msgstr "路径变量 {0}：该名称为内置名称"
 
-#: src/teikr/config.py:555
+#: src/teikr/config.py:558
 msgid "Path variable {0}: its value is not a path"
 msgstr "路径变量 {0}：其值不是路径"
 
-#: src/teikr/config.py:564
+#: src/teikr/config.py:567
 msgid "Ignoring an entry of path_variables: {0}"
 msgstr "忽略 path_variables 中的一个条目：{0}"
 
-#: src/teikr/config.py:581
+#: src/teikr/config.py:584
 msgid ""
 "{0} in the configured path {1} is not a defined path variable; add it to "
 "path_variables"

@@ -1,14 +1,14 @@
 # Translations template for APPLICATION.
-# Copyright (C) 2026 THOMAS HALL <tomhall.main@gmail.com>
+# Copyright (C) 2026 AUTHOR NAME <author@example.com>
 # This file is distributed under the same license as the APPLICATION project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: APPLICATION 1.0\n"
-"Report-Msgid-Bugs-To: Thomas Hall <tomhall.main@gmail.com>\n"
-"POT-Creation-Date: 2026-12-12 23:38-0500\n"
-"PO-Revision-Date: 2026-12-12 23:38-0500\n"
+"Report-Msgid-Bugs-To: Translator Name <translator@example.com>\n"
+"POT-Creation-Date: 2026-12-30 16:11-0500\n"
+"PO-Revision-Date: 2026-12-30 16:11-0500\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -758,7 +758,7 @@ msgstr ""
 msgid "The Torch CLIP backend could not be loaded from {0}: {1}. The similarity check compares character n-grams only."
 msgstr ""
 
-#: src/teikr/prompts/concepts.py:1359
+#: src/teikr/prompts/concepts.py:1364
 msgid "{0} -> blacklisted"
 msgstr ""
 

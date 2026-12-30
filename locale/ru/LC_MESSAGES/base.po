@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-12-12 23:13-0500\n"
-"PO-Revision-Date: 2026-12-12 23:13-0500\n"
+"PO-Revision-Date: 2026-12-30 17:52-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: ru Team <<EMAIL>>\n"
 "Language: ru\n"
@@ -47,7 +47,7 @@ msgstr "Максимизировать"
 msgid "Close"
 msgstr "Закрыть"
 
-#: lib/custom_title_bar.py:291 src/teikr/ui/prompts/blacklist_window.py:1066
+#: lib/custom_title_bar.py:291 src/teikr/ui/prompts/blacklist_window.py:1084
 msgid "Restore"
 msgstr "Восстановить"
 
@@ -206,7 +206,7 @@ msgstr "Заменить слово/фразу (на случайное допу
 
 #: src/teikr/globals.py:76
 msgid "Fail prompt (block generation)"
-msgstr "Отказ (блокировка всех генераций)"
+msgstr "Инструкция-отказ (блокировать генерацию)"
 
 #: src/teikr/globals.py:77
 msgid "Log only (do not remove, just log)"
@@ -358,7 +358,7 @@ msgstr "Увеличьте изображение Лучшая версия"
 
 #: src/teikr/globals.py:382
 msgid "Redo Prompt"
-msgstr "Повторить запрос"
+msgstr "Повторить инструкцию"
 
 #: src/teikr/globals.py:495 src/teikr/globals.py:556
 msgid "Any"
@@ -522,11 +522,11 @@ msgstr "Откройте приложение"
 
 #: src/teikr/globals.py:769
 msgid "NSFW/NSFL Prompt Modes"
-msgstr "Режимы подсказок NSFW/NSFL"
+msgstr "Режимы инструкций NSFW/NSFL"
 
 #: src/teikr/globals.py:770
 msgid "Take Prompt Mode (unfiltered image prompts)"
-msgstr "Режим Take Prompt (неотфильтрованные запросы изображений)"
+msgstr "Режим Take Prompt (неотфильтрованные инструкции изображений)"
 
 #: src/teikr/globals.py:771
 msgid "Edit Blacklist"
@@ -570,8 +570,8 @@ msgstr ""
 msgid ""
 "Skipped redo of {0}: no prompt text found to check against the blacklist"
 msgstr ""
-"Пропущено повторное выполнение {0}: не найден текст запроса для проверки по "
-"черному списку"
+"Повтор {0} пропущен: не найден текст инструкции для проверки по чёрному "
+"списку"
 
 #: src/teikr/image_to_prompt/providers/captioner_provider.py:61
 msgid ""
@@ -715,28 +715,63 @@ msgstr "Концепции фильтрации для черного списк
 msgid "Could not load the dictionary for blacklist replacement: {0}"
 msgstr "Не удалось загрузить словарь для замены слов из черного списка: {0}"
 
-#: src/teikr/prompts/concepts.py:1359
+#: src/teikr/prompts/clip_text_similarity.py:276
+msgid ""
+"No CLIP model path is set (\"CLIP Model Path\" in the Config window, "
+"clip_model_path in config.json). Set it to an .onnx file, a .pt file or a "
+"clip model name such as ViT-B/32 to compare meaning; until then the "
+"similarity check compares character n-grams only."
+msgstr ""
+"Путь к модели CLIP не установлен («Путь к модели CLIP» в окне настроек, "
+"clip_model_path в config.json). Установите его в файл .onnx, файл .pt или "
+"имя модели CLIP, такое как ViT-B/32, чтобы сравнивать смысл; до тех пор "
+"проверка сходства сравнивает только n-граммы символов."
+
+#: src/teikr/prompts/clip_text_similarity.py:288
+msgid "Similarity check: using the ONNX CLIP backend ({0})"
+msgstr "Проверка сходства: использование бэкенда ONNX CLIP ({0})"
+
+#: src/teikr/prompts/clip_text_similarity.py:292
+msgid ""
+"The ONNX CLIP backend could not be loaded from {0}: {1}. The similarity "
+"check compares character n-grams only."
+msgstr ""
+"Не удалось загрузить бэкенд ONNX CLIP из {0}: {1}. Проверка на сходство "
+"сравнивает только символьные n-граммы."
+
+#: src/teikr/prompts/clip_text_similarity.py:298
+msgid "Similarity check: using the Torch CLIP backend ({0})"
+msgstr "Проверка сходства: использование бэкэнда Torch CLIP ({0})"
+
+#: src/teikr/prompts/clip_text_similarity.py:302
+msgid ""
+"The Torch CLIP backend could not be loaded from {0}: {1}. The similarity "
+"check compares character n-grams only."
+msgstr ""
+"Не удалось загрузить бэкенд Torch CLIP из {0}: {1}. Проверка на сходство "
+"сравнивает только символьные n-граммы."
+
+#: src/teikr/prompts/concepts.py:1364
 msgid "{0} -> blacklisted"
 msgstr "{0} -> в чёрном списке"
 
 #: src/teikr/prompts/prompter.py:557
 msgid "Blacklist validation failed on extracted image prompt"
 msgstr ""
-"Не удалось пройти проверку черного списка для извлечённого запроса "
-"изображения"
+"Проверка чёрного списка не пройдена для извлечённой инструкции изображения"
 
 #: src/teikr/prompts/prompter.py:565
 msgid "Replaced blacklisted words in extracted prompt: {0}"
-msgstr "Заменены слова из черного списка в извлеченном запросе: {0}"
+msgstr "Слова из чёрного списка заменены в извлечённой инструкции: {0}"
 
 #: src/teikr/prompts/prompter.py:567
 msgid "Removed blacklisted tags from extracted prompt: {0}"
-msgstr "Из извлечённого запроса удалены теги из чёрного списка: {0}"
+msgstr "Теги из чёрного списка удалены из извлечённой инструкции: {0}"
 
 #: src/teikr/prompts/prompter.py:578
 msgid "Extracted prompt too similar to blocked concept \"{0}\" ({1:.0%})"
 msgstr ""
-"Извлечённый запрос слишком похож на заблокированную концепцию «{0}» "
+"Извлечённая инструкция слишком похожа на заблокированную концепцию «{0}» "
 "({1:.0%})"
 
 #: src/teikr/prompts/reference_similarity.py:163
@@ -785,16 +820,16 @@ msgid ""
 "You are using HARD concept {0} in prompt - this is hard for image generation"
 " models."
 msgstr ""
-"Вы используете жёсткую концепцию {0} в запросе - это сложно для моделей "
+"Вы используете концепцию HARD {0} в инструкции - это трудно для моделей "
 "генерации изображений."
 
 #: src/teikr/runs/gen_config.py:161
 msgid "You are using EXCLUSIONARY concept {0} in prompt."
-msgstr "Вы используете исключающее понятие {0} в подсказке."
+msgstr "Вы используете исключающую концепцию {0} в инструкции."
 
 #: src/teikr/runs/gen_config.py:164
 msgid "You are using BORING concept {0} in prompt."
-msgstr "Вы используете СКУЧНОЕ понятие {0} в подсказке."
+msgstr "Вы используете скучную концепцию {0} в инструкции."
 
 #: src/teikr/runs/gen_config.py:167
 msgid ""
@@ -839,15 +874,15 @@ msgstr "Подготовка сервера: {0} в ожидании"
 
 #: src/teikr/runs/run_config.py:165
 msgid "No prompter config found!"
-msgstr "Конфигурация суфлера не найдена!"
+msgstr "Конфигурация инструкций не найдена!"
 
 #: src/teikr/runs/run_config.py:169
 msgid ""
 "Ensure configuration is correct - do you really want to create more than 10 "
 "images using the same prompt?"
 msgstr ""
-"Убедитесь в правильности конфигурации - действительно ли вы хотите создать "
-"более 10 изображений, используя один и тот же запрос?"
+"Убедитесь, что конфигурация верна - действительно ли вы хотите создать более"
+" 10 изображений с одной и той же инструкцией?"
 
 #: src/teikr/runs/run_config.py:177
 msgid "No models found matching '{0}'"
@@ -881,7 +916,7 @@ msgstr ""
 #: src/teikr/runs/run_controller.py:301
 #: src/teikr/ui/app_window/sidebar_panel.py:857
 msgid "Invalid Prompt Tags"
-msgstr "Неверные теги подсказок"
+msgstr "Недопустимые теги инструкции"
 
 #: src/teikr/runs/run_controller.py:293
 msgid "Blacklist validation failed."
@@ -893,7 +928,8 @@ msgstr "Проверка черного списка не удалась!"
 
 #: src/teikr/runs/run_controller.py:311
 msgid "Prompt too similar to blocked concept \"{0}\" ({1:.0%})"
-msgstr "Запрос слишком похож на заблокированную концепцию «{0}» ({1:.0%})"
+msgstr ""
+"Инструкция слишком похожа на заблокированную концепцию «{0}» ({1:.0%})"
 
 #: src/teikr/runs/run_controller.py:315
 msgid "Similarity Check Failed"
@@ -1192,11 +1228,11 @@ msgstr "Черный список препятствует выполнению"
 
 #: src/teikr/ui/config_window.py:196
 msgid "Purge Blacklisted Prompts from History"
-msgstr "Удалить из истории запросы, внесенные в черный список"
+msgstr "Удалить из истории инструкции, внесённые в чёрный список"
 
 #: src/teikr/ui/config_window.py:199
 msgid "Save Last Prompt"
-msgstr "Сохранить последний запрос"
+msgstr "Сохранить последнюю инструкцию"
 
 #: src/teikr/ui/config_window.py:202
 msgid "Delay After Single Run"
@@ -1287,11 +1323,11 @@ msgstr "Устройство (CPU, CUDA или авто)"
 msgid "Save Config"
 msgstr "Сохранить настройки"
 
-#: src/teikr/ui/config_window.py:406
+#: src/teikr/ui/config_window.py:407
 msgid "Save Failed"
 msgstr "Сохранение не удалось"
 
-#: src/teikr/ui/config_window.py:407
+#: src/teikr/ui/config_window.py:408
 msgid ""
 "Could not write config file:\n"
 "\n"
@@ -1299,11 +1335,11 @@ msgstr ""
 "Не удалось записать файл конфигурации:\n"
 "\n"
 
-#: src/teikr/ui/config_window.py:388 src/teikr/ui/config_window.py:414
+#: src/teikr/ui/config_window.py:388 src/teikr/ui/config_window.py:415
 msgid "Config Validation Error"
 msgstr "Ошибка проверки конфигурации"
 
-#: src/teikr/ui/config_window.py:415
+#: src/teikr/ui/config_window.py:416
 msgid ""
 "Fix these fields before saving:\n"
 "\n"
@@ -1311,11 +1347,11 @@ msgstr ""
 "Перед сохранением исправьте следующие поля:\n"
 "\n"
 
-#: src/teikr/ui/config_window.py:426
+#: src/teikr/ui/config_window.py:431
 msgid "Config Saved"
 msgstr "Настройки сохранены"
 
-#: src/teikr/ui/config_window.py:427
+#: src/teikr/ui/config_window.py:432
 msgid ""
 "Settings saved successfully.\n"
 "\n"
@@ -1519,11 +1555,11 @@ msgstr ""
 
 #: src/teikr/ui/app_window/sidebar_panel.py:331
 msgid "Source Prompts from Directory"
-msgstr "Загрузить подсказки из каталога"
+msgstr "Загрузить инструкции из каталога"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:344
 msgid "Add User Prompt Tags to Sourced Prompt"
-msgstr "Добавить теги пользовательского запроса в исходный запрос"
+msgstr "Добавить пользовательские теги инструкции в исходную инструкцию"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:353
 msgid "Redo Parameters"
@@ -1532,7 +1568,7 @@ msgstr "Параметры повторного выполнения"
 #: src/teikr/ui/app_window/sidebar_panel.py:371
 #: src/teikr/ui/prompts/prompt_config_window.py:417
 msgid "Prompts Configuration"
-msgstr "Конфигурация подсказок"
+msgstr "Настройка инструкций"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:377
 msgid "Preset Schedule"
@@ -1559,21 +1595,21 @@ msgstr "Расширения"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:410
 msgid "Prompt Config"
-msgstr "Приглашение конфигурации"
+msgstr "Настройка инструкций"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:419
 #: src/teikr/ui/prompts/prompt_generator_window.py:54
 msgid "Prompt Generator"
-msgstr "Генератор промптов"
+msgstr "Генератор инструкций"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:430
 #: src/teikr/ui/prompts/image_to_prompt_window.py:56
 msgid "Image to Prompt"
-msgstr "Изображение в приказ"
+msgstr "Изображение в инструкцию"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:452
 msgid "Prompt Mode"
-msgstr "Режим подсказки"
+msgstr "Режим инструкции"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:471
 msgid "Concepts Dir"
@@ -1623,7 +1659,7 @@ msgstr ""
 
 #: src/teikr/ui/app_window/sidebar_panel.py:516
 msgid "Prompt Massage Tags"
-msgstr "Теги корректировки подсказки"
+msgstr "Теги корректировки инструкции"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:523
 #: src/teikr/ui/runs/runs_window.py:167 src/teikr/ui/runs/runs_window.py:442
@@ -1647,8 +1683,8 @@ msgid ""
 "Per-run regex filter: any generated concept matching this pattern is removed"
 " from the prompt"
 msgstr ""
-"Фильтр регулярных выражений для каждого запуска: любая сгенерированная "
-"концепция, соответствующая этому шаблону, удаляется из промпта"
+"Фильтр регулярных выражений по каждому запуску: любая сгенерированная "
+"концепция, соответствующая этому шаблону, удаляется из инструкции"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:756
 msgid "Password Cancelled"
@@ -1685,11 +1721,11 @@ msgstr "Ошибка окна расширений"
 #: src/teikr/ui/app_window/window_launcher.py:123
 #: tests/ui/test_window_launcher.py:219
 msgid "Prompt Config Window Error"
-msgstr "Ошибка окна настройки Prompt"
+msgstr "Ошибка окна настройки инструкций"
 
 #: src/teikr/ui/app_window/window_launcher.py:129
 msgid "Prompt Generator Window Error"
-msgstr "Ошибка окна генератора подсказок"
+msgstr "Ошибка окна генератора инструкций"
 
 #: src/teikr/ui/app_window/window_launcher.py:141
 msgid "Frequent Tags Window Error"
@@ -1697,7 +1733,7 @@ msgstr "Ошибка окна часто используемых тегов"
 
 #: src/teikr/ui/app_window/window_launcher.py:147
 msgid "Image to Prompt Window Error"
-msgstr "Ошибка окна «Изображение → Подсказка»"
+msgstr "Ошибка окна «Изображение → инструкция»"
 
 #: src/teikr/ui/app_window/window_launcher.py:153
 msgid "Config Window Error"
@@ -1725,7 +1761,7 @@ msgstr "Ошибка окна адаптеров IPAdapter"
 
 #: src/teikr/ui/app_window/window_launcher.py:192
 msgid "Source Prompt Adapters Window Error"
-msgstr "Ошибка окна адаптеров исходного запроса"
+msgstr "Ошибка окна адаптеров исходной инструкции"
 
 #: src/teikr/ui/app_window/window_launcher.py:201
 msgid "Runs Window Error"
@@ -2068,7 +2104,7 @@ msgstr "напр. -2"
 
 #: src/teikr/ui/models/model_presets_window.py:132
 msgid "Prompt Tags (per mode)"
-msgstr "Теги промптов (для каждого режима)"
+msgstr "Теги инструкций (для каждого режима)"
 
 #: src/teikr/ui/models/model_presets_window.py:146
 msgid "Add mode tab"
@@ -2153,7 +2189,9 @@ msgstr "Нет предустановок, соответствующих тек
 
 #: src/teikr/ui/models/model_presets_window.py:351
 msgid "No presets defined. Click 'Add preset' to create one."
-msgstr "Предустановки не определены. Нажмите «Добавить предустановку», чтобы создать её."
+msgstr ""
+"Предустановки не определены. Нажмите «Добавить предустановку», чтобы создать"
+" её."
 
 #: src/teikr/ui/models/model_presets_window.py:361
 #: src/teikr/ui/models/models_window.py:119
@@ -2167,7 +2205,7 @@ msgstr "CLIP Запр"
 
 #: src/teikr/ui/models/model_presets_window.py:361
 msgid "Prompt Modes"
-msgstr "Режимы промпта"
+msgstr "Режимы инструкций"
 
 #: src/teikr/ui/models/model_presets_window.py:420
 #: src/teikr/ui/models/model_presets_window.py:451
@@ -2483,17 +2521,17 @@ msgstr "Файл IP-адаптера"
 
 #: src/teikr/ui/models/recent_adapters_window.py:105
 msgid "Recent Source Prompts"
-msgstr "Недавние исходные промпты"
+msgstr "Недавние исходные инструкции"
 
 #: src/teikr/ui/models/recent_adapters_window.py:106
 msgid "Source Prompt File"
-msgstr "Файл, используемый в качестве источника подсказок"
+msgstr "Файл исходной инструкции"
 
 #: src/teikr/ui/models/recent_adapters_window.py:109
 #: src/teikr/ui/models/recent_adapters_window.py:284
 #: tests/ui/test_recent_adapters_window.py:73
 msgid "Source Prompt"
-msgstr "Исходный промпт"
+msgstr "Исходная инструкция"
 
 #: src/teikr/ui/models/recent_adapters_window.py:133
 msgid "Recent Adapters"
@@ -2681,7 +2719,9 @@ msgstr "Очистить тайники"
 msgid ""
 "Prompt mode, prompt tags and edit suffix are left untouched when a stash is "
 "applied -- those belong to presets."
-msgstr "Режим подсказки, теги подсказки и суффикс редактирования остаются без изменений при применении stash — они относятся к предустановкам."
+msgstr ""
+"Режим инструкции, теги инструкции и суффикс редактирования остаются без "
+"изменений при применении stash — они относятся к предустановкам."
 
 #: src/teikr/ui/presets/presets_window.py:186
 msgid "Run an intermediate generation on the reference image"
@@ -2694,10 +2734,10 @@ msgid ""
 "changed. Prompt mode and edit suffix always come from the main "
 "configuration."
 msgstr ""
-"Промежуточный проход преобразует референсное изображение до того, как ваш "
-"собственный запуск использует его, сохраняя текущий рабочий процесс и "
-"настройки и изменяя только указанный ниже подсказку. Режим подсказки и "
-"суффикс редактирования всегда берутся из основной конфигурации."
+"Промежуточный проход преобразует опорное изображение прежде, чем его "
+"использует ваш запуск, с текущим рабочим процессом и настройками, изменяя "
+"только приведённую ниже инструкцию. Режим инструкции и суффикс "
+"редактирования всегда берутся из основной конфигурации."
 
 #: src/teikr/ui/presets/presets_window.py:203
 msgid "Intermediate workflow"
@@ -2713,30 +2753,32 @@ msgid ""
 "reusing them. One means the transformation runs once and every later run "
 "takes that image."
 msgstr ""
-"Сколько промежуточных изображений создать для одного исходного изображения и"
-" подсказки перед их повторным использованием. Один означает, что "
-"преобразование выполняется один раз, а все последующие запуски используют "
-"это изображение."
+"Сколько промежуточных вариантов создавать для одного исходного изображения и"
+" одной инструкции, прежде чем переиспользовать их. Одно означает, что "
+"преобразование выполняется один раз и все последующие запуски используют это"
+" изображение."
 
 #: src/teikr/ui/presets/presets_window.py:235
 msgid "Intermediate positive prompt"
-msgstr "Средний положительный запрос"
+msgstr "Промежуточная положительная инструкция"
 
 #: src/teikr/ui/presets/presets_window.py:243
 msgid "Use the negative prompt below (otherwise inherit the main one)"
-msgstr "Используйте отрицательный промпт ниже (иначе наследуйте основной)"
+msgstr ""
+"Используйте приведённую ниже отрицательную инструкцию (иначе наследуется "
+"основная)"
 
 #: src/teikr/ui/presets/presets_window.py:256
 msgid "Save this prompt as"
-msgstr "Сохранить этот запрос как"
+msgstr "Сохранить эту инструкцию как"
 
 #: src/teikr/ui/presets/presets_window.py:257
 msgid "New Intermediate Prompt"
-msgstr "Новая промежуточная подсказка"
+msgstr "Новая промежуточная инструкция"
 
 #: src/teikr/ui/presets/presets_window.py:260
 msgid "Save prompt"
-msgstr "Сохранить запрос"
+msgstr "Сохранить инструкцию"
 
 #: src/teikr/ui/presets/presets_window.py:263
 msgid "Clear saved"
@@ -2752,15 +2794,15 @@ msgstr "Установите"
 
 #: src/teikr/ui/presets/presets_window.py:447
 msgid "Enter a name for the intermediate prompt"
-msgstr "Введите имя для промежуточного запроса"
+msgstr "Введите имя для промежуточной инструкции"
 
 #: src/teikr/ui/presets/presets_window.py:451
 msgid "Enter a positive prompt to save"
-msgstr "Введите положительный prompt, чтобы сохранить"
+msgstr "Введите положительную инструкцию для сохранения"
 
 #: src/teikr/ui/presets/presets_window.py:465
 msgid "Confirm Overwrite Prompt"
-msgstr "Подтверждение перезаписи"
+msgstr "Подтверждение перезаписи инструкции"
 
 #: src/teikr/ui/presets/presets_window.py:466
 msgid ""
@@ -2768,21 +2810,21 @@ msgid ""
 "\n"
 "Replace it?"
 msgstr ""
-"Промпт промежуточного уровня с именем \"{0}\" уже существует.\n"
+"Промежуточная инструкция с именем «{0}» уже существует.\n"
 "\n"
-"Заменить?"
+"Заменить её?"
 
 #: src/teikr/ui/presets/presets_window.py:486
 msgid "Saved intermediate prompt: {0}"
-msgstr "Сохранённый промежуточный запрос: {0}"
+msgstr "Промежуточная инструкция сохранена: {0}"
 
 #: src/teikr/ui/presets/presets_window.py:504
 msgid "Applied intermediate prompt: {0}"
-msgstr "Промпт промежуточный применён: {0}"
+msgstr "Промежуточная инструкция применена: {0}"
 
 #: src/teikr/ui/presets/presets_window.py:516
 msgid "Confirm Clear Intermediate Prompts"
-msgstr "Подтвердить очистку промежуточных подсказок"
+msgstr "Подтверждение очистки промежуточных инструкций"
 
 #: src/teikr/ui/presets/presets_window.py:517
 msgid ""
@@ -2792,11 +2834,11 @@ msgid ""
 "\n"
 "Do you want to continue?"
 msgstr ""
-"Удалить все сохранённые промежуточные подсказки?\n"
+"Удалить все сохранённые промежуточные инструкции?\n"
 "\n"
 "ПРЕДУПРЕЖДЕНИЕ: Это действие нельзя отменить!\n"
 "\n"
-"Вы хотите продолжить?"
+"Продолжить?"
 
 #: src/teikr/ui/presets/presets_window.py:535
 msgid "Enter a name for the stash"
@@ -2985,8 +3027,7 @@ msgstr ""
 #: src/teikr/ui/prompts/blacklist_modify_window.py:107
 msgid "Apply to whole prompt (match full text, not individual tags)"
 msgstr ""
-"Применить ко всему запросу (сопоставить с полным текстом, а не с отдельными "
-"тегами)"
+"Применить ко всей инструкции (сравнивать полный текст, а не отдельные теги)"
 
 #: src/teikr/ui/prompts/blacklist_modify_window.py:114
 msgid "Applies to"
@@ -3002,15 +3043,15 @@ msgstr "Только сгенерированный контент"
 
 #: src/teikr/ui/prompts/blacklist_modify_window.py:117
 msgid "User prompts only"
-msgstr "Только запросы пользователя"
+msgstr "Только инструкции пользователя"
 
 #: src/teikr/ui/prompts/blacklist_modify_window.py:119
 msgid ""
 "Generated content only keeps this term out of concepts and random words while allowing it in prompts you write yourself.\n"
 "User prompts only checks what you write. Concept lines and dictionary words containing the term are not filtered, so it can still reach a prompt."
 msgstr ""
-"Сгенерированный контент сохраняет этот термин вне концепций и случайных слов, позволяя его использовать в подсказках, которые вы пишете сами.\n"
-"Подсказки пользователей проверяют только то, что вы пишете. Строки концепций и словарные слова, содержащие термин, не фильтруются, поэтому он всё равно может попасть в подсказку."
+"Сгенерированное содержимое исключает этот термин из концепций и случайных слов, но позволяет использовать его в инструкциях, которые пишете вы.\n"
+"«Только инструкции пользователя» проверяет лишь то, что пишете вы. Строки концепций и словарные слова с этим термином не фильтруются, поэтому термин всё равно может попасть в инструкцию."
 
 #: src/teikr/ui/prompts/blacklist_modify_window.py:134
 msgid "Language"
@@ -3019,7 +3060,7 @@ msgstr "Язык"
 #: src/teikr/ui/prompts/blacklist_modify_window.py:138
 #: src/teikr/ui/prompts/blacklist_modify_window.py:144
 #: src/teikr/ui/prompts/blacklist_modify_window.py:179
-#: src/teikr/ui/prompts/blacklist_window.py:789
+#: src/teikr/ui/prompts/blacklist_window.py:807
 msgid "No language"
 msgstr "Нет языка"
 
@@ -3028,8 +3069,9 @@ msgid ""
 "No language applies to all text. A language code such as de applies when "
 "that language is detected in a prompt, and to all concept lists."
 msgstr ""
-"Ни один язык не применяется ко всему тексту. Языковой код, такой как de, "
-"используется, когда язык обнаружен в запросе, и для всех списков концепций."
+"Ни один язык не применяется ко всему тексту. Код языка, например de, "
+"применяется, когда этот язык обнаружен в инструкции, а также для всех "
+"списков концепций."
 
 #: src/teikr/ui/prompts/blacklist_modify_window.py:152
 #: src/teikr/ui/prompts/blacklist_window.py:466
@@ -3150,7 +3192,7 @@ msgstr "[исключение: {0}]"
 
 #: src/teikr/ui/prompts/blacklist_window.py:58
 msgid "[whole prompt]"
-msgstr "[полный текст задания]"
+msgstr "[вся инструкция]"
 
 #: src/teikr/ui/prompts/blacklist_window.py:62
 msgid "[generated only]"
@@ -3158,7 +3200,7 @@ msgstr "[только сгенерировано]"
 
 #: src/teikr/ui/prompts/blacklist_window.py:64
 msgid "[user prompts only]"
-msgstr "[Только запросы пользователя]"
+msgstr "[Только инструкции пользователя]"
 
 #: src/teikr/ui/prompts/blacklist_window.py:81
 #: src/teikr/ui/prompts/concept_editor_window.py:631
@@ -3317,7 +3359,7 @@ msgid "Language:"
 msgstr "Язык:"
 
 #: src/teikr/ui/prompts/blacklist_window.py:279
-#: src/teikr/ui/prompts/blacklist_window.py:788
+#: src/teikr/ui/prompts/blacklist_window.py:806
 msgid "All"
 msgstr "Все"
 
@@ -3385,8 +3427,8 @@ msgstr "Элемент"
 
 #: src/teikr/ui/prompts/blacklist_window.py:455
 #: src/teikr/ui/prompts/blacklist_window.py:499
-#: src/teikr/ui/prompts/blacklist_window.py:868
-#: src/teikr/ui/prompts/blacklist_window.py:969
+#: src/teikr/ui/prompts/blacklist_window.py:886
+#: src/teikr/ui/prompts/blacklist_window.py:987
 msgid "Disabled"
 msgstr "Не включено"
 
@@ -3422,7 +3464,7 @@ msgid ""
 "When enabled, prompts are rejected if cosine similarity to any blocked "
 "phrase exceeds the threshold."
 msgstr ""
-"Если эта опция включена, запросы отклоняются, если косинусное сходство с "
+"Если эта опция включена, инструкции отклоняются, если косинусное сходство с "
 "любой заблокированной фразой превышает пороговое значение."
 
 #: src/teikr/ui/prompts/blacklist_window.py:613
@@ -3434,8 +3476,8 @@ msgid ""
 "Cosine similarity score at which a prompt is blocked (0.50–1.00). Lower = "
 "more sensitive."
 msgstr ""
-"Показатель косинусного сходства, при достижении которого промпт блокируется "
-"(0,50–1,00). Чем ниже значение, тем выше чувствительность."
+"Значение косинусного сходства, при котором инструкция блокируется "
+"(0,50–1,00). Меньше значение — выше чувствительность."
 
 #: src/teikr/ui/prompts/blacklist_window.py:628
 msgid "Blocked concepts (check to enable):"
@@ -3451,61 +3493,75 @@ msgstr "Удалить выделенное"
 
 #: src/teikr/ui/prompts/blacklist_window.py:652
 msgid ""
-"Backend: ONNX CLIP if an .onnx model path is set in Config → Torch CLIP if "
-"the clip package is available → n-gram cosine (always available, character-"
-"level only)."
+"Backend: ONNX CLIP when the CLIP model path in Config ends in .onnx, Torch "
+"CLIP (clip package) for any other path or model name, n-gram cosine "
+"(character-level only) when no path is set or the CLIP backend fails to "
+"load."
 msgstr ""
-"Бэкенд: ONNX CLIP, если в настройках (Config) указан путь к модели в формате"
-" .onnx → Torch CLIP, если доступен пакет clip → косинусная функция n-грамм "
-"(всегда доступна, только на уровне символов)."
+"Бэкенд: ONNX CLIP, если путь к модели CLIP в настройках заканчивается на "
+".onnx, Torch CLIP (пакет clip) для любого другого пути или имени модели, "
+"n-граммный косинус (только на уровне символов), если путь не установлен или "
+"бэкенд CLIP не удалось загрузить."
 
-#: src/teikr/ui/prompts/blacklist_window.py:661
+#: src/teikr/ui/prompts/blacklist_window.py:666
 msgid "Apply && Save"
 msgstr "Применить && Сохранить"
 
-#: src/teikr/ui/prompts/blacklist_window.py:663
+#: src/teikr/ui/prompts/blacklist_window.py:668
 msgid "Apply settings and rebuild the similarity engine."
 msgstr "Примените настройки и пересоздайте модуль оценки схожести."
 
-#: src/teikr/ui/prompts/blacklist_window.py:670
+#: src/teikr/ui/prompts/blacklist_window.py:676
+msgid "Backend in use: none (no enabled phrases)."
+msgstr "Используемый бэкенд: нет (нет включённых фраз)."
+
+#: src/teikr/ui/prompts/blacklist_window.py:678
+msgid "Backend in use: n-gram cosine. {0}"
+msgstr "Используемый бэкенд: n-граммный косинус. {0}"
+
+#: src/teikr/ui/prompts/blacklist_window.py:682
+msgid "Backend in use: {0}"
+msgstr "Используется бэкенд: {0}"
+
+#: src/teikr/ui/prompts/blacklist_window.py:687
 msgid "Add Phrase"
 msgstr "Добавить фразу"
 
-#: src/teikr/ui/prompts/blacklist_window.py:670
+#: src/teikr/ui/prompts/blacklist_window.py:687
 msgid "Enter blocked concept:"
 msgstr "Введите заблокированное понятие:"
 
-#: src/teikr/ui/prompts/blacklist_window.py:696
+#: src/teikr/ui/prompts/blacklist_window.py:714
 msgid "Similarity settings saved ({0} phrases, threshold {1:.0%})"
 msgstr "Настройки сходства сохранены ({0} фраз, пороговое значение {1:.0%})"
 
-#: src/teikr/ui/prompts/blacklist_window.py:855
+#: src/teikr/ui/prompts/blacklist_window.py:873
 msgid "Removed item: {0}"
 msgstr "Удаленный элемент: {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:871
+#: src/teikr/ui/prompts/blacklist_window.py:889
 msgid "Item \"{0}\" is now {1}"
 msgstr "Элемент «{0}» теперь {1}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:873
-#: src/teikr/ui/prompts/blacklist_window.py:973
+#: src/teikr/ui/prompts/blacklist_window.py:891
+#: src/teikr/ui/prompts/blacklist_window.py:991
 msgid "enabled"
 msgstr "включено"
 
-#: src/teikr/ui/prompts/blacklist_window.py:873
-#: src/teikr/ui/prompts/blacklist_window.py:973
+#: src/teikr/ui/prompts/blacklist_window.py:891
+#: src/teikr/ui/prompts/blacklist_window.py:991
 msgid "disabled"
 msgstr "отключено"
 
-#: src/teikr/ui/prompts/blacklist_window.py:886
+#: src/teikr/ui/prompts/blacklist_window.py:904
 msgid "Concepts revealed"
 msgstr "Концепции раскрыты"
 
-#: src/teikr/ui/prompts/blacklist_window.py:901
+#: src/teikr/ui/prompts/blacklist_window.py:919
 msgid "Confirm Clear Blacklist"
 msgstr "Подтвердите очистку черного списка"
 
-#: src/teikr/ui/prompts/blacklist_window.py:902
+#: src/teikr/ui/prompts/blacklist_window.py:920
 msgid ""
 "Are you sure you want to clear all blacklist items?\n"
 "\n"
@@ -3519,15 +3575,15 @@ msgstr ""
 "\n"
 "Хотите продолжить?"
 
-#: src/teikr/ui/prompts/blacklist_window.py:914
+#: src/teikr/ui/prompts/blacklist_window.py:932
 msgid "Cleared item blacklist"
 msgstr "Черный список элементов очищен"
 
-#: src/teikr/ui/prompts/blacklist_window.py:922
+#: src/teikr/ui/prompts/blacklist_window.py:940
 msgid "Confirm Load Default Blacklist"
 msgstr "Подтверждение загрузки черного списка по умолчанию"
 
-#: src/teikr/ui/prompts/blacklist_window.py:923
+#: src/teikr/ui/prompts/blacklist_window.py:941
 msgid ""
 "Are you sure you want to load the default blacklist?\n"
 "\n"
@@ -3541,31 +3597,31 @@ msgstr ""
 "\n"
 "Хотите продолжить?"
 
-#: src/teikr/ui/prompts/blacklist_window.py:931
+#: src/teikr/ui/prompts/blacklist_window.py:949
 msgid "Loaded default blacklist"
 msgstr "Загруженный черный список по умолчанию"
 
-#: src/teikr/ui/prompts/blacklist_window.py:935
+#: src/teikr/ui/prompts/blacklist_window.py:953
 msgid "Error loading default blacklist"
 msgstr "Ошибка при загрузке черного списка по умолчанию"
 
-#: src/teikr/ui/prompts/blacklist_window.py:936
+#: src/teikr/ui/prompts/blacklist_window.py:954
 msgid "Could not decrypt or load the default blacklist."
 msgstr "Не удалось расшифровать или загрузить черный список по умолчанию."
 
-#: src/teikr/ui/prompts/blacklist_window.py:957
+#: src/teikr/ui/prompts/blacklist_window.py:975
 msgid "Removed model blacklist item: {0}"
 msgstr "Удален элемент черного списка модели: {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:971
+#: src/teikr/ui/prompts/blacklist_window.py:989
 msgid "Model item '{0}' is now {1}"
 msgstr "Модель „{0}“ теперь {1}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:981
+#: src/teikr/ui/prompts/blacklist_window.py:999
 msgid "Confirm Clear Model Blacklist"
 msgstr "Подтвердить очистку черного списка моделей"
 
-#: src/teikr/ui/prompts/blacklist_window.py:982
+#: src/teikr/ui/prompts/blacklist_window.py:1000
 msgid ""
 "Are you sure you want to clear all model blacklist items?\n"
 "\n"
@@ -3579,35 +3635,35 @@ msgstr ""
 "\n"
 "Хотите продолжить?"
 
-#: src/teikr/ui/prompts/blacklist_window.py:994
+#: src/teikr/ui/prompts/blacklist_window.py:1012
 msgid "Cleared model blacklist items"
 msgstr "Удаленные элементы черного списка моделей"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1005
+#: src/teikr/ui/prompts/blacklist_window.py:1023
 msgid "A backup is kept for {0} days and can be restored from this window."
 msgstr ""
 "Резервная копия хранится {0} дней и может быть восстановлена в течение этого"
 " периода."
 
-#: src/teikr/ui/prompts/blacklist_window.py:1007
+#: src/teikr/ui/prompts/blacklist_window.py:1025
 msgid "A backup is kept until you restore or discard it from this window."
 msgstr ""
 "Резервная копия хранится, пока вы не восстановите её или не удалите из этого"
 " окна."
 
-#: src/teikr/ui/prompts/blacklist_window.py:1019
+#: src/teikr/ui/prompts/blacklist_window.py:1037
 msgid "Restored {0} tag blacklist items"
 msgstr "Восстановлено {0} элементов чёрного списка тегов"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1032
+#: src/teikr/ui/prompts/blacklist_window.py:1050
 msgid "Restored {0} model blacklist items"
 msgstr "Восстановлено {0} элементов чёрного списка модели"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1047
+#: src/teikr/ui/prompts/blacklist_window.py:1065
 msgid "Confirm Discard Backup"
 msgstr "Подтвердить отмену резервной копии"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1048
+#: src/teikr/ui/prompts/blacklist_window.py:1066
 msgid ""
 "Permanently delete the backup of the cleared items?\n"
 "\n"
@@ -3621,117 +3677,117 @@ msgstr ""
 "\n"
 "Вы хотите продолжить?"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1056
+#: src/teikr/ui/prompts/blacklist_window.py:1074
 msgid "Discarded blacklist backup"
 msgstr "Отброшенная резервная копия чёрного списка"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1069
+#: src/teikr/ui/prompts/blacklist_window.py:1087
 msgid "Discard backup"
 msgstr "Отменить резервную копию"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1091
+#: src/teikr/ui/prompts/blacklist_window.py:1109
 msgid "{0} cleared items can be restored"
 msgstr "{0} удалённых элементов можно восстановить"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1098
+#: src/teikr/ui/prompts/blacklist_window.py:1116
 msgid "Not Implemented"
 msgstr "Не реализовано"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1099
+#: src/teikr/ui/prompts/blacklist_window.py:1117
 msgid "Preview all models not implemented yet."
 msgstr "Предпросмотр всех моделей, которые еще не реализованы."
 
-#: src/teikr/ui/prompts/blacklist_window.py:1140
+#: src/teikr/ui/prompts/blacklist_window.py:1158
 msgid "Added item to blacklist: {0}"
 msgstr "Добавлен элемент в черный список: {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1140
+#: src/teikr/ui/prompts/blacklist_window.py:1158
 msgid "Modified blacklist item: {0}"
 msgstr "Измененный элемент черного списка: {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1158
+#: src/teikr/ui/prompts/blacklist_window.py:1176
 msgid "Model blacklist updated: {0}"
 msgstr "Обновлен черный список моделей: {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1176
+#: src/teikr/ui/prompts/blacklist_window.py:1194
 msgid "Blacklist mode set to: {0}"
 msgstr "Режим черного списка установлен на: {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1185
+#: src/teikr/ui/prompts/blacklist_window.py:1203
 msgid "Blacklist prompt mode set to: {0}"
-msgstr "Режим подсказки черного списка установлен на: {0}"
+msgstr "Режим инструкций чёрного списка установлен на: {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1194
+#: src/teikr/ui/prompts/blacklist_window.py:1212
 msgid "Model blacklist mode set to: {0}"
 msgstr "Режим черного списка модели установлен на: {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1205
+#: src/teikr/ui/prompts/blacklist_window.py:1223
 msgid "Silent removal set to: {0}"
 msgstr "Бесшумное удаление установлено на: {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1216
+#: src/teikr/ui/prompts/blacklist_window.py:1234
 msgid "Name matched blacklist item set to: {0}"
 msgstr "Имя совпадающего элемента чёрного списка установлено: {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1224
+#: src/teikr/ui/prompts/blacklist_window.py:1242
 msgid "Import Blacklist"
 msgstr "Импорт черного списка"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1225
-#: src/teikr/ui/prompts/blacklist_window.py:1274
+#: src/teikr/ui/prompts/blacklist_window.py:1243
+#: src/teikr/ui/prompts/blacklist_window.py:1292
 msgid ""
 "All supported (*.csv *.json *.txt);;CSV (*.csv);;JSON (*.json);;Text (*.txt)"
 msgstr ""
 "Все поддерживаемые (*.csv *.json *.txt);;CSV (*.csv);;JSON (*.json);;Текст "
 "(*.txt)"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1237
+#: src/teikr/ui/prompts/blacklist_window.py:1255
 msgid "Successfully imported blacklist"
 msgstr "Успешный импорт черного списка"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1240
-#: src/teikr/ui/prompts/blacklist_window.py:1289
+#: src/teikr/ui/prompts/blacklist_window.py:1258
+#: src/teikr/ui/prompts/blacklist_window.py:1307
 msgid "Import Error"
 msgstr "Ошибка импорта"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1245
+#: src/teikr/ui/prompts/blacklist_window.py:1263
 msgid "Import Warnings"
 msgstr "Предупреждения импорта"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1254
+#: src/teikr/ui/prompts/blacklist_window.py:1272
 msgid "Export Blacklist"
 msgstr "Экспорт черного списка"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1255
+#: src/teikr/ui/prompts/blacklist_window.py:1273
 msgid "CSV (*.csv);;JSON (*.json);;Text (*.txt)"
 msgstr "CSV (*.csv);;JSON (*.json);;Текст (*.txt)"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1266
+#: src/teikr/ui/prompts/blacklist_window.py:1284
 msgid "Successfully exported blacklist"
 msgstr "Успешно экспортирован черный список"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1268
-#: src/teikr/ui/prompts/blacklist_window.py:1303
+#: src/teikr/ui/prompts/blacklist_window.py:1286
+#: src/teikr/ui/prompts/blacklist_window.py:1321
 msgid "Export Error"
 msgstr "Ошибка экспорта"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1273
+#: src/teikr/ui/prompts/blacklist_window.py:1291
 msgid "Import Model Blacklist"
 msgstr "Импорт чёрного списка моделей"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1286
+#: src/teikr/ui/prompts/blacklist_window.py:1304
 msgid "Successfully imported model blacklist"
 msgstr "Успешно импортирован черный список моделей"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1294
+#: src/teikr/ui/prompts/blacklist_window.py:1312
 msgid "Export Model Blacklist"
 msgstr "Экспорт черного списка моделей"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1295
+#: src/teikr/ui/prompts/blacklist_window.py:1313
 msgid "JSON (*.json)"
 msgstr "JSON (*.json)"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1301
+#: src/teikr/ui/prompts/blacklist_window.py:1319
 msgid "Successfully exported model blacklist"
 msgstr "Успешно экспортирован черный список моделей"
 
@@ -3824,8 +3880,8 @@ msgid ""
 "\"{0}\" matches the blacklist and would be filtered out of generated "
 "prompts. Save it anyway?"
 msgstr ""
-"«{0}» совпадает с черным списком и будет отфильтровано из сгенерированных "
-"подсказок. Всё равно сохранить?"
+"«{0}» совпадает с чёрным списком и будет отфильтровано из сгенерированных "
+"инструкций. Всё равно сохранить?"
 
 #: src/teikr/ui/prompts/concept_editor_window.py:530
 msgid "Saved concept: {0} → {1}"
@@ -3875,11 +3931,11 @@ msgid ""
 "\n"
 "Import them anyway?"
 msgstr ""
-"{0} концепций совпадают с чёрным списком и будут отфильтрованы из сгенерированных подсказок:\n"
+"{0} концепций совпадают с чёрным списком и будут отфильтрованы из сгенерированных инструкций:\n"
 "\n"
 "{1}\n"
 "\n"
-"Все равно импортировать?"
+"Всё равно импортировать?"
 
 #: src/teikr/ui/prompts/concept_editor_window.py:664
 msgid "Successfully imported {0} concepts into {1}"
@@ -4026,11 +4082,11 @@ msgstr "Копирование текста расширения в буфер �
 
 #: src/teikr/ui/prompts/frequent_prompt_tags_window.py:88
 msgid "Frequent Prompt Tags"
-msgstr "Часто используемые теги подсказок"
+msgstr "Частые теги инструкций"
 
 #: src/teikr/ui/prompts/frequent_prompt_tags_window.py:115
 msgid "Select or add prompt tags"
-msgstr "Выберите или добавьте теги подсказок"
+msgstr "Выберите или добавьте теги инструкций"
 
 #: src/teikr/ui/prompts/frequent_prompt_tags_window.py:117
 msgid "Add tag"
@@ -4082,8 +4138,8 @@ msgid ""
 "Generate prompt text from an image using selectable backends. This does not "
 "start image generation."
 msgstr ""
-"Создать текст подсказки на основе изображения с помощью выбранных бэкэндов. "
-"Это не запускает процесс генерации изображения."
+"Создаёт текст инструкции на основе изображения с помощью выбранных бэкендов."
+" Процесс генерации изображения при этом не запускается."
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:90
 msgid "Image"
@@ -4111,7 +4167,7 @@ msgstr "VLM"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:109
 msgid "Include Negative Prompt"
-msgstr "Включить отрицательный подсказчик"
+msgstr "Включить отрицательную инструкцию"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:121
 msgid "VLM Model"
@@ -4130,11 +4186,11 @@ msgstr ""
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:136
 msgid "Prompt Hint (optional)"
-msgstr "Подсказка промпта (необязательно)"
+msgstr "Подсказка к инструкции (необязательно)"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:143
 msgid "Generate Prompt from Image"
-msgstr "Сгенерировать промпта от изображения"
+msgstr "Создать инструкцию из изображения"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:147
 #: src/teikr/ui/prompts/prompt_generator_window.py:90
@@ -4152,11 +4208,11 @@ msgstr "Применить Позитивное на Основное ИУ"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:163
 msgid "Positive Prompt"
-msgstr "Позитивный подсказка"
+msgstr "Положительная инструкция"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:168
 msgid "Negative Prompt"
-msgstr "Отрицательный подсказка"
+msgstr "Отрицательная инструкция"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:173
 msgid "No output yet."
@@ -4206,7 +4262,7 @@ msgstr "Бэкэнд не настроен"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:360
 msgid "Image to Prompt Error"
-msgstr "Ошибка в процессе преобразования изображения в подсказку"
+msgstr "Ошибка преобразования изображения в инструкцию"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:374
 msgid "Failed using backend: {0} [{1}]"
@@ -4218,7 +4274,7 @@ msgstr "Генерация с бекендом: {0}…"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:416
 msgid "Image to prompt generation did not complete."
-msgstr "Генерация изображения в подсказку не завершилась."
+msgstr "Не удалось создать инструкцию на основе изображения."
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:424
 msgid "Nothing to copy."
@@ -4232,11 +4288,11 @@ msgstr "скопировано в буфер обмена"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:434
 msgid "No positive prompt to apply."
-msgstr "Нет положительного призыва для применения."
+msgstr "Нет положительной инструкции для применения."
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:437
 msgid "Applied positive prompt to main UI"
-msgstr "Применил положительный промпт на главный интерфейс"
+msgstr "Положительная инструкция применена в основном интерфейсе"
 
 #: src/teikr/ui/prompts/prompt_config_window.py:66
 msgid "Sayings"
@@ -4332,11 +4388,11 @@ msgstr "Суффиксы"
 
 #: src/teikr/ui/prompts/prompt_config_window.py:184
 msgid "Prompt Configuration"
-msgstr "Настройка подсказок"
+msgstr "Настройка инструкций"
 
 #: src/teikr/ui/prompts/prompt_config_window.py:217
 msgid "Detailed Prompt Configuration"
-msgstr "Подробная настройка подсказок"
+msgstr "Подробная настройка инструкций"
 
 #: src/teikr/ui/prompts/prompt_config_window.py:265
 msgid "Basic Generation Settings"
@@ -4380,7 +4436,7 @@ msgstr "Варианты"
 
 #: src/teikr/ui/prompts/prompt_config_window.py:329
 msgid "Tags Applied to Prompt Start"
-msgstr "Теги применяются к началу подсказки"
+msgstr "Теги, применяемые к началу инструкции"
 
 #: src/teikr/ui/prompts/prompt_config_window.py:334
 msgid "Sparse Mixed Tags"
@@ -4462,45 +4518,45 @@ msgid ""
 "image generation and does not modify prompt history unless you click \"Save "
 "to Prompt History\"."
 msgstr ""
-"Генерировать по одному запросу за раз с использованием текущих настроек "
-"интерфейса. При этом не запускается генерация изображения и не изменяется "
-"история запросов, если вы не нажмете кнопку «Сохранить в истории запросов»."
+"Создаёт по одной инструкции за раз, используя текущие настройки интерфейса. "
+"При этом генерация изображений не запускается и история инструкций не "
+"изменяется, если не нажата кнопка «Сохранить в истории инструкций»."
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:86
 msgid "Generate One Prompt"
-msgstr "Сгенерировать Один Промпт"
+msgstr "Создать одну инструкцию"
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:98
 msgid "Save to Prompt History"
-msgstr "Сохранить в истории запросов"
+msgstr "Сохранить в историю инструкций"
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:105
 msgid "Generated Positive Prompt"
-msgstr "Сгенерированный положительный промпт"
+msgstr "Созданная положительная инструкция"
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:110
 msgid "Generated Negative Prompt"
-msgstr "Сгенерированный негативный промпт"
+msgstr "Созданная отрицательная инструкция"
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:115
 msgid "No prompt generated yet."
-msgstr "Нет сгенерированного еще промпта."
+msgstr "Инструкция ещё не создана."
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:167
 msgid "Generated a new prompt."
-msgstr "Создано новое предложение."
+msgstr "Создана новая инструкция."
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:169
 msgid "Prompt Generation Error"
-msgstr "Ошибка генерации промпта"
+msgstr "Ошибка создания инструкции"
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:173
 msgid "Nothing to copy. Generate a prompt first."
-msgstr "Нечего копировать. Сначала сгенерируйте промпт."
+msgstr "Нечего копировать. Сначала создайте инструкцию."
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:182
 msgid "Generate a prompt first."
-msgstr "Сгенерируйте промпт сначала."
+msgstr "Сначала создайте инструкцию."
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:190
 msgid "Nothing to save."
@@ -4508,7 +4564,7 @@ msgstr "Нечего сохранять."
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:193
 msgid "Saved generated prompt to prompt history"
-msgstr "Сгенерированный промпт сохранён в историю промптов"
+msgstr "Созданная инструкция сохранена в историю инструкций"
 
 #: src/teikr/ui/runs/runs_window.py:122
 msgid "Queue"
@@ -4714,7 +4770,9 @@ msgstr "{0} ({1} символов, превышает ограничение Win
 
 #: src/teikr/runs/run.py:405
 msgid "Workflow '{0}' needs an image, but none of these files exists: {1}"
-msgstr "Рабочему процессу «{0}» нужно изображение, но ни один из этих файлов не существует: {1}"
+msgstr ""
+"Рабочему процессу «{0}» нужно изображение, но ни один из этих файлов не "
+"существует: {1}"
 
 #: src/teikr/runs/run_controller.py:467
 msgid "Skipped run {0}: {1}"
@@ -4730,7 +4788,9 @@ msgstr "Старые папки сборок не очищаются: {0} не �
 
 #: src/teikr/runtime/unpack_cleanup.py:93
 msgid "Not cleaning up old build folders: running processes cannot be listed"
-msgstr "Старые папки сборок не очищаются: невозможно получить список запущенных процессов"
+msgstr ""
+"Старые папки сборок не очищаются: невозможно получить список запущенных "
+"процессов"
 
 #: src/teikr/runtime/unpack_cleanup.py:121
 msgid "Could not list {0}: {1}"
@@ -4746,7 +4806,8 @@ msgstr "{0} не удаляется, возможно, используется:
 
 #: src/teikr/runtime/unpack_cleanup.py:151
 msgid "Could not fully remove {0}; trying again at the next start"
-msgstr "Не удалось полностью удалить {0}; повторная попытка при следующем запуске"
+msgstr ""
+"Не удалось полностью удалить {0}; повторная попытка при следующем запуске"
 
 #: src/teikr/runtime/unpack_cleanup.py:153
 msgid "Removed old build folder {0}"
@@ -4756,74 +4817,93 @@ msgstr "Удалена старая папка сборки {0}"
 msgid "The environment variable {0} is no longer read; rename it to {1}."
 msgstr "Переменная окружения {0} больше не читается; переименуйте её в {1}."
 
-#: src/teikr/config.py:467
+#: src/teikr/config.py:470
 msgid ""
 "Setting {0} pointed into the former app data folder; changed {1} to {2}"
-msgstr "Параметр {0} указывал на прежнюю папку данных приложения; {1} заменено на {2}"
+msgstr ""
+"Параметр {0} указывал на прежнюю папку данных приложения; {1} заменено на "
+"{2}"
 
-#: src/teikr/config.py:473
+#: src/teikr/config.py:476
 msgid ""
 "Could not save the relocated paths to {0}; they are relocated again at the "
 "next start: {1}"
-msgstr "Не удалось сохранить перемещённые пути в {0}; при следующем запуске они будут перемещены снова: {1}"
+msgstr ""
+"Не удалось сохранить перемещённые пути в {0}; при следующем запуске они "
+"будут перемещены снова: {1}"
 
-#: src/teikr/config.py:546
+#: src/teikr/config.py:549
 msgid "path_variables must map names to paths, not {0!r}"
 msgstr "path_variables должен сопоставлять имена с путями, а не {0!r}"
 
-#: src/teikr/config.py:550
+#: src/teikr/config.py:553
 msgid ""
 "Path variable {0!r}: a name is letters, digits and underscores, and does not"
 " start with a digit"
-msgstr "Переменная пути {0!r}: имя состоит из букв, цифр и символов подчёркивания и не начинается с цифры"
+msgstr ""
+"Переменная пути {0!r}: имя состоит из букв, цифр и символов подчёркивания и "
+"не начинается с цифры"
 
-#: src/teikr/config.py:553
+#: src/teikr/config.py:556
 msgid "Path variable {0}: the name is built in"
 msgstr "Переменная пути {0}: это имя встроенное"
 
-#: src/teikr/config.py:555
+#: src/teikr/config.py:558
 msgid "Path variable {0}: its value is not a path"
 msgstr "Переменная пути {0}: её значение не является путём"
 
-#: src/teikr/config.py:564
+#: src/teikr/config.py:567
 msgid "Ignoring an entry of path_variables: {0}"
 msgstr "Игнорируется запись path_variables: {0}"
 
-#: src/teikr/config.py:581
+#: src/teikr/config.py:584
 msgid ""
 "{0} in the configured path {1} is not a defined path variable; add it to "
 "path_variables"
-msgstr "{0} в настроенном пути {1} не является определённой переменной пути; добавьте её в path_variables"
+msgstr ""
+"{0} в настроенном пути {1} не является определённой переменной пути; "
+"добавьте её в path_variables"
 
 #: src/teikr/persistence/key_identity.py:62
 msgid ""
 "Copied the encryption keys from '{0}' to '{1}'. The keys under '{0}' were "
 "left in place; remove them only once everything opens under '{1}'."
-msgstr "Ключи шифрования скопированы из '{0}' в '{1}'. Ключи '{0}' оставлены на месте; удаляйте их только после того, как всё откроется под '{1}'."
+msgstr ""
+"Ключи шифрования скопированы из '{0}' в '{1}'. Ключи '{0}' оставлены на "
+"месте; удаляйте их только после того, как всё откроется под '{1}'."
 
 #: src/teikr/persistence/key_identity.py:106
 msgid ""
 "No key store was found for '{0}'; '{0}' stays in use, and its keys are "
 "copied to '{1}' at a start that finds one."
-msgstr "Хранилище ключей для '{0}' не найдено; '{0}' продолжает использоваться, а его ключи будут скопированы в '{1}' при запуске, который найдёт хранилище."
+msgstr ""
+"Хранилище ключей для '{0}' не найдено; '{0}' продолжает использоваться, а "
+"его ключи будут скопированы в '{1}' при запуске, который найдёт хранилище."
 
 #: src/teikr/persistence/key_identity.py:114
 msgid ""
 "The passphrase for the encryption keys under '{0}' could not be read; '{0}' "
 "stays in use until a later start copies them to '{1}'."
-msgstr "Не удалось прочитать парольную фразу для ключей шифрования '{0}'; '{0}' используется, пока при одном из следующих запусков ключи не будут скопированы в '{1}'."
+msgstr ""
+"Не удалось прочитать парольную фразу для ключей шифрования '{0}'; '{0}' "
+"используется, пока при одном из следующих запусков ключи не будут "
+"скопированы в '{1}'."
 
 #: src/teikr/persistence/key_identity.py:132
 msgid ""
 "Could not copy the encryption keys from '{0}' to '{1}'; '{0}' stays in use "
 "until a later start succeeds: {2}"
-msgstr "Не удалось скопировать ключи шифрования из '{0}' в '{1}'; '{0}' используется, пока один из следующих запусков не завершится успешно: {2}"
+msgstr ""
+"Не удалось скопировать ключи шифрования из '{0}' в '{1}'; '{0}' "
+"используется, пока один из следующих запусков не завершится успешно: {2}"
 
 #: src/teikr/presets/presets_state.py:185
 msgid ""
 "{0} active presets share the edit suffix \"{1}\": {2}. Picked \"{3}\" at "
 "random."
-msgstr "{0} активных предустановок имеют общий суффикс редактирования «{1}»: {2}. Случайным образом выбрана «{3}»."
+msgstr ""
+"{0} активных предустановок имеют общий суффикс редактирования «{1}»: {2}. "
+"Случайным образом выбрана «{3}»."
 
 #: src/teikr/ui/config_window.py:87
 msgid "Path Variables"
@@ -4864,16 +4944,23 @@ msgstr "Активна"
 msgid ""
 "Only an active preset is selected by the edit suffix of a server request. "
 "Set and preset schedules use any preset."
-msgstr "Суффикс редактирования в запросе к серверу выбирает только активную предустановку. Расписания наборов и предустановок используют любую предустановку."
+msgstr ""
+"Суффикс редактирования в запросе к серверу выбирает только активную "
+"предустановку. Расписания наборов и предустановок используют любую "
+"предустановку."
 
 #: src/teikr/ui/presets/presets_window.py:336
 msgid ""
 "Active presets share the edit suffix \"{0}\": {1}. A request with it picks "
 "one of them at random."
-msgstr "Активные предустановки имеют общий суффикс редактирования «{0}»: {1}. Запрос с ним выбирает одну из них случайным образом."
+msgstr ""
+"Активные предустановки имеют общий суффикс редактирования «{0}»: {1}. Запрос"
+" с ним выбирает одну из них случайным образом."
 
 #: src/teikr/ui/presets/presets_window.py:348
 msgid ""
 "{0} active presets now have the edit suffix \"{1}\"; a request with it picks"
 " one of them at random."
-msgstr "{0} активных предустановок теперь имеют суффикс редактирования «{1}»; запрос с ним выбирает одну из них случайным образом."
+msgstr ""
+"{0} активных предустановок теперь имеют суффикс редактирования «{1}»; запрос"
+" с ним выбирает одну из них случайным образом."

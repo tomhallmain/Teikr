@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-12-12 23:13-0500\n"
-"PO-Revision-Date: 2026-12-12 23:13-0500\n"
+"PO-Revision-Date: 2026-12-30 17:52-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: fr Team <<EMAIL>>\n"
 "Language: fr\n"
@@ -48,7 +48,7 @@ msgstr "Maximiser"
 msgid "Close"
 msgstr "Fermer"
 
-#: lib/custom_title_bar.py:291 src/teikr/ui/prompts/blacklist_window.py:1066
+#: lib/custom_title_bar.py:291 src/teikr/ui/prompts/blacklist_window.py:1084
 msgid "Restore"
 msgstr "Restaurer"
 
@@ -201,7 +201,7 @@ msgstr ""
 
 #: src/teikr/globals.py:74
 msgid "Remove entire tag (if any part matches)"
-msgstr "Supprimer l'ensemble de la balise (si une partie correspond)"
+msgstr "Supprimer le mot-clé entier (si une partie correspond)"
 
 #: src/teikr/globals.py:75
 msgid "Replace word/phrase (with a random allowed word)"
@@ -210,7 +210,7 @@ msgstr ""
 
 #: src/teikr/globals.py:76
 msgid "Fail prompt (block generation)"
-msgstr "Demande d'échec (blocage des générations)"
+msgstr "Instruction d'échec (blocage des générations)"
 
 #: src/teikr/globals.py:77
 msgid "Log only (do not remove, just log)"
@@ -362,7 +362,7 @@ msgstr "Améliorer l'image Meilleure version"
 
 #: src/teikr/globals.py:382
 msgid "Redo Prompt"
-msgstr "Refaire l'invite"
+msgstr "Refaire l'instruction"
 
 #: src/teikr/globals.py:495 src/teikr/globals.py:556
 msgid "Any"
@@ -526,11 +526,11 @@ msgstr "Ouvrir l'application"
 
 #: src/teikr/globals.py:769
 msgid "NSFW/NSFL Prompt Modes"
-msgstr "Modes d'incitation NSFW/NSFL"
+msgstr "Modes d'instruction NSFW/NSFL"
 
 #: src/teikr/globals.py:770
 msgid "Take Prompt Mode (unfiltered image prompts)"
-msgstr "Mode Take Prompt (prompts d'image non filtrés)"
+msgstr "Mode Take Prompt (instructions d'image non filtrées)"
 
 #: src/teikr/globals.py:771
 msgid "Edit Blacklist"
@@ -574,8 +574,8 @@ msgstr ""
 msgid ""
 "Skipped redo of {0}: no prompt text found to check against the blacklist"
 msgstr ""
-"La réexécution de {0} a été ignorée : aucun texte d'invite n'a été trouvé "
-"pour être comparé à la liste noire."
+"La réexécution de {0} a été ignorée : aucun texte d'instruction n'a été "
+"trouvé pour la comparaison à la liste noire."
 
 #: src/teikr/image_to_prompt/providers/captioner_provider.py:61
 msgid ""
@@ -704,14 +704,14 @@ msgstr "Éléments de liste noire correspondants: {0}"
 #: tests/unit/test_blacklist_replace_mode.py:141
 msgid "One or more tags were removed due to blacklist failure."
 msgstr ""
-"Une ou plusieurs balises ont été supprimées en raison d’un échec de la liste"
+"Un ou plusieurs mots-clés ont été supprimés en raison d’un échec de la liste"
 " noire."
 
 #: src/teikr/prompts/blacklist.py:751
 #: tests/unit/test_blacklist_replace_mode.py:138
 msgid "Blacklisted words in one or more tags were replaced with random words."
 msgstr ""
-"Les mots figurant sur la liste noire dans une ou plusieurs balises ont été "
+"Les mots de la liste noire contenus dans un ou plusieurs mots-clés ont été "
 "remplacés par des mots choisis au hasard."
 
 #: src/teikr/prompts/blacklist.py:965
@@ -724,30 +724,66 @@ msgstr ""
 "Impossible de charger le dictionnaire pour le remplacement des mots figurant"
 " sur la liste noire : {0}"
 
-#: src/teikr/prompts/concepts.py:1359
+#: src/teikr/prompts/clip_text_similarity.py:276
+msgid ""
+"No CLIP model path is set (\"CLIP Model Path\" in the Config window, "
+"clip_model_path in config.json). Set it to an .onnx file, a .pt file or a "
+"clip model name such as ViT-B/32 to compare meaning; until then the "
+"similarity check compares character n-grams only."
+msgstr ""
+"Aucun chemin d'accès au modèle CLIP n'est réglé (« Chemin d'accès au modèle "
+"CLIP » dans la fenêtre Config, clip_model_path dans config.json). Réglez-le "
+"sur un fichier .onnx, un fichier .pt ou un nom de modèle CLIP tel que "
+"ViT-B/32 pour comparer le sens ; jusque-là, la vérification de similarité ne"
+" compare que des n-grammes de caractères."
+
+#: src/teikr/prompts/clip_text_similarity.py:288
+msgid "Similarity check: using the ONNX CLIP backend ({0})"
+msgstr "Vérification de similitude : utilisation du backend CLIP ONNX ({0})"
+
+#: src/teikr/prompts/clip_text_similarity.py:292
+msgid ""
+"The ONNX CLIP backend could not be loaded from {0}: {1}. The similarity "
+"check compares character n-grams only."
+msgstr ""
+"Le backend CLIP ONNX n'a pas pu être chargé depuis {0} : {1}. Le contrôle de"
+" similitude ne compare que les n-grammes de caractères."
+
+#: src/teikr/prompts/clip_text_similarity.py:298
+msgid "Similarity check: using the Torch CLIP backend ({0})"
+msgstr "Vérification de similitude : utilisation du backend Torch CLIP ({0})"
+
+#: src/teikr/prompts/clip_text_similarity.py:302
+msgid ""
+"The Torch CLIP backend could not be loaded from {0}: {1}. The similarity "
+"check compares character n-grams only."
+msgstr ""
+"Le backend Torch CLIP n'a pas pu être chargé depuis {0} : {1}. La "
+"vérification de similitude ne compare que des n-grammes de caractères."
+
+#: src/teikr/prompts/concepts.py:1364
 msgid "{0} -> blacklisted"
 msgstr "{0} -> sur liste noire"
 
 #: src/teikr/prompts/prompter.py:557
 msgid "Blacklist validation failed on extracted image prompt"
 msgstr ""
-"La validation de la liste noire a échoué pour l’invite d’image extraite"
+"La validation de la liste noire a échoué sur l'instruction d'image extraite"
 
 #: src/teikr/prompts/prompter.py:565
 msgid "Replaced blacklisted words in extracted prompt: {0}"
 msgstr ""
-"Remplacement des mots figurant sur la liste noire dans la consigne extraite "
-": {0}"
+"Remplacement des mots de la liste noire dans l'instruction extraite : {0}"
 
 #: src/teikr/prompts/prompter.py:567
 msgid "Removed blacklisted tags from extracted prompt: {0}"
 msgstr ""
-"Suppression des balises figurant sur la liste noire de la consigne extraite "
-": {0}"
+"Suppression des mots-clés de la liste noire de l'instruction extraite : {0}"
 
 #: src/teikr/prompts/prompter.py:578
 msgid "Extracted prompt too similar to blocked concept \"{0}\" ({1:.0%})"
-msgstr "Invite extraite trop similaire au concept bloqué « {0} » ({1:.0%})"
+msgstr ""
+"Instruction extraite trop similaire au concept bloqué « {0} » ({1:.0%})"
 
 #: src/teikr/prompts/reference_similarity.py:163
 msgid "Reference similarity: using the {0} backend"
@@ -795,22 +831,24 @@ msgid ""
 "You are using HARD concept {0} in prompt - this is hard for image generation"
 " models."
 msgstr ""
-"Vous utilisez le concept HARD {0} dans l’invite - c’est difficile pour les "
-"modèles de génération d’images."
+"Vous utilisez le concept HARD {0} dans l'instruction - c'est difficile pour "
+"les modèles de génération d'images."
 
 #: src/teikr/runs/gen_config.py:161
 msgid "You are using EXCLUSIONARY concept {0} in prompt."
-msgstr "Vous utilisez le concept excluant {0} dans l’invite."
+msgstr "Vous utilisez le concept excluant {0} dans l'instruction."
 
 #: src/teikr/runs/gen_config.py:164
 msgid "You are using BORING concept {0} in prompt."
-msgstr "Vous utilisez le concept ENNUYEUX {0} dans le prompt."
+msgstr "Vous utilisez le concept ENNUYEUX {0} dans l'instruction."
 
 #: src/teikr/runs/gen_config.py:167
 msgid ""
 "The renoiser workflow creates images that are fairly bright, but no dark "
 "keywords detected."
-msgstr "Le flux de travail Renoiser génère des images assez lumineuses, mais aucun mot‑clé sombre n’a été détecté."
+msgstr ""
+"Le flux de travail Renoiser génère des images assez lumineuses, mais aucun "
+"mot-clé sombre n'a été détecté."
 
 #: src/teikr/runs/gen_config.py:170
 msgid ""
@@ -844,7 +882,7 @@ msgstr "Horaire en attente : {0}"
 
 #: src/teikr/runs/job_queue.py:250
 msgid "Server staging: {0} pending"
-msgstr "Mise en production du serveur : {0} en attente"
+msgstr "Préparation du serveur : {0} en attente"
 
 #: src/teikr/runs/run_config.py:165
 msgid "No prompter config found!"
@@ -856,7 +894,7 @@ msgid ""
 "images using the same prompt?"
 msgstr ""
 "Assurez-vous que la configuration est correcte - souhaitez-vous vraiment "
-"créer plus de 10 images à l'aide de la même invite ?"
+"créer plus de 10 images à l'aide de la même instruction ?"
 
 #: src/teikr/runs/run_config.py:177
 msgid "No models found matching '{0}'"
@@ -867,8 +905,9 @@ msgid ""
 "A model switch was detected and the model massage tags don't match. This "
 "warning will only be shown once."
 msgstr ""
-"Un changement de modèle a été détecté et les étiquettes de massage du modèle"
-" ne correspondent pas. Cet avertissement ne sera affiché qu'une seule fois."
+"Un changement de modèle a été détecté et les mots-clés d’ajustement du "
+"modèle ne correspondent pas. Cet avertissement ne sera affiché qu’une seule "
+"fois."
 
 #: src/teikr/runs/run_config.py:273
 msgid "Workflow '{0}' requires an IP adapter to be specified."
@@ -877,7 +916,9 @@ msgstr ""
 
 #: src/teikr/runs/run_config.py:277
 msgid "Workflow '{0}' requires a control net to be specified."
-msgstr "Le flux de travail '{0}' nécessite la spécification d’un réseau de contrôle."
+msgstr ""
+"Le flux de travail « {0} » nécessite la spécification d'un réseau de "
+"contrôle."
 
 #: src/teikr/runs/run_config.py:282
 msgid ""
@@ -891,7 +932,7 @@ msgstr ""
 #: src/teikr/runs/run_controller.py:301
 #: src/teikr/ui/app_window/sidebar_panel.py:857
 msgid "Invalid Prompt Tags"
-msgstr "Tags de prompt invalides"
+msgstr "Mots-clés d'instruction non valides"
 
 #: src/teikr/runs/run_controller.py:293
 msgid "Blacklist validation failed."
@@ -903,7 +944,7 @@ msgstr "La validation de la liste noire a échoué !"
 
 #: src/teikr/runs/run_controller.py:311
 msgid "Prompt too similar to blocked concept \"{0}\" ({1:.0%})"
-msgstr "La suggestion est trop similaire au concept bloqué « {0} » ({1:.0%})"
+msgstr "L'instruction est trop similaire au concept bloqué « {0} » ({1:.0%})"
 
 #: src/teikr/runs/run_controller.py:315
 msgid "Similarity Check Failed"
@@ -1202,11 +1243,12 @@ msgstr "La liste noire empêche l'exécution"
 
 #: src/teikr/ui/config_window.py:196
 msgid "Purge Blacklisted Prompts from History"
-msgstr "Supprimer les invites figurant sur la liste noire de l'historique"
+msgstr ""
+"Supprimer de l'historique les instructions figurant sur la liste noire"
 
 #: src/teikr/ui/config_window.py:199
 msgid "Save Last Prompt"
-msgstr "Enregistrer la dernière invite"
+msgstr "Enregistrer la dernière instruction"
 
 #: src/teikr/ui/config_window.py:202
 msgid "Delay After Single Run"
@@ -1297,11 +1339,11 @@ msgstr "Périphérique (CPU, CUDA ou auto)"
 msgid "Save Config"
 msgstr "Enregistrer la configuration"
 
-#: src/teikr/ui/config_window.py:406
+#: src/teikr/ui/config_window.py:407
 msgid "Save Failed"
 msgstr "Échec de l'enregistrement"
 
-#: src/teikr/ui/config_window.py:407
+#: src/teikr/ui/config_window.py:408
 msgid ""
 "Could not write config file:\n"
 "\n"
@@ -1309,11 +1351,11 @@ msgstr ""
 "Impossible d'écrire le fichier de configuration :\n"
 "\n"
 
-#: src/teikr/ui/config_window.py:388 src/teikr/ui/config_window.py:414
+#: src/teikr/ui/config_window.py:388 src/teikr/ui/config_window.py:415
 msgid "Config Validation Error"
 msgstr "Erreur de validation de la configuration"
 
-#: src/teikr/ui/config_window.py:415
+#: src/teikr/ui/config_window.py:416
 msgid ""
 "Fix these fields before saving:\n"
 "\n"
@@ -1321,11 +1363,11 @@ msgstr ""
 "Veuillez corriger ces champs avant d'enregistrer :\n"
 "\n"
 
-#: src/teikr/ui/config_window.py:426
+#: src/teikr/ui/config_window.py:431
 msgid "Config Saved"
 msgstr "Configuration enregistrée"
 
-#: src/teikr/ui/config_window.py:427
+#: src/teikr/ui/config_window.py:432
 msgid ""
 "Settings saved successfully.\n"
 "\n"
@@ -1409,7 +1451,7 @@ msgstr "Exécuter les flux de travail SD"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:119
 msgid "Run Workflows"
-msgstr "Exécuter flux de travail"
+msgstr "Exécuter les flux de travail"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:122
 #: src/teikr/ui/runs/runs_window.py:113
@@ -1466,7 +1508,7 @@ msgstr "Groupe de résolution"
 #: src/teikr/ui/app_window/sidebar_panel.py:217
 #: src/teikr/ui/models/model_presets_window.py:361
 msgid "Model Tags"
-msgstr "Étiquettes du modèle"
+msgstr "Mots-clés du modèle"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:218
 #: src/teikr/ui/app_window/sidebar_panel.py:244
@@ -1481,7 +1523,7 @@ msgstr "Préréglages de modèle"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:243
 msgid "LoRA Tags"
-msgstr "Étiquettes LoRA"
+msgstr "Mots-clés LoRA"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:263
 msgid "Default LoRA Strength"
@@ -1489,7 +1531,7 @@ msgstr "Force par défaut de la LoRA"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:270
 msgid "B/W Colorization Tags"
-msgstr "Étiquettes de colorisation N/B"
+msgstr "Mots-clés de colorisation N/B"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:276
 msgid "Control Net or Redo files"
@@ -1530,11 +1572,12 @@ msgstr ""
 
 #: src/teikr/ui/app_window/sidebar_panel.py:331
 msgid "Source Prompts from Directory"
-msgstr "Récupérer les invites à partir d'un répertoire"
+msgstr "Récupérer les instructions à partir d'un répertoire"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:344
 msgid "Add User Prompt Tags to Sourced Prompt"
-msgstr "Ajouter des balises de invite utilisateur aux invites d'origine"
+msgstr ""
+"Ajouter des mots-clés d'instruction utilisateur à l'instruction source"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:353
 msgid "Redo Parameters"
@@ -1543,7 +1586,7 @@ msgstr "Paramètres de rétablissement"
 #: src/teikr/ui/app_window/sidebar_panel.py:371
 #: src/teikr/ui/prompts/prompt_config_window.py:417
 msgid "Prompts Configuration"
-msgstr "Configuration des invites"
+msgstr "Configuration des instructions"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:377
 msgid "Preset Schedule"
@@ -1562,7 +1605,7 @@ msgstr "Horaires planifiés"
 #: src/teikr/ui/app_window/sidebar_panel.py:398
 #: src/teikr/ui/prompts/blacklist_window.py:182
 msgid "Tag Blacklist"
-msgstr "Liste noire des étiquettes"
+msgstr "Liste noire des mots-clés"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:404
 msgid "Expansions"
@@ -1570,21 +1613,21 @@ msgstr "Extensions"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:410
 msgid "Prompt Config"
-msgstr "Paramètres de message"
+msgstr "Configuration des instructions"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:419
 #: src/teikr/ui/prompts/prompt_generator_window.py:54
 msgid "Prompt Generator"
-msgstr "Générateur de invites"
+msgstr "Générateur d'instructions"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:430
 #: src/teikr/ui/prompts/image_to_prompt_window.py:56
 msgid "Image to Prompt"
-msgstr "Image vers l'invite"
+msgstr "Image vers l'instruction"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:452
 msgid "Prompt Mode"
-msgstr "Mode invite"
+msgstr "Mode d'instruction"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:471
 msgid "Concepts Dir"
@@ -1633,20 +1676,20 @@ msgstr ""
 
 #: src/teikr/ui/app_window/sidebar_panel.py:516
 msgid "Prompt Massage Tags"
-msgstr "Étiquettes de l'ajustement des messages"
+msgstr "Mots-clés d'ajustement des instructions"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:523
 #: src/teikr/ui/runs/runs_window.py:167 src/teikr/ui/runs/runs_window.py:442
 msgid "Positive Tags"
-msgstr "Étiquettes positives"
+msgstr "Mots-clés positifs"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:530
 msgid "Negative Tags"
-msgstr "Étiquettes négatifs"
+msgstr "Mots-clés négatifs"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:546
 msgid "Exclusion Tags (regex)"
-msgstr "Tags d'exclusion (regex)"
+msgstr "Mots-clés d’exclusion (regex)"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:548
 msgid "regex to exclude concepts, e.g. cat|dog"
@@ -1657,8 +1700,8 @@ msgid ""
 "Per-run regex filter: any generated concept matching this pattern is removed"
 " from the prompt"
 msgstr ""
-"Filtre regex par exécution: tout concept généré correspondant à ce modèle "
-"est supprimé du prompt"
+"Filtre regex par exécution : tout concept généré correspondant à ce modèle "
+"est supprimé de l'instruction"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:756
 msgid "Password Cancelled"
@@ -1695,19 +1738,19 @@ msgstr "Erreur de la fenêtre d’extensions"
 #: src/teikr/ui/app_window/window_launcher.py:123
 #: tests/ui/test_window_launcher.py:219
 msgid "Prompt Config Window Error"
-msgstr "Erreur de fenêtre de configuration Prompt"
+msgstr "Erreur de la fenêtre de configuration des instructions"
 
 #: src/teikr/ui/app_window/window_launcher.py:129
 msgid "Prompt Generator Window Error"
-msgstr "Erreur de la fenêtre du générateur d’invite"
+msgstr "Erreur de la fenêtre du générateur d'instructions"
 
 #: src/teikr/ui/app_window/window_launcher.py:141
 msgid "Frequent Tags Window Error"
-msgstr "Erreur de la fenêtre des tags fréquents"
+msgstr "Erreur de la fenêtre des mots-clés fréquents"
 
 #: src/teikr/ui/app_window/window_launcher.py:147
 msgid "Image to Prompt Window Error"
-msgstr "Erreur de fenêtre Image à Invite"
+msgstr "Erreur de la fenêtre Image vers l'instruction"
 
 #: src/teikr/ui/app_window/window_launcher.py:153
 msgid "Config Window Error"
@@ -1735,7 +1778,7 @@ msgstr "Erreur de fenêtre des adaptateurs IPAdapter"
 
 #: src/teikr/ui/app_window/window_launcher.py:192
 msgid "Source Prompt Adapters Window Error"
-msgstr "Erreur de la fenêtre des adaptateurs d’invite source"
+msgstr "Erreur de la fenêtre des adaptateurs d'instructions sources"
 
 #: src/teikr/ui/app_window/window_launcher.py:201
 msgid "Runs Window Error"
@@ -2061,7 +2104,7 @@ msgstr "Modifier le préréglage: {0}"
 #: src/teikr/ui/models/model_presets_window.py:99
 msgid "Model Tags (comma-separated substrings, matched against model names)"
 msgstr ""
-"Étiquettes de modèle (sous-chaînes séparées par des virgules, comparées aux "
+"Mots-clés du modèle (sous-chaînes séparées par des virgules, comparées aux "
 "noms de modèles)"
 
 #: src/teikr/ui/models/model_presets_window.py:101
@@ -2086,7 +2129,7 @@ msgstr "p. ex. -2"
 
 #: src/teikr/ui/models/model_presets_window.py:132
 msgid "Prompt Tags (per mode)"
-msgstr "Étiquettes de prompt (par mode)"
+msgstr "Mots-clés d'instruction (par mode)"
 
 #: src/teikr/ui/models/model_presets_window.py:146
 msgid "Add mode tab"
@@ -2104,11 +2147,11 @@ msgstr "Fait"
 
 #: src/teikr/ui/models/model_presets_window.py:173
 msgid "Positive tags"
-msgstr "Étiquettes positives"
+msgstr "Mots-clés positifs"
 
 #: src/teikr/ui/models/model_presets_window.py:178
 msgid "Negative tags"
-msgstr "Tags négatifs"
+msgstr "Mots-clés négatifs"
 
 #: src/teikr/ui/models/model_presets_window.py:210
 #: src/teikr/ui/models/model_presets_window.py:224
@@ -2117,7 +2160,7 @@ msgstr "Préréglage non valide"
 
 #: src/teikr/ui/models/model_presets_window.py:211
 msgid "Model Tags must be non-empty."
-msgstr "Les tags du modèle ne doivent pas être vides."
+msgstr "Les mots-clés du modèle ne doivent pas être vides."
 
 #: src/teikr/ui/models/model_presets_window.py:225
 msgid "CLIP Req must be a number (e.g. -2) or left blank."
@@ -2134,7 +2177,7 @@ msgstr "Ajouter un préréglage"
 
 #: src/teikr/ui/models/model_presets_window.py:301
 msgid "Filter by model tags…"
-msgstr "Filtrer par étiquettes de modèle…"
+msgstr "Filtrer par mots-clés du modèle…"
 
 #: src/teikr/ui/models/model_presets_window.py:314
 #: src/teikr/ui/presets/schedules_window.py:261
@@ -2187,7 +2230,7 @@ msgstr "CLIP Dem"
 
 #: src/teikr/ui/models/model_presets_window.py:361
 msgid "Prompt Modes"
-msgstr "Modes de prompt"
+msgstr "Modes d'instruction"
 
 #: src/teikr/ui/models/model_presets_window.py:420
 #: src/teikr/ui/models/model_presets_window.py:451
@@ -2503,17 +2546,17 @@ msgstr "Fichier adaptateur IP"
 
 #: src/teikr/ui/models/recent_adapters_window.py:105
 msgid "Recent Source Prompts"
-msgstr "Relances des sources récentes"
+msgstr "Instructions sources récentes"
 
 #: src/teikr/ui/models/recent_adapters_window.py:106
 msgid "Source Prompt File"
-msgstr "Fichier utilisé comme source de invite"
+msgstr "Fichier d'instruction source"
 
 #: src/teikr/ui/models/recent_adapters_window.py:109
 #: src/teikr/ui/models/recent_adapters_window.py:284
 #: tests/ui/test_recent_adapters_window.py:73
 msgid "Source Prompt"
-msgstr "Prompt source"
+msgstr "Instruction source"
 
 #: src/teikr/ui/models/recent_adapters_window.py:133
 msgid "Recent Adapters"
@@ -2622,8 +2665,8 @@ msgid ""
 "Higher values use more memory but keep more history.\n"
 "Changes take effect immediately and are saved automatically."
 msgstr ""
-"Ces paramètres contrôlent le nombre d'adaptateurs récents conservés en mémoire.\n"
-"Des valeurs plus élevées utilisent plus de mémoire, mais conservent davantage d'historique.\n"
+"Ces paramètres contrôlent le nombre d’adaptateurs récents conservés en mémoire.\n"
+"Des valeurs plus élevées utilisent plus de mémoire, mais conservent davantage d’historique.\n"
 "Les modifications prennent effet immédiatement et sont enregistrées automatiquement."
 
 #: src/teikr/ui/models/recent_adapters_window.py:395
@@ -2704,8 +2747,9 @@ msgid ""
 "Prompt mode, prompt tags and edit suffix are left untouched when a stash is "
 "applied -- those belong to presets."
 msgstr ""
-"Le mode d’invite, les tags d’invite et le suffixe d’édition restent intacts "
-"lorsqu’un stash est appliqué — ils font partie des préréglages."
+"Le mode d'instruction, les mots-clés d'instruction et le suffixe d'édition "
+"restent intacts lorsqu'un stash est appliqué — ils font partie des "
+"préréglages."
 
 #: src/teikr/ui/presets/presets_window.py:186
 msgid "Run an intermediate generation on the reference image"
@@ -2718,10 +2762,11 @@ msgid ""
 "changed. Prompt mode and edit suffix always come from the main "
 "configuration."
 msgstr ""
-"Le passage intermédiaire transforme l’image de référence avant que votre "
-"exécution l’utilise, en conservant votre flux de travail et vos paramètres "
-"actuels, et seul le prompt ci‑dessous est modifié. Le mode prompt et le "
-"suffixe d’édition proviennent toujours de la configuration principale."
+"Le passage intermédiaire transforme l'image de référence avant que votre "
+"exécution ne l'utilise, en conservant votre flux de travail et vos "
+"paramètres actuels ; seul le texte d'instruction ci-dessous est modifié. Le "
+"mode d'instruction et le suffixe d'édition proviennent toujours de la "
+"configuration principale."
 
 #: src/teikr/ui/presets/presets_window.py:203
 msgid "Intermediate workflow"
@@ -2737,29 +2782,30 @@ msgid ""
 "reusing them. One means the transformation runs once and every later run "
 "takes that image."
 msgstr ""
-"Combien d’intermédiaires générer pour une image source et un prompt avant de"
-" les réutiliser. Un signifie que la transformation s’exécute une fois et que"
-" chaque exécution suivante utilise cette image."
+"Combien d'intermédiaires générer pour une image source et une instruction "
+"avant de les réutiliser. Un signifie que la transformation s'exécute une "
+"fois et que chaque exécution suivante utilise cette image."
 
 #: src/teikr/ui/presets/presets_window.py:235
 msgid "Intermediate positive prompt"
-msgstr "Invite positive intermédiaire"
+msgstr "Instruction positive intermédiaire"
 
 #: src/teikr/ui/presets/presets_window.py:243
 msgid "Use the negative prompt below (otherwise inherit the main one)"
-msgstr "Utilisez le prompt négatif ci‑dessous (sinon héritez du principal)"
+msgstr ""
+"Utilisez l'instruction négative ci-dessous (sinon héritage de la principale)"
 
 #: src/teikr/ui/presets/presets_window.py:256
 msgid "Save this prompt as"
-msgstr "Enregistrer cette invite sous"
+msgstr "Enregistrer cette instruction sous"
 
 #: src/teikr/ui/presets/presets_window.py:257
 msgid "New Intermediate Prompt"
-msgstr "Nouvelle invite intermédiaire"
+msgstr "Nouvelle instruction intermédiaire"
 
 #: src/teikr/ui/presets/presets_window.py:260
 msgid "Save prompt"
-msgstr "Enregistrer l’invite"
+msgstr "Enregistrer l'instruction"
 
 #: src/teikr/ui/presets/presets_window.py:263
 msgid "Clear saved"
@@ -2775,15 +2821,15 @@ msgstr "Régler"
 
 #: src/teikr/ui/presets/presets_window.py:447
 msgid "Enter a name for the intermediate prompt"
-msgstr "Saisissez un nom pour l’invite intermédiaire"
+msgstr "Saisissez un nom pour l'instruction intermédiaire"
 
 #: src/teikr/ui/presets/presets_window.py:451
 msgid "Enter a positive prompt to save"
-msgstr "Saisissez un prompt positif pour enregistrer"
+msgstr "Saisissez une instruction positive à enregistrer"
 
 #: src/teikr/ui/presets/presets_window.py:465
 msgid "Confirm Overwrite Prompt"
-msgstr "Confirmer l’écrasement"
+msgstr "Confirmer l'écrasement de l'instruction"
 
 #: src/teikr/ui/presets/presets_window.py:466
 msgid ""
@@ -2791,21 +2837,21 @@ msgid ""
 "\n"
 "Replace it?"
 msgstr ""
-"Une invite intermédiaire nommée \"{0}\" existe déjà.\n"
+"Une instruction intermédiaire nommée « {0} » existe déjà.\n"
 "\n"
-"Remplacer ?"
+"Remplacer ?"
 
 #: src/teikr/ui/presets/presets_window.py:486
 msgid "Saved intermediate prompt: {0}"
-msgstr "Invite intermédiaire enregistrée : {0}"
+msgstr "Instruction intermédiaire enregistrée : {0}"
 
 #: src/teikr/ui/presets/presets_window.py:504
 msgid "Applied intermediate prompt: {0}"
-msgstr "Prompt intermédiaire appliqué : {0}"
+msgstr "Instruction intermédiaire appliquée : {0}"
 
 #: src/teikr/ui/presets/presets_window.py:516
 msgid "Confirm Clear Intermediate Prompts"
-msgstr "Confirmer la suppression des invites intermédiaires"
+msgstr "Confirmer la suppression des instructions intermédiaires"
 
 #: src/teikr/ui/presets/presets_window.py:517
 msgid ""
@@ -2815,11 +2861,11 @@ msgid ""
 "\n"
 "Do you want to continue?"
 msgstr ""
-"Supprimer toutes les invites intermédiaires enregistrées ?\n"
+"Supprimer toutes les instructions intermédiaires enregistrées ?\n"
 "\n"
-"AVERTISSEMENT : Cette action ne peut pas être annulée !\n"
+"AVERTISSEMENT : Cette action ne peut pas être annulée !\n"
 "\n"
-"Voulez‑vous continuer ?"
+"Voulez-vous continuer ?"
 
 #: src/teikr/ui/presets/presets_window.py:535
 msgid "Enter a name for the stash"
@@ -2835,13 +2881,13 @@ msgid ""
 "\n"
 "Replace it with the current run config?"
 msgstr ""
-"Une configuration mise en cache nommée \"{0}\" existe déjà.\n"
+"Une configuration mise en cache nommée « {0} » existe déjà.\n"
 "\n"
-"La remplacer par la configuration d'exécution actuelle ?"
+"La remplacer par la configuration d'exécution actuelle ?"
 
 #: src/teikr/ui/presets/presets_window.py:553
 msgid "Stashed run config: {0}"
-msgstr "Configuration d'exécution mise en cache : {0}"
+msgstr "Configuration d'exécution mise en cache : {0}"
 
 #: src/teikr/ui/presets/presets_window.py:558
 msgid "Applied stashed config: {0}"
@@ -2863,7 +2909,7 @@ msgstr ""
 "\n"
 "AVERTISSEMENT : Cette action ne peut pas être annulée !\n"
 "\n"
-"Voulez‑vous continuer ?"
+"Voulez-vous continuer ?"
 
 #: src/teikr/ui/presets/presets_window.py:591
 msgid "Invalid preset: {0}"
@@ -3002,14 +3048,14 @@ msgstr "Convertir les espaces en caractères non alphabétiques facultatifs"
 #: src/teikr/ui/prompts/blacklist_modify_window.py:102
 msgid "Exception Pattern (optional regex to unfilter tags)"
 msgstr ""
-"Modèle d'exception (expression régulière facultative pour ne pas filtrer les"
-" balises)"
+"Modèle d’exception (expression régulière facultative pour ne pas filtrer les"
+" mots-clés)"
 
 #: src/teikr/ui/prompts/blacklist_modify_window.py:107
 msgid "Apply to whole prompt (match full text, not individual tags)"
 msgstr ""
-"Appliquer à l'ensemble de la consigne (rechercher le texte complet, et non "
-"des balises individuelles)"
+"Appliquer à toute l'instruction (correspondance sur le texte complet, et non"
+" sur des mots-clés individuels)"
 
 #: src/teikr/ui/prompts/blacklist_modify_window.py:114
 msgid "Applies to"
@@ -3025,15 +3071,15 @@ msgstr "Contenu généré uniquement"
 
 #: src/teikr/ui/prompts/blacklist_modify_window.py:117
 msgid "User prompts only"
-msgstr "Uniquement les invites de l'utilisateur"
+msgstr "Uniquement les instructions de l'utilisateur"
 
 #: src/teikr/ui/prompts/blacklist_modify_window.py:119
 msgid ""
 "Generated content only keeps this term out of concepts and random words while allowing it in prompts you write yourself.\n"
 "User prompts only checks what you write. Concept lines and dictionary words containing the term are not filtered, so it can still reach a prompt."
 msgstr ""
-"Le contenu généré maintient ce terme hors des concepts et des mots aléatoires, tout en le laissant dans les invites que vous écrivez vous‑même.\n"
-"Les invites utilisateur ne vérifient que ce que vous écrivez. Les lignes de concepts et les mots du dictionnaire contenant le terme ne sont pas filtrés, de sorte qu’il peut toujours atteindre une invite."
+"Le contenu généré maintient ce terme hors des concepts et des mots aléatoires, tout en le laissant dans les instructions que vous écrivez vous-même.\n"
+"« Uniquement les instructions de l'utilisateur » ne vérifie que ce que vous écrivez. Les lignes de concepts et les mots du dictionnaire contenant le terme ne sont pas filtrés : le terme peut donc encore atteindre une instruction."
 
 #: src/teikr/ui/prompts/blacklist_modify_window.py:134
 msgid "Language"
@@ -3042,7 +3088,7 @@ msgstr "Langue"
 #: src/teikr/ui/prompts/blacklist_modify_window.py:138
 #: src/teikr/ui/prompts/blacklist_modify_window.py:144
 #: src/teikr/ui/prompts/blacklist_modify_window.py:179
-#: src/teikr/ui/prompts/blacklist_window.py:789
+#: src/teikr/ui/prompts/blacklist_window.py:807
 msgid "No language"
 msgstr "Pas de langue"
 
@@ -3051,9 +3097,9 @@ msgid ""
 "No language applies to all text. A language code such as de applies when "
 "that language is detected in a prompt, and to all concept lists."
 msgstr ""
-"Aucune langue ne s’applique à tout le texte. Un code de langue comme de "
-"s’applique lorsqu’il est détecté dans une invite, et à toutes les listes de "
-"concepts."
+"Aucune langue ne s'applique à tout le texte. Un code de langue comme de "
+"s'applique lorsqu'il est détecté dans une instruction et à toutes les listes"
+" de concepts."
 
 #: src/teikr/ui/prompts/blacklist_modify_window.py:152
 #: src/teikr/ui/prompts/blacklist_window.py:466
@@ -3097,7 +3143,7 @@ msgstr "Aperçu du concept"
 #: src/teikr/ui/prompts/blacklist_preview_window.py:99
 msgid "Enter text to test (tags can be comma- or dot-separated):"
 msgstr ""
-"Entrez le texte à tester (les étiquettes peuvent être séparées par des "
+"Saisissez le texte à tester (les mots-clés peuvent être séparés par des "
 "virgules ou des points) :"
 
 #: src/teikr/ui/prompts/blacklist_preview_window.py:104
@@ -3184,7 +3230,7 @@ msgstr "[généré uniquement]"
 
 #: src/teikr/ui/prompts/blacklist_window.py:64
 msgid "[user prompts only]"
-msgstr "[Uniquement les invites de l'utilisateur]"
+msgstr "[Uniquement les instructions de l'utilisateur]"
 
 #: src/teikr/ui/prompts/blacklist_window.py:81
 #: src/teikr/ui/prompts/concept_editor_window.py:631
@@ -3253,7 +3299,7 @@ msgstr ""
 
 #: src/teikr/ui/prompts/blacklist_window.py:164
 msgid "Tags/Models Blacklist"
-msgstr "Liste noire des balises et des modèles"
+msgstr "Liste noire des mots-clés et des modèles"
 
 #: src/teikr/ui/prompts/blacklist_window.py:183
 msgid "Model Blacklist"
@@ -3302,9 +3348,9 @@ msgid ""
 "When a positive-tag removal notice is shown, include the blacklist item that"
 " matched. The removed tag is not listed."
 msgstr ""
-"Lorsqu’un avis de suppression d’étiquette positive est affiché, incluez "
-"l’élément de la liste noire correspondant. L’étiquette supprimée n’est pas "
-"répertoriée."
+"Lorsqu’un avis de suppression de mot-clé positif est affiché, inclure "
+"l’élément de la liste noire qui a correspondu. Le mot-clé supprimé n’est pas"
+" répertorié."
 
 #: src/teikr/ui/prompts/blacklist_window.py:237
 #: src/teikr/ui/prompts/blacklist_window.py:333
@@ -3334,7 +3380,7 @@ msgstr ""
 
 #: src/teikr/ui/prompts/blacklist_window.py:256
 msgid "Add to tag blacklist"
-msgstr "Ajouter à la liste noire des étiquettes"
+msgstr "Ajouter à la liste noire des mots-clés"
 
 #: src/teikr/ui/prompts/blacklist_window.py:259
 #: src/teikr/ui/prompts/blacklist_window.py:354
@@ -3346,7 +3392,7 @@ msgid "Language:"
 msgstr "Langue:"
 
 #: src/teikr/ui/prompts/blacklist_window.py:279
-#: src/teikr/ui/prompts/blacklist_window.py:788
+#: src/teikr/ui/prompts/blacklist_window.py:806
 msgid "All"
 msgstr "Tous"
 
@@ -3365,9 +3411,9 @@ msgid ""
 "No blacklist items found. You can add items by clicking the 'Add to tag "
 "blacklist' button above, or load the default blacklist."
 msgstr ""
-"Aucun élément n'a été trouvé dans la liste noire. Vous pouvez ajouter des "
-"éléments en cliquant sur le bouton « Ajouter à la liste noire des balises » "
-"ci-dessus, ou charger la liste noire par défaut."
+"Aucun élément n’a été trouvé dans la liste noire. Vous pouvez en ajouter en "
+"cliquant sur le bouton « Ajouter à la liste noire des mots-clés » ci-dessus,"
+" ou charger la liste noire par défaut."
 
 #: src/teikr/ui/prompts/blacklist_window.py:397
 msgid "Click below to reveal blacklist concepts."
@@ -3415,8 +3461,8 @@ msgstr "Élément"
 
 #: src/teikr/ui/prompts/blacklist_window.py:455
 #: src/teikr/ui/prompts/blacklist_window.py:499
-#: src/teikr/ui/prompts/blacklist_window.py:868
-#: src/teikr/ui/prompts/blacklist_window.py:969
+#: src/teikr/ui/prompts/blacklist_window.py:886
+#: src/teikr/ui/prompts/blacklist_window.py:987
 msgid "Disabled"
 msgstr "Non activé"
 
@@ -3453,9 +3499,8 @@ msgid ""
 "When enabled, prompts are rejected if cosine similarity to any blocked "
 "phrase exceeds the threshold."
 msgstr ""
-"Lorsque cette option est activée, les suggestions sont rejetées si la "
-"similarité cosinus avec une expression bloquée quelconque dépasse le seuil "
-"défini."
+"Lorsque cette option est activée, les instructions sont rejetées si la "
+"similarité cosinus avec une expression bloquée quelconque dépasse le seuil."
 
 #: src/teikr/ui/prompts/blacklist_window.py:613
 msgid "Threshold:"
@@ -3466,7 +3511,7 @@ msgid ""
 "Cosine similarity score at which a prompt is blocked (0.50–1.00). Lower = "
 "more sensitive."
 msgstr ""
-"Seuil de similarité cosinus à partir duquel une suggestion est bloquée "
+"Seuil de similarité cosinus à partir duquel une instruction est bloquée "
 "(0,50–1,00). Plus la valeur est faible, plus le seuil est sensible."
 
 #: src/teikr/ui/prompts/blacklist_window.py:628
@@ -3483,63 +3528,77 @@ msgstr "Supprimer la sélection"
 
 #: src/teikr/ui/prompts/blacklist_window.py:652
 msgid ""
-"Backend: ONNX CLIP if an .onnx model path is set in Config → Torch CLIP if "
-"the clip package is available → n-gram cosine (always available, character-"
-"level only)."
+"Backend: ONNX CLIP when the CLIP model path in Config ends in .onnx, Torch "
+"CLIP (clip package) for any other path or model name, n-gram cosine "
+"(character-level only) when no path is set or the CLIP backend fails to "
+"load."
 msgstr ""
-"Backend : ONNX CLIP si un chemin d'accès au modèle .onnx est défini dans "
-"Config → Torch CLIP si le package CLIP est disponible → cosinus n-grammes "
-"(toujours disponible, au niveau des caractères uniquement)."
+"Backend : ONNX CLIP lorsque le chemin d'accès au modèle CLIP dans la Config "
+"se termine par .onnx, Torch CLIP (paquet clip) pour tout autre chemin ou nom"
+" de modèle, cosinus n-grammes (au niveau des caractères uniquement) "
+"lorsqu'aucun chemin n'est réglé ou que le backend CLIP ne se charge pas."
 
-#: src/teikr/ui/prompts/blacklist_window.py:661
+#: src/teikr/ui/prompts/blacklist_window.py:666
 msgid "Apply && Save"
 msgstr "Appliquer && Enregistrer"
 
-#: src/teikr/ui/prompts/blacklist_window.py:663
+#: src/teikr/ui/prompts/blacklist_window.py:668
 msgid "Apply settings and rebuild the similarity engine."
 msgstr ""
 "Appliquez les paramètres et générez à nouveau le moteur de similarité."
 
-#: src/teikr/ui/prompts/blacklist_window.py:670
+#: src/teikr/ui/prompts/blacklist_window.py:676
+msgid "Backend in use: none (no enabled phrases)."
+msgstr "Backend utilisé : aucun (aucune expression activée)."
+
+#: src/teikr/ui/prompts/blacklist_window.py:678
+msgid "Backend in use: n-gram cosine. {0}"
+msgstr "Backend utilisé : cosinus n-gramme. {0}"
+
+#: src/teikr/ui/prompts/blacklist_window.py:682
+msgid "Backend in use: {0}"
+msgstr "Backend en cours d'utilisation : {0}"
+
+#: src/teikr/ui/prompts/blacklist_window.py:687
 msgid "Add Phrase"
 msgstr "Ajouter une expression"
 
-#: src/teikr/ui/prompts/blacklist_window.py:670
+#: src/teikr/ui/prompts/blacklist_window.py:687
 msgid "Enter blocked concept:"
 msgstr "Saisir le concept bloqué :"
 
-#: src/teikr/ui/prompts/blacklist_window.py:696
+#: src/teikr/ui/prompts/blacklist_window.py:714
 msgid "Similarity settings saved ({0} phrases, threshold {1:.0%})"
 msgstr ""
 "Paramètres de similarité enregistrés ({0} expressions, seuil {1:.0 %})"
 
-#: src/teikr/ui/prompts/blacklist_window.py:855
+#: src/teikr/ui/prompts/blacklist_window.py:873
 msgid "Removed item: {0}"
 msgstr "Élément supprimé : {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:871
+#: src/teikr/ui/prompts/blacklist_window.py:889
 msgid "Item \"{0}\" is now {1}"
 msgstr "L'élément « {0} » est maintenant {1}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:873
-#: src/teikr/ui/prompts/blacklist_window.py:973
+#: src/teikr/ui/prompts/blacklist_window.py:891
+#: src/teikr/ui/prompts/blacklist_window.py:991
 msgid "enabled"
 msgstr "activé"
 
-#: src/teikr/ui/prompts/blacklist_window.py:873
-#: src/teikr/ui/prompts/blacklist_window.py:973
+#: src/teikr/ui/prompts/blacklist_window.py:891
+#: src/teikr/ui/prompts/blacklist_window.py:991
 msgid "disabled"
 msgstr "désactivé"
 
-#: src/teikr/ui/prompts/blacklist_window.py:886
+#: src/teikr/ui/prompts/blacklist_window.py:904
 msgid "Concepts revealed"
 msgstr "Les concepts sont révélés"
 
-#: src/teikr/ui/prompts/blacklist_window.py:901
+#: src/teikr/ui/prompts/blacklist_window.py:919
 msgid "Confirm Clear Blacklist"
 msgstr "Confirmer l'effacement de la liste noire"
 
-#: src/teikr/ui/prompts/blacklist_window.py:902
+#: src/teikr/ui/prompts/blacklist_window.py:920
 msgid ""
 "Are you sure you want to clear all blacklist items?\n"
 "\n"
@@ -3553,15 +3612,15 @@ msgstr ""
 "\n"
 "Voulez‑vous continuer ?"
 
-#: src/teikr/ui/prompts/blacklist_window.py:914
+#: src/teikr/ui/prompts/blacklist_window.py:932
 msgid "Cleared item blacklist"
 msgstr "Éléments de la liste noire effacés"
 
-#: src/teikr/ui/prompts/blacklist_window.py:922
+#: src/teikr/ui/prompts/blacklist_window.py:940
 msgid "Confirm Load Default Blacklist"
 msgstr "Confirmer le chargement de la liste noire par défaut"
 
-#: src/teikr/ui/prompts/blacklist_window.py:923
+#: src/teikr/ui/prompts/blacklist_window.py:941
 msgid ""
 "Are you sure you want to load the default blacklist?\n"
 "\n"
@@ -3575,31 +3634,31 @@ msgstr ""
 "\n"
 "Voulez-vous continuer ?"
 
-#: src/teikr/ui/prompts/blacklist_window.py:931
+#: src/teikr/ui/prompts/blacklist_window.py:949
 msgid "Loaded default blacklist"
 msgstr "Liste noire par défaut chargée"
 
-#: src/teikr/ui/prompts/blacklist_window.py:935
+#: src/teikr/ui/prompts/blacklist_window.py:953
 msgid "Error loading default blacklist"
 msgstr "Erreur de chargement de la liste noire par défaut"
 
-#: src/teikr/ui/prompts/blacklist_window.py:936
+#: src/teikr/ui/prompts/blacklist_window.py:954
 msgid "Could not decrypt or load the default blacklist."
 msgstr "Impossible de déchiffrer ou de charger la liste noire par défaut."
 
-#: src/teikr/ui/prompts/blacklist_window.py:957
+#: src/teikr/ui/prompts/blacklist_window.py:975
 msgid "Removed model blacklist item: {0}"
 msgstr "Élément supprimé de la liste noire des modèles : {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:971
+#: src/teikr/ui/prompts/blacklist_window.py:989
 msgid "Model item '{0}' is now {1}"
 msgstr "L'élément modèle « {0} » est désormais {1}."
 
-#: src/teikr/ui/prompts/blacklist_window.py:981
+#: src/teikr/ui/prompts/blacklist_window.py:999
 msgid "Confirm Clear Model Blacklist"
 msgstr "Confirmer la suppression de la liste noire des modèles"
 
-#: src/teikr/ui/prompts/blacklist_window.py:982
+#: src/teikr/ui/prompts/blacklist_window.py:1000
 msgid ""
 "Are you sure you want to clear all model blacklist items?\n"
 "\n"
@@ -3613,35 +3672,35 @@ msgstr ""
 "\n"
 "Voulez‑vous continuer ?"
 
-#: src/teikr/ui/prompts/blacklist_window.py:994
+#: src/teikr/ui/prompts/blacklist_window.py:1012
 msgid "Cleared model blacklist items"
 msgstr "Éléments supprimés de la liste noire des modèles"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1005
+#: src/teikr/ui/prompts/blacklist_window.py:1023
 msgid "A backup is kept for {0} days and can be restored from this window."
 msgstr ""
 "Une sauvegarde est conservée pendant {0} jours et peut être restaurée depuis"
 " cette fenêtre."
 
-#: src/teikr/ui/prompts/blacklist_window.py:1007
+#: src/teikr/ui/prompts/blacklist_window.py:1025
 msgid "A backup is kept until you restore or discard it from this window."
 msgstr ""
 "Une sauvegarde est conservée jusqu'à ce que vous la restauriez ou la "
 "supprimiez depuis cette fenêtre."
 
-#: src/teikr/ui/prompts/blacklist_window.py:1019
+#: src/teikr/ui/prompts/blacklist_window.py:1037
 msgid "Restored {0} tag blacklist items"
-msgstr "Restaurés {0} éléments de la liste noire des balises"
+msgstr "{0} éléments de la liste noire des mots-clés restaurés"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1032
+#: src/teikr/ui/prompts/blacklist_window.py:1050
 msgid "Restored {0} model blacklist items"
 msgstr "Rétablis {0} éléments de la liste noire du modèle"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1047
+#: src/teikr/ui/prompts/blacklist_window.py:1065
 msgid "Confirm Discard Backup"
 msgstr "Confirmer l'abandon de la sauvegarde"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1048
+#: src/teikr/ui/prompts/blacklist_window.py:1066
 msgid ""
 "Permanently delete the backup of the cleared items?\n"
 "\n"
@@ -3655,117 +3714,117 @@ msgstr ""
 "\n"
 "Voulez‑vous continuer ?"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1056
+#: src/teikr/ui/prompts/blacklist_window.py:1074
 msgid "Discarded blacklist backup"
 msgstr "Sauvegarde de la liste noire abandonnée"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1069
+#: src/teikr/ui/prompts/blacklist_window.py:1087
 msgid "Discard backup"
 msgstr "Ignorer la sauvegarde"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1091
+#: src/teikr/ui/prompts/blacklist_window.py:1109
 msgid "{0} cleared items can be restored"
 msgstr "{0} éléments supprimés peuvent être restaurés"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1098
+#: src/teikr/ui/prompts/blacklist_window.py:1116
 msgid "Not Implemented"
 msgstr "Pas implémenté"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1099
+#: src/teikr/ui/prompts/blacklist_window.py:1117
 msgid "Preview all models not implemented yet."
 msgstr "Aperçu de tous les modèles non implémentés encore."
 
-#: src/teikr/ui/prompts/blacklist_window.py:1140
+#: src/teikr/ui/prompts/blacklist_window.py:1158
 msgid "Added item to blacklist: {0}"
 msgstr "Ajout de l'élément à la liste noire : {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1140
+#: src/teikr/ui/prompts/blacklist_window.py:1158
 msgid "Modified blacklist item: {0}"
 msgstr "Élément modifié de la liste noire : {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1158
+#: src/teikr/ui/prompts/blacklist_window.py:1176
 msgid "Model blacklist updated: {0}"
 msgstr "Liste noire des modèles mise à jour : {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1176
+#: src/teikr/ui/prompts/blacklist_window.py:1194
 msgid "Blacklist mode set to: {0}"
 msgstr "Le mode liste noire est réglé sur : {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1185
+#: src/teikr/ui/prompts/blacklist_window.py:1203
 msgid "Blacklist prompt mode set to: {0}"
-msgstr "Mode d'invite de liste noire défini sur : {0}"
+msgstr "Mode d'instruction de la liste noire défini sur : {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1194
+#: src/teikr/ui/prompts/blacklist_window.py:1212
 msgid "Model blacklist mode set to: {0}"
 msgstr "Mode liste noire du modèle défini sur : {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1205
+#: src/teikr/ui/prompts/blacklist_window.py:1223
 msgid "Silent removal set to: {0}"
 msgstr "Suppression silencieuse réglée sur : {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1216
+#: src/teikr/ui/prompts/blacklist_window.py:1234
 msgid "Name matched blacklist item set to: {0}"
 msgstr "Nom de l'élément de la liste noire correspondant défini à : {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1224
+#: src/teikr/ui/prompts/blacklist_window.py:1242
 msgid "Import Blacklist"
 msgstr "Importer la liste noire"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1225
-#: src/teikr/ui/prompts/blacklist_window.py:1274
+#: src/teikr/ui/prompts/blacklist_window.py:1243
+#: src/teikr/ui/prompts/blacklist_window.py:1292
 msgid ""
 "All supported (*.csv *.json *.txt);;CSV (*.csv);;JSON (*.json);;Text (*.txt)"
 msgstr ""
 "Tous les formats pris en charge (*.csv *.json *.txt);;CSV (*.csv);;JSON "
 "(*.json);;Texte (*.txt)"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1237
+#: src/teikr/ui/prompts/blacklist_window.py:1255
 msgid "Successfully imported blacklist"
 msgstr "Liste noire importée avec succès"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1240
-#: src/teikr/ui/prompts/blacklist_window.py:1289
+#: src/teikr/ui/prompts/blacklist_window.py:1258
+#: src/teikr/ui/prompts/blacklist_window.py:1307
 msgid "Import Error"
 msgstr "Erreur d'importation"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1245
+#: src/teikr/ui/prompts/blacklist_window.py:1263
 msgid "Import Warnings"
 msgstr "Avertissements d'importation"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1254
+#: src/teikr/ui/prompts/blacklist_window.py:1272
 msgid "Export Blacklist"
 msgstr "Exporter la liste noire"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1255
+#: src/teikr/ui/prompts/blacklist_window.py:1273
 msgid "CSV (*.csv);;JSON (*.json);;Text (*.txt)"
 msgstr "CSV (*.csv);;JSON (*.json);;Fichier de texte (*.txt)"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1266
+#: src/teikr/ui/prompts/blacklist_window.py:1284
 msgid "Successfully exported blacklist"
 msgstr "Liste noire exportée avec succès"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1268
-#: src/teikr/ui/prompts/blacklist_window.py:1303
+#: src/teikr/ui/prompts/blacklist_window.py:1286
+#: src/teikr/ui/prompts/blacklist_window.py:1321
 msgid "Export Error"
 msgstr "Erreur d'exportation"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1273
+#: src/teikr/ui/prompts/blacklist_window.py:1291
 msgid "Import Model Blacklist"
 msgstr "Importer Modèle Liste Noire"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1286
+#: src/teikr/ui/prompts/blacklist_window.py:1304
 msgid "Successfully imported model blacklist"
 msgstr "Modèle de liste noire importé avec succès"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1294
+#: src/teikr/ui/prompts/blacklist_window.py:1312
 msgid "Export Model Blacklist"
 msgstr "Exporter la liste noire des modèles"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1295
+#: src/teikr/ui/prompts/blacklist_window.py:1313
 msgid "JSON (*.json)"
 msgstr "JSON (*.json)"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1301
+#: src/teikr/ui/prompts/blacklist_window.py:1319
 msgid "Successfully exported model blacklist"
 msgstr "Liste noire des modèles exportée avec succès"
 
@@ -3863,8 +3922,8 @@ msgid ""
 "\"{0}\" matches the blacklist and would be filtered out of generated "
 "prompts. Save it anyway?"
 msgstr ""
-"\"{0}\" correspond à la liste noire et serait filtré des invites générées. "
-"Enregistrer quand même ?"
+"« {0} » correspond à la liste noire et serait filtré des instructions "
+"générées. Enregistrer quand même ?"
 
 #: src/teikr/ui/prompts/concept_editor_window.py:530
 msgid "Saved concept: {0} → {1}"
@@ -3916,11 +3975,11 @@ msgid ""
 "\n"
 "Import them anyway?"
 msgstr ""
-"{0} concepts correspondent à la liste noire et seraient filtrés des invites générées :\n"
+"{0} concepts correspondent à la liste noire et seraient filtrés des instructions générées :\n"
 "\n"
 "{1}\n"
 "\n"
-"Les importer quand même ?"
+"Les importer quand même ?"
 
 #: src/teikr/ui/prompts/concept_editor_window.py:664
 msgid "Successfully imported {0} concepts into {1}"
@@ -4067,64 +4126,65 @@ msgstr "Copie du texte de l'extension dans le presse-papiers"
 
 #: src/teikr/ui/prompts/frequent_prompt_tags_window.py:88
 msgid "Frequent Prompt Tags"
-msgstr "Étiquettes de prompt fréquentes"
+msgstr "Mots-clés d'instruction fréquents"
 
 #: src/teikr/ui/prompts/frequent_prompt_tags_window.py:115
 msgid "Select or add prompt tags"
-msgstr "Sélectionnez ou ajoutez des étiquettes de.prompt"
+msgstr "Sélectionner ou ajouter des mots-clés d'instruction"
 
 #: src/teikr/ui/prompts/frequent_prompt_tags_window.py:117
 msgid "Add tag"
-msgstr "Ajouter des tags"
+msgstr "Ajouter un mot-clé"
 
 #: src/teikr/ui/prompts/frequent_prompt_tags_window.py:120
 msgid "Clear tags"
-msgstr "Nettoyer les étiquettes"
+msgstr "Effacer les mots-clés"
 
 #: src/teikr/ui/prompts/frequent_prompt_tags_window.py:160
 msgid "Filter: \"{0}\"  ({1} of {2} tags)"
-msgstr "Filtre : « {0} »  ({1} sur {2} balises)"
+msgstr "Filtre : « {0} »  ({1} sur {2} mots-clés)"
 
 #: src/teikr/ui/prompts/frequent_prompt_tags_window.py:166
 msgid "{0} tags"
-msgstr "{0} étiquettes"
+msgstr "{0} mots-clés"
 
 #: src/teikr/ui/prompts/frequent_prompt_tags_window.py:171
 msgid "No tags match the current filter."
-msgstr "Aucune étiquette ne correspond au filtre actuel."
+msgstr "Aucun mot-clé ne correspond au filtre actuel."
 
 #: src/teikr/ui/prompts/frequent_prompt_tags_window.py:173
 msgid "No frequent tags yet. Click 'Add tag' to create one."
 msgstr ""
-"Aucun tag fréquent pour l'instant. Cliquez sur 'Ajouter un tag' pour en "
-"créer un."
+"Aucun mot-clé fréquent pour l’instant. Cliquez sur « Ajouter un mot-clé » "
+"pour en créer un."
 
 #: src/teikr/ui/prompts/frequent_prompt_tags_window.py:182
 msgid "Tag"
-msgstr "étiquette"
+msgstr "Mot-clé"
 
 #: src/teikr/ui/prompts/frequent_prompt_tags_window.py:219
 msgid "Select a tag first"
-msgstr "Sélectionnez un tag d'abord"
+msgstr "Sélectionnez d’abord un mot-clé"
 
 #: src/teikr/ui/prompts/frequent_prompt_tags_window.py:234
 msgid "add_tags callback not wired yet. Tag: {0}"
-msgstr "Le callback add_tags n'est pas connecté encore. Tag : {0}"
+msgstr ""
+"La fonction de rappel add_tags n’est pas encore connectée. Mot-clé : {0}"
 
 #: src/teikr/ui/prompts/frequent_prompt_tags_window.py:241
 msgid "Add Tag"
-msgstr "Ajouter Tag"
+msgstr "Ajouter un mot-clé"
 
 #: src/teikr/ui/prompts/frequent_prompt_tags_window.py:241
 msgid "Enter tag text:"
-msgstr "Entrez le texte de l'étiquette :"
+msgstr "Saisissez le texte du mot-clé :"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:81
 msgid ""
 "Generate prompt text from an image using selectable backends. This does not "
 "start image generation."
 msgstr ""
-"Génère un texte de prompt à partir d'une image en utilisant des moteurs "
+"Génère un texte d'instruction à partir d'une image à l'aide de moteurs "
 "sélectionnables. Cela ne lance pas la génération de l'image."
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:90
@@ -4145,7 +4205,7 @@ msgstr "Sous-titreur (BLIP)"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:103
 msgid "Fast Tagger"
-msgstr "Rapide Taggeur"
+msgstr "Balisage rapide"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:104
 msgid "VLM"
@@ -4153,7 +4213,7 @@ msgstr "VLM"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:109
 msgid "Include Negative Prompt"
-msgstr "Inclure une invite négative"
+msgstr "Inclure une instruction négative"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:121
 msgid "VLM Model"
@@ -4172,11 +4232,11 @@ msgstr ""
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:136
 msgid "Prompt Hint (optional)"
-msgstr "Suggestion de invite (facultif)"
+msgstr "Indice d'instruction (facultatif)"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:143
 msgid "Generate Prompt from Image"
-msgstr "Générer le motif à partir de l'image"
+msgstr "Générer une instruction à partir de l'image"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:147
 #: src/teikr/ui/prompts/prompt_generator_window.py:90
@@ -4194,11 +4254,11 @@ msgstr "Appliquer positif à l'interface utilisateur principale"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:163
 msgid "Positive Prompt"
-msgstr "Invite positive"
+msgstr "Instruction positive"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:168
 msgid "Negative Prompt"
-msgstr "Invite négative"
+msgstr "Instruction négative"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:173
 msgid "No output yet."
@@ -4239,8 +4299,7 @@ msgstr "Généré ({0} : {1}) à l'aide du backend : {2} [{3}]"
 #: src/teikr/ui/prompts/image_to_prompt_window.py:348
 msgid "Fast tagger returned no tags; try a lower threshold."
 msgstr ""
-"Le module de balisage rapide n'a renvoyé aucune balise ; essayez un seuil "
-"plus bas."
+"Le balisage rapide n’a renvoyé aucun mot-clé ; essayez un seuil plus bas."
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:352
 msgid "Backend Not Configured"
@@ -4248,7 +4307,7 @@ msgstr "Backend non configuré"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:360
 msgid "Image to Prompt Error"
-msgstr "Erreur lors de la conversion de l'image en invite"
+msgstr "Erreur de la conversion de l'image en instruction"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:374
 msgid "Failed using backend: {0} [{1}]"
@@ -4260,7 +4319,7 @@ msgstr "Génération avec le backend : {0}…"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:416
 msgid "Image to prompt generation did not complete."
-msgstr "La génération d'image vers l’invite n’a pas abouti."
+msgstr "La génération d'une instruction à partir de l'image n'a pas abouti."
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:424
 msgid "Nothing to copy."
@@ -4274,11 +4333,11 @@ msgstr "Copié dans le presse-papiers"
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:434
 msgid "No positive prompt to apply."
-msgstr "Aucune incitation positive à postuler."
+msgstr "Aucune instruction positive à appliquer."
 
 #: src/teikr/ui/prompts/image_to_prompt_window.py:437
 msgid "Applied positive prompt to main UI"
-msgstr "Ajout d'une invite positive à l'interface utilisateur principale"
+msgstr "Instruction positive appliquée à l'interface principale"
 
 #: src/teikr/ui/prompts/prompt_config_window.py:66
 msgid "Sayings"
@@ -4374,11 +4433,11 @@ msgstr "Suffixes"
 
 #: src/teikr/ui/prompts/prompt_config_window.py:184
 msgid "Prompt Configuration"
-msgstr "Configuration des invites"
+msgstr "Configuration des instructions"
 
 #: src/teikr/ui/prompts/prompt_config_window.py:217
 msgid "Detailed Prompt Configuration"
-msgstr "Configuration détaillée des invites"
+msgstr "Configuration détaillée des instructions"
 
 #: src/teikr/ui/prompts/prompt_config_window.py:265
 msgid "Basic Generation Settings"
@@ -4394,7 +4453,7 @@ msgstr "Planificateur"
 
 #: src/teikr/ui/prompts/prompt_config_window.py:297
 msgid "Seed"
-msgstr "Semence"
+msgstr "Graine"
 
 #: src/teikr/ui/prompts/prompt_config_window.py:298
 msgid "Steps"
@@ -4422,11 +4481,11 @@ msgstr "Options"
 
 #: src/teikr/ui/prompts/prompt_config_window.py:329
 msgid "Tags Applied to Prompt Start"
-msgstr "Étiquettes appliqués à l'appel à invite"
+msgstr "Mots-clés appliqués au début de l'instruction"
 
 #: src/teikr/ui/prompts/prompt_config_window.py:334
 msgid "Sparse Mixed Tags"
-msgstr "Étiquettes mixtes épars"
+msgstr "Mots-clés mixtes épars"
 
 #: src/teikr/ui/prompts/prompt_config_window.py:355
 msgid "Witticisms Weights"
@@ -4504,46 +4563,46 @@ msgid ""
 "image generation and does not modify prompt history unless you click \"Save "
 "to Prompt History\"."
 msgstr ""
-"Générer une seule invite à la fois en utilisant les paramètres actuels de "
-"l'interface utilisateur. Cela ne lance pas la génération d'images et ne "
-"modifie pas l'historique des invites, sauf si vous cliquez sur « Enregistrer"
-" dans l'historique des invites »."
+"Générer une seule instruction à la fois en utilisant les paramètres actuels "
+"de l'interface utilisateur. Cela ne lance pas la génération d'images et ne "
+"modifie pas l'historique des instructions, sauf si vous cliquez sur « "
+"Enregistrer dans l'historique des instructions »."
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:86
 msgid "Generate One Prompt"
-msgstr "Générer un prompt"
+msgstr "Générer une instruction"
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:98
 msgid "Save to Prompt History"
-msgstr "Enregistrer dans l'historique des invites"
+msgstr "Enregistrer dans l'historique des instructions"
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:105
 msgid "Generated Positive Prompt"
-msgstr "Prompt positif généré"
+msgstr "Instruction positive générée"
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:110
 msgid "Generated Negative Prompt"
-msgstr "Prompt négatif généré"
+msgstr "Instruction négative générée"
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:115
 msgid "No prompt generated yet."
-msgstr "Aucun prompt n'a encore été généré."
+msgstr "Aucune instruction n'a encore été générée."
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:167
 msgid "Generated a new prompt."
-msgstr "Une nouvelle invite a été générée."
+msgstr "Une nouvelle instruction a été générée."
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:169
 msgid "Prompt Generation Error"
-msgstr "Erreur de génération de prompt"
+msgstr "Erreur de génération d'instruction"
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:173
 msgid "Nothing to copy. Generate a prompt first."
-msgstr "Rien à copier. Générer un prompt d'abord."
+msgstr "Rien à copier. Générez d'abord une instruction."
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:182
 msgid "Generate a prompt first."
-msgstr "Générez une invite en premier."
+msgstr "Générez d'abord une instruction."
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:190
 msgid "Nothing to save."
@@ -4551,7 +4610,7 @@ msgstr "Rien à sauvegarder."
 
 #: src/teikr/ui/prompts/prompt_generator_window.py:193
 msgid "Saved generated prompt to prompt history"
-msgstr "Enregistrement du invite généré dans l'historique des prompts"
+msgstr "Instruction générée enregistrée dans l'historique des instructions"
 
 #: src/teikr/ui/runs/runs_window.py:122
 msgid "Queue"
@@ -4612,7 +4671,7 @@ msgstr "Lot"
 
 #: src/teikr/ui/runs/runs_window.py:176
 msgid "Server Staging Queue"
-msgstr "File d'attente de préparation du serveur"
+msgstr "File d’attente de préparation du serveur"
 
 #: src/teikr/ui/runs/runs_window.py:180
 msgid "Command"
@@ -4627,9 +4686,9 @@ msgid ""
 "Edit Suffix is the suffix stored on the job or staged request. Origin is the"
 " client id shown in the Origin column."
 msgstr ""
-"Modifier le suffixe correspond au suffixe enregistré dans la tâche ou la "
-"requête mise en attente. Origine correspond à l'identifiant du client "
-"indiqué dans la colonne Origine."
+"Le suffixe d’édition est le suffixe enregistré dans la tâche ou la requête "
+"en préparation. « Origine » indique l’identifiant du client affiché dans la "
+"colonne Origine."
 
 #: src/teikr/ui/runs/runs_window.py:200
 msgid "exact value"
@@ -4642,7 +4701,7 @@ msgstr "Supprimer les correspondances"
 #: src/teikr/ui/runs/runs_window.py:205
 msgid "Remove pending jobs and staged requests that match exactly"
 msgstr ""
-"Supprimer les tâches en attente et les requêtes mises en attente qui "
+"Supprimer les tâches en attente et les requêtes en préparation qui "
 "correspondent exactement"
 
 #: src/teikr/ui/runs/runs_window.py:220
@@ -4667,11 +4726,11 @@ msgstr "Tout annuler"
 
 #: src/teikr/ui/runs/runs_window.py:233
 msgid "Cancel Staging"
-msgstr "Annuler la mise en scène"
+msgstr "Annuler la préparation"
 
 #: src/teikr/ui/runs/runs_window.py:234
 msgid "Clear the server staging queue"
-msgstr "Vider la file d'attente de mise en attente du serveur"
+msgstr "Vider la file d’attente de préparation du serveur"
 
 #: src/teikr/ui/runs/runs_window.py:253
 msgid "Running"
@@ -4700,9 +4759,7 @@ msgstr "Aucune entrée de file d'attente correspondante"
 
 #: src/teikr/ui/runs/runs_window.py:337
 msgid "Removed {0} pending job(s) and {1} staged request(s)"
-msgstr ""
-"Suppression de {0} tâche(s) en attente et de {1} requête(s) en attente de "
-"traitement"
+msgstr "{0} tâche(s) en attente et {1} requête(s) en préparation supprimées"
 
 #: src/teikr/ui/runs/runs_window.py:349
 msgid "Select a pending job first"
@@ -4722,7 +4779,7 @@ msgstr "Total (exécutions) :"
 
 #: src/teikr/ui/runs/runs_window.py:436
 msgid "workflow, model, or tags…"
-msgstr "flux de travail, modèle ou balises…"
+msgstr "flux de travail, modèle ou mots-clés…"
 
 #: src/teikr/ui/runs/runs_window.py:442
 msgid "Time"
@@ -4758,7 +4815,9 @@ msgstr "{0} ({1} caractères, au-delà de la limite Windows de {2})"
 
 #: src/teikr/runs/run.py:405
 msgid "Workflow '{0}' needs an image, but none of these files exists: {1}"
-msgstr "Le flux de travail « {0} » nécessite une image, mais aucun de ces fichiers n'existe : {1}"
+msgstr ""
+"Le flux de travail « {0} » nécessite une image, mais aucun de ces fichiers "
+"n'existe : {1}"
 
 #: src/teikr/runs/run_controller.py:467
 msgid "Skipped run {0}: {1}"
@@ -4770,11 +4829,15 @@ msgstr "Impossible de lister les processus en cours d'exécution : {0}"
 
 #: src/teikr/runtime/unpack_cleanup.py:88
 msgid "Not cleaning up old build folders: {0} is not an unpack folder"
-msgstr "Les dossiers des anciennes versions compilées ne sont pas nettoyés : {0} n'est pas un dossier de décompression"
+msgstr ""
+"Les dossiers des anciennes versions compilées ne sont pas nettoyés : {0} "
+"n'est pas un dossier de décompression"
 
 #: src/teikr/runtime/unpack_cleanup.py:93
 msgid "Not cleaning up old build folders: running processes cannot be listed"
-msgstr "Les dossiers des anciennes versions compilées ne sont pas nettoyés : impossible de lister les processus en cours d'exécution"
+msgstr ""
+"Les dossiers des anciennes versions compilées ne sont pas nettoyés : "
+"impossible de lister les processus en cours d'exécution"
 
 #: src/teikr/runtime/unpack_cleanup.py:121
 msgid "Could not list {0}: {1}"
@@ -4782,7 +4845,8 @@ msgstr "Impossible de lister le contenu de {0} : {1}"
 
 #: src/teikr/runtime/unpack_cleanup.py:135
 msgid "Not removing {0}: a running build uses it"
-msgstr "{0} n'est pas supprimé : une version compilée en cours d'exécution l'utilise"
+msgstr ""
+"{0} n'est pas supprimé : une version compilée en cours d'exécution l'utilise"
 
 #: src/teikr/runtime/unpack_cleanup.py:146
 msgid "Not removing {0}, possibly in use: {1}"
@@ -4790,7 +4854,8 @@ msgstr "{0} n'est pas supprimé, peut-être en cours d'utilisation : {1}"
 
 #: src/teikr/runtime/unpack_cleanup.py:151
 msgid "Could not fully remove {0}; trying again at the next start"
-msgstr "Impossible de supprimer entièrement {0} ; nouvel essai au prochain démarrage"
+msgstr ""
+"Impossible de supprimer entièrement {0} ; nouvel essai au prochain démarrage"
 
 #: src/teikr/runtime/unpack_cleanup.py:153
 msgid "Removed old build folder {0}"
@@ -4800,68 +4865,86 @@ msgstr "Ancien dossier de version compilée supprimé : {0}"
 msgid "The environment variable {0} is no longer read; rename it to {1}."
 msgstr "La variable d'environnement {0} n'est plus lue ; renommez-la en {1}."
 
-#: src/teikr/config.py:467
+#: src/teikr/config.py:470
 msgid ""
 "Setting {0} pointed into the former app data folder; changed {1} to {2}"
-msgstr "Le paramètre {0} pointait vers l'ancien dossier de données de l'application ; {1} a été remplacé par {2}"
+msgstr ""
+"Le paramètre {0} pointait vers l'ancien dossier de données de l'application "
+"; {1} a été remplacé par {2}"
 
-#: src/teikr/config.py:473
+#: src/teikr/config.py:476
 msgid ""
 "Could not save the relocated paths to {0}; they are relocated again at the "
 "next start: {1}"
-msgstr "Impossible d'enregistrer les chemins déplacés dans {0} ; ils seront de nouveau déplacés au prochain démarrage : {1}"
+msgstr ""
+"Impossible d'enregistrer les chemins déplacés dans {0} ; ils seront de "
+"nouveau déplacés au prochain démarrage : {1}"
 
-#: src/teikr/config.py:546
+#: src/teikr/config.py:549
 msgid "path_variables must map names to paths, not {0!r}"
 msgstr "path_variables doit associer des noms à des chemins, pas {0!r}"
 
-#: src/teikr/config.py:550
+#: src/teikr/config.py:553
 msgid ""
 "Path variable {0!r}: a name is letters, digits and underscores, and does not"
 " start with a digit"
-msgstr "Variable de chemin {0!r} : un nom se compose de lettres, de chiffres et de traits de soulignement, et ne commence pas par un chiffre"
+msgstr ""
+"Variable de chemin {0!r} : un nom se compose de lettres, de chiffres et de "
+"traits de soulignement, et ne commence pas par un chiffre"
 
-#: src/teikr/config.py:553
+#: src/teikr/config.py:556
 msgid "Path variable {0}: the name is built in"
 msgstr "Variable de chemin {0} : ce nom est prédéfini"
 
-#: src/teikr/config.py:555
+#: src/teikr/config.py:558
 msgid "Path variable {0}: its value is not a path"
 msgstr "Variable de chemin {0} : sa valeur n'est pas un chemin"
 
-#: src/teikr/config.py:564
+#: src/teikr/config.py:567
 msgid "Ignoring an entry of path_variables: {0}"
 msgstr "Une entrée de path_variables est ignorée : {0}"
 
-#: src/teikr/config.py:581
+#: src/teikr/config.py:584
 msgid ""
 "{0} in the configured path {1} is not a defined path variable; add it to "
 "path_variables"
-msgstr "{0} dans le chemin configuré {1} n'est pas une variable de chemin définie ; ajoutez-la à path_variables"
+msgstr ""
+"{0} dans le chemin configuré {1} n'est pas une variable de chemin définie ; "
+"ajoutez-la à path_variables"
 
 #: src/teikr/persistence/key_identity.py:62
 msgid ""
 "Copied the encryption keys from '{0}' to '{1}'. The keys under '{0}' were "
 "left in place; remove them only once everything opens under '{1}'."
-msgstr "Les clés de chiffrement ont été copiées de '{0}' vers '{1}'. Les clés de '{0}' ont été conservées ; ne les supprimez que lorsque tout s'ouvre sous '{1}'."
+msgstr ""
+"Les clés de chiffrement ont été copiées de '{0}' vers '{1}'. Les clés de "
+"'{0}' ont été conservées ; ne les supprimez que lorsque tout s'ouvre sous "
+"'{1}'."
 
 #: src/teikr/persistence/key_identity.py:106
 msgid ""
 "No key store was found for '{0}'; '{0}' stays in use, and its keys are "
 "copied to '{1}' at a start that finds one."
-msgstr "Aucun magasin de clés n'a été trouvé pour '{0}' ; '{0}' reste utilisé, et ses clés seront copiées vers '{1}' lors d'un démarrage qui en trouve un."
+msgstr ""
+"Aucun magasin de clés n'a été trouvé pour '{0}' ; '{0}' reste utilisé, et "
+"ses clés seront copiées vers '{1}' lors d'un démarrage qui en trouve un."
 
 #: src/teikr/persistence/key_identity.py:114
 msgid ""
 "The passphrase for the encryption keys under '{0}' could not be read; '{0}' "
 "stays in use until a later start copies them to '{1}'."
-msgstr "La phrase secrète des clés de chiffrement de '{0}' n'a pas pu être lue ; '{0}' reste utilisé jusqu'à ce qu'un démarrage ultérieur les copie vers '{1}'."
+msgstr ""
+"La phrase secrète des clés de chiffrement de '{0}' n'a pas pu être lue ; "
+"'{0}' reste utilisé jusqu'à ce qu'un démarrage ultérieur les copie vers "
+"'{1}'."
 
 #: src/teikr/persistence/key_identity.py:132
 msgid ""
 "Could not copy the encryption keys from '{0}' to '{1}'; '{0}' stays in use "
 "until a later start succeeds: {2}"
-msgstr "Impossible de copier les clés de chiffrement de '{0}' vers '{1}' ; '{0}' reste utilisé jusqu'à ce qu'un démarrage ultérieur réussisse : {2}"
+msgstr ""
+"Impossible de copier les clés de chiffrement de '{0}' vers '{1}' ; '{0}' "
+"reste utilisé jusqu'à ce qu'un démarrage ultérieur réussisse : {2}"
 
 #: src/teikr/presets/presets_state.py:185
 msgid ""
@@ -4910,16 +4993,23 @@ msgstr "Actif"
 msgid ""
 "Only an active preset is selected by the edit suffix of a server request. "
 "Set and preset schedules use any preset."
-msgstr "Le suffixe d'édition d'une requête serveur ne sélectionne qu'un préréglage actif. Les planifications de jeux et de préréglages utilisent n'importe quel préréglage."
+msgstr ""
+"Le suffixe d'édition d'une requête serveur ne sélectionne qu'un préréglage "
+"actif. Les planifications de jeux et de préréglages utilisent n'importe quel"
+" préréglage."
 
 #: src/teikr/ui/presets/presets_window.py:336
 msgid ""
 "Active presets share the edit suffix \"{0}\": {1}. A request with it picks "
 "one of them at random."
-msgstr "Des préréglages actifs partagent le suffixe d'édition « {0} » : {1}. Une requête avec ce suffixe en choisit un au hasard."
+msgstr ""
+"Des préréglages actifs partagent le suffixe d’édition « {0} » : {1}. Une "
+"requête avec ce suffixe en choisit un au hasard."
 
 #: src/teikr/ui/presets/presets_window.py:348
 msgid ""
 "{0} active presets now have the edit suffix \"{1}\"; a request with it picks"
 " one of them at random."
-msgstr "{0} préréglages actifs ont désormais le suffixe d'édition « {1} » ; une requête avec ce suffixe en choisit un au hasard."
+msgstr ""
+"{0} préréglages actifs ont désormais le suffixe d'édition « {1} » ; une "
+"requête avec ce suffixe en choisit un au hasard."

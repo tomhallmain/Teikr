@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-12-12 23:13-0500\n"
-"PO-Revision-Date: 2026-12-12 23:13-0500\n"
+"PO-Revision-Date: 2026-12-30 16:16-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: ko Team <<EMAIL>>\n"
 "Language: ko\n"
@@ -46,7 +46,7 @@ msgstr "최대화"
 msgid "Close"
 msgstr "닫기"
 
-#: lib/custom_title_bar.py:291 src/teikr/ui/prompts/blacklist_window.py:1066
+#: lib/custom_title_bar.py:291 src/teikr/ui/prompts/blacklist_window.py:1084
 msgid "Restore"
 msgstr "복원"
 
@@ -700,7 +700,38 @@ msgstr "블랙리스트에 대한 필터링 개념: "
 msgid "Could not load the dictionary for blacklist replacement: {0}"
 msgstr "블랙리스트 치환용 사전을 불러올 수 없습니다: {0}"
 
-#: src/teikr/prompts/concepts.py:1359
+#: src/teikr/prompts/clip_text_similarity.py:276
+msgid ""
+"No CLIP model path is set (\"CLIP Model Path\" in the Config window, "
+"clip_model_path in config.json). Set it to an .onnx file, a .pt file or a "
+"clip model name such as ViT-B/32 to compare meaning; until then the "
+"similarity check compares character n-grams only."
+msgstr ""
+"CLIP 모델 경로가 설정되지 않았습니다(설정 창의 \"CLIP 모델 경로\", config.json의 clip_model_path). "
+"의미를 비교하려면 .onnx 파일, .pt 파일 또는 ViT-B/32와 같은 CLIP 모델 이름으로 설정하세요. 그때까지는 유사성 "
+"검사에서 문자 n-그램만 비교합니다."
+
+#: src/teikr/prompts/clip_text_similarity.py:288
+msgid "Similarity check: using the ONNX CLIP backend ({0})"
+msgstr "유사도 확인: ONNX CLIP 백엔드 사용({0})"
+
+#: src/teikr/prompts/clip_text_similarity.py:292
+msgid ""
+"The ONNX CLIP backend could not be loaded from {0}: {1}. The similarity "
+"check compares character n-grams only."
+msgstr "ONNX CLIP 백엔드를 {0}에서 로드할 수 없습니다: {1}. 유사도 확인은 문자 n-그램만 비교합니다."
+
+#: src/teikr/prompts/clip_text_similarity.py:298
+msgid "Similarity check: using the Torch CLIP backend ({0})"
+msgstr "유사도 확인: Torch CLIP 백엔드 사용 ({0})"
+
+#: src/teikr/prompts/clip_text_similarity.py:302
+msgid ""
+"The Torch CLIP backend could not be loaded from {0}: {1}. The similarity "
+"check compares character n-grams only."
+msgstr "Torch CLIP 백엔드를 {0}에서 로드할 수 없습니다: {1}. 유사도 확인은 문자 n-그램만 비교합니다."
+
+#: src/teikr/prompts/concepts.py:1364
 msgid "{0} -> blacklisted"
 msgstr "{0} -> 블랙리스트에 추가됨"
 
@@ -1248,11 +1279,11 @@ msgstr "장치 (CPU, CUDA 또는 자동)"
 msgid "Save Config"
 msgstr "설정 저장"
 
-#: src/teikr/ui/config_window.py:406
+#: src/teikr/ui/config_window.py:407
 msgid "Save Failed"
 msgstr "저장 실패"
 
-#: src/teikr/ui/config_window.py:407
+#: src/teikr/ui/config_window.py:408
 msgid ""
 "Could not write config file:\n"
 "\n"
@@ -1260,11 +1291,11 @@ msgstr ""
 "구성 파일을 작성할 수 없습니다:\n"
 "\n"
 
-#: src/teikr/ui/config_window.py:388 src/teikr/ui/config_window.py:414
+#: src/teikr/ui/config_window.py:388 src/teikr/ui/config_window.py:415
 msgid "Config Validation Error"
 msgstr "구성 유효성 검사 오류"
 
-#: src/teikr/ui/config_window.py:415
+#: src/teikr/ui/config_window.py:416
 msgid ""
 "Fix these fields before saving:\n"
 "\n"
@@ -1272,11 +1303,11 @@ msgstr ""
 "저장하기 전에 다음 필드를 수정해 주세요:\n"
 "\n"
 
-#: src/teikr/ui/config_window.py:426
+#: src/teikr/ui/config_window.py:431
 msgid "Config Saved"
 msgstr "설정이 저장되었습니다"
 
-#: src/teikr/ui/config_window.py:427
+#: src/teikr/ui/config_window.py:432
 msgid ""
 "Settings saved successfully.\n"
 "\n"
@@ -2948,7 +2979,7 @@ msgstr "언어"
 #: src/teikr/ui/prompts/blacklist_modify_window.py:138
 #: src/teikr/ui/prompts/blacklist_modify_window.py:144
 #: src/teikr/ui/prompts/blacklist_modify_window.py:179
-#: src/teikr/ui/prompts/blacklist_window.py:789
+#: src/teikr/ui/prompts/blacklist_window.py:807
 msgid "No language"
 msgstr "언어 없음"
 
@@ -3235,7 +3266,7 @@ msgid "Language:"
 msgstr "언어:"
 
 #: src/teikr/ui/prompts/blacklist_window.py:279
-#: src/teikr/ui/prompts/blacklist_window.py:788
+#: src/teikr/ui/prompts/blacklist_window.py:806
 msgid "All"
 msgstr "전체"
 
@@ -3298,8 +3329,8 @@ msgstr "아이템"
 
 #: src/teikr/ui/prompts/blacklist_window.py:455
 #: src/teikr/ui/prompts/blacklist_window.py:499
-#: src/teikr/ui/prompts/blacklist_window.py:868
-#: src/teikr/ui/prompts/blacklist_window.py:969
+#: src/teikr/ui/prompts/blacklist_window.py:886
+#: src/teikr/ui/prompts/blacklist_window.py:987
 msgid "Disabled"
 msgstr "사용 안 함"
 
@@ -3358,60 +3389,73 @@ msgstr "선택 항목 제거"
 
 #: src/teikr/ui/prompts/blacklist_window.py:652
 msgid ""
-"Backend: ONNX CLIP if an .onnx model path is set in Config → Torch CLIP if "
-"the clip package is available → n-gram cosine (always available, character-"
-"level only)."
+"Backend: ONNX CLIP when the CLIP model path in Config ends in .onnx, Torch "
+"CLIP (clip package) for any other path or model name, n-gram cosine "
+"(character-level only) when no path is set or the CLIP backend fails to "
+"load."
 msgstr ""
-"백엔드: Config에 .onnx 모델 경로가 설정된 경우 ONNX CLIP → clip 패키지를 사용할 수 있는 경우 Torch "
-"CLIP → n-그램 코사인(항상 사용 가능, 문자 수준만 지원)."
+"백엔드: 설정에서 CLIP 모델 경로가 .onnx로 끝나는 경우 ONNX CLIP, 그 외의 경로나 모델 이름은 Torch "
+"CLIP(clip 패키지), 경로가 설정되지 않았거나 CLIP 백엔드를 불러오지 못한 경우 n-gram 코사인(문자 수준에서만)."
 
-#: src/teikr/ui/prompts/blacklist_window.py:661
+#: src/teikr/ui/prompts/blacklist_window.py:666
 msgid "Apply && Save"
 msgstr "적용 && 저장"
 
-#: src/teikr/ui/prompts/blacklist_window.py:663
+#: src/teikr/ui/prompts/blacklist_window.py:668
 msgid "Apply settings and rebuild the similarity engine."
 msgstr "설정을 적용하고 유사도 엔진을 다시 구축하십시오."
 
-#: src/teikr/ui/prompts/blacklist_window.py:670
+#: src/teikr/ui/prompts/blacklist_window.py:676
+msgid "Backend in use: none (no enabled phrases)."
+msgstr "사용 중인 백엔드: 없음 (활성화된 문구 없음)."
+
+#: src/teikr/ui/prompts/blacklist_window.py:678
+msgid "Backend in use: n-gram cosine. {0}"
+msgstr "사용 중인 백엔드: n-gram 코사인. {0}"
+
+#: src/teikr/ui/prompts/blacklist_window.py:682
+msgid "Backend in use: {0}"
+msgstr "사용 중인 백엔드: {0}"
+
+#: src/teikr/ui/prompts/blacklist_window.py:687
 msgid "Add Phrase"
 msgstr "문구 추가"
 
-#: src/teikr/ui/prompts/blacklist_window.py:670
+#: src/teikr/ui/prompts/blacklist_window.py:687
 msgid "Enter blocked concept:"
 msgstr "차단된 개념 입력:"
 
-#: src/teikr/ui/prompts/blacklist_window.py:696
+#: src/teikr/ui/prompts/blacklist_window.py:714
 msgid "Similarity settings saved ({0} phrases, threshold {1:.0%})"
 msgstr "유사도 설정이 저장되었습니다 ({0}개 구문, 임계값 {1:.0%})"
 
-#: src/teikr/ui/prompts/blacklist_window.py:855
+#: src/teikr/ui/prompts/blacklist_window.py:873
 msgid "Removed item: {0}"
 msgstr "항목을 제거했습니다: {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:871
+#: src/teikr/ui/prompts/blacklist_window.py:889
 msgid "Item \"{0}\" is now {1}"
 msgstr "항목 “{0}”은 이제 {1}입니다"
 
-#: src/teikr/ui/prompts/blacklist_window.py:873
-#: src/teikr/ui/prompts/blacklist_window.py:973
+#: src/teikr/ui/prompts/blacklist_window.py:891
+#: src/teikr/ui/prompts/blacklist_window.py:991
 msgid "enabled"
 msgstr "활성화"
 
-#: src/teikr/ui/prompts/blacklist_window.py:873
-#: src/teikr/ui/prompts/blacklist_window.py:973
+#: src/teikr/ui/prompts/blacklist_window.py:891
+#: src/teikr/ui/prompts/blacklist_window.py:991
 msgid "disabled"
 msgstr "비활성화"
 
-#: src/teikr/ui/prompts/blacklist_window.py:886
+#: src/teikr/ui/prompts/blacklist_window.py:904
 msgid "Concepts revealed"
 msgstr "콘셉트 공개"
 
-#: src/teikr/ui/prompts/blacklist_window.py:901
+#: src/teikr/ui/prompts/blacklist_window.py:919
 msgid "Confirm Clear Blacklist"
 msgstr "블랙리스트 지우기 확인"
 
-#: src/teikr/ui/prompts/blacklist_window.py:902
+#: src/teikr/ui/prompts/blacklist_window.py:920
 msgid ""
 "Are you sure you want to clear all blacklist items?\n"
 "\n"
@@ -3425,15 +3469,15 @@ msgstr ""
 "\n"
 "계속하시겠습니까?"
 
-#: src/teikr/ui/prompts/blacklist_window.py:914
+#: src/teikr/ui/prompts/blacklist_window.py:932
 msgid "Cleared item blacklist"
 msgstr "삭제된 항목 블랙리스트"
 
-#: src/teikr/ui/prompts/blacklist_window.py:922
+#: src/teikr/ui/prompts/blacklist_window.py:940
 msgid "Confirm Load Default Blacklist"
 msgstr "기본 블랙리스트 로드 확인"
 
-#: src/teikr/ui/prompts/blacklist_window.py:923
+#: src/teikr/ui/prompts/blacklist_window.py:941
 msgid ""
 "Are you sure you want to load the default blacklist?\n"
 "\n"
@@ -3447,31 +3491,31 @@ msgstr ""
 "\n"
 "계속하시겠습니까?"
 
-#: src/teikr/ui/prompts/blacklist_window.py:931
+#: src/teikr/ui/prompts/blacklist_window.py:949
 msgid "Loaded default blacklist"
 msgstr "로드된 기본 블랙리스트"
 
-#: src/teikr/ui/prompts/blacklist_window.py:935
+#: src/teikr/ui/prompts/blacklist_window.py:953
 msgid "Error loading default blacklist"
 msgstr "기본 블랙리스트 로드 중 오류 발생"
 
-#: src/teikr/ui/prompts/blacklist_window.py:936
+#: src/teikr/ui/prompts/blacklist_window.py:954
 msgid "Could not decrypt or load the default blacklist."
 msgstr "기본 차단 목록을 해독하거나 불러올 수 없습니다."
 
-#: src/teikr/ui/prompts/blacklist_window.py:957
+#: src/teikr/ui/prompts/blacklist_window.py:975
 msgid "Removed model blacklist item: {0}"
 msgstr "모델 블랙리스트 항목 제거: {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:971
+#: src/teikr/ui/prompts/blacklist_window.py:989
 msgid "Model item '{0}' is now {1}"
 msgstr "모델 항목 '{0}'은 이제 {1}입니다"
 
-#: src/teikr/ui/prompts/blacklist_window.py:981
+#: src/teikr/ui/prompts/blacklist_window.py:999
 msgid "Confirm Clear Model Blacklist"
 msgstr "모델 블랙리스트 삭제 확인"
 
-#: src/teikr/ui/prompts/blacklist_window.py:982
+#: src/teikr/ui/prompts/blacklist_window.py:1000
 msgid ""
 "Are you sure you want to clear all model blacklist items?\n"
 "\n"
@@ -3485,31 +3529,31 @@ msgstr ""
 "\n"
 "계속하시겠습니까?"
 
-#: src/teikr/ui/prompts/blacklist_window.py:994
+#: src/teikr/ui/prompts/blacklist_window.py:1012
 msgid "Cleared model blacklist items"
 msgstr "검토 완료된 모델 블랙리스트 항목"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1005
+#: src/teikr/ui/prompts/blacklist_window.py:1023
 msgid "A backup is kept for {0} days and can be restored from this window."
 msgstr "백업은 {0}일 동안 보관되며 이 기간 내에서 복원할 수 있습니다."
 
-#: src/teikr/ui/prompts/blacklist_window.py:1007
+#: src/teikr/ui/prompts/blacklist_window.py:1025
 msgid "A backup is kept until you restore or discard it from this window."
 msgstr "백업은 이 창에서 복원하거나 삭제할 때까지 유지됩니다."
 
-#: src/teikr/ui/prompts/blacklist_window.py:1019
+#: src/teikr/ui/prompts/blacklist_window.py:1037
 msgid "Restored {0} tag blacklist items"
 msgstr "복원된 {0}개의 태그 블랙리스트 항목"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1032
+#: src/teikr/ui/prompts/blacklist_window.py:1050
 msgid "Restored {0} model blacklist items"
 msgstr "복원된 {0} 개 모델 블랙리스트 항목"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1047
+#: src/teikr/ui/prompts/blacklist_window.py:1065
 msgid "Confirm Discard Backup"
 msgstr "백업 폐기 확인"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1048
+#: src/teikr/ui/prompts/blacklist_window.py:1066
 msgid ""
 "Permanently delete the backup of the cleared items?\n"
 "\n"
@@ -3523,116 +3567,116 @@ msgstr ""
 "\n"
 "계속하시겠습니까?"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1056
+#: src/teikr/ui/prompts/blacklist_window.py:1074
 msgid "Discarded blacklist backup"
 msgstr "버린 블랙리스트 백업"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1069
+#: src/teikr/ui/prompts/blacklist_window.py:1087
 msgid "Discard backup"
 msgstr "백업 폐기"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1091
+#: src/teikr/ui/prompts/blacklist_window.py:1109
 msgid "{0} cleared items can be restored"
 msgstr "{0}개의 삭제된 항목을 복원할 수 있습니다"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1098
+#: src/teikr/ui/prompts/blacklist_window.py:1116
 msgid "Not Implemented"
 msgstr "미구현"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1099
+#: src/teikr/ui/prompts/blacklist_window.py:1117
 msgid "Preview all models not implemented yet."
 msgstr "모든 모델을 미리 보기는 아직 구현되지 않았습니다."
 
-#: src/teikr/ui/prompts/blacklist_window.py:1140
+#: src/teikr/ui/prompts/blacklist_window.py:1158
 msgid "Added item to blacklist: {0}"
 msgstr "블랙리스트에 항목을 추가했습니다: {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1140
+#: src/teikr/ui/prompts/blacklist_window.py:1158
 msgid "Modified blacklist item: {0}"
 msgstr "블랙리스트 항목을 수정했습니다: {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1158
+#: src/teikr/ui/prompts/blacklist_window.py:1176
 msgid "Model blacklist updated: {0}"
 msgstr "모델 블랙리스트 업데이트: {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1176
+#: src/teikr/ui/prompts/blacklist_window.py:1194
 msgid "Blacklist mode set to: {0}"
 msgstr "블랙리스트 모드가 다음과 같이 설정되었습니다: {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1185
+#: src/teikr/ui/prompts/blacklist_window.py:1203
 msgid "Blacklist prompt mode set to: {0}"
 msgstr "블랙리스트 프롬프트 모드 설정: {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1194
+#: src/teikr/ui/prompts/blacklist_window.py:1212
 msgid "Model blacklist mode set to: {0}"
 msgstr "모델 블랙리스트 모드 설정: {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1205
+#: src/teikr/ui/prompts/blacklist_window.py:1223
 msgid "Silent removal set to: {0}"
 msgstr "자동 제거로 설정되었습니다: {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1216
+#: src/teikr/ui/prompts/blacklist_window.py:1234
 msgid "Name matched blacklist item set to: {0}"
 msgstr "일치하는 블랙리스트 항목 이름을 설정: {0}"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1224
+#: src/teikr/ui/prompts/blacklist_window.py:1242
 msgid "Import Blacklist"
 msgstr "블랙리스트 가져오기"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1225
-#: src/teikr/ui/prompts/blacklist_window.py:1274
+#: src/teikr/ui/prompts/blacklist_window.py:1243
+#: src/teikr/ui/prompts/blacklist_window.py:1292
 msgid ""
 "All supported (*.csv *.json *.txt);;CSV (*.csv);;JSON (*.json);;Text (*.txt)"
 msgstr ""
 "모든 지원되는 파일 형식 (*.csv *.json *.txt);;CSV (*.csv);;JSON (*.json);;텍스트 (*.txt)"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1237
+#: src/teikr/ui/prompts/blacklist_window.py:1255
 msgid "Successfully imported blacklist"
 msgstr "성공적으로 가져온 블랙리스트"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1240
-#: src/teikr/ui/prompts/blacklist_window.py:1289
+#: src/teikr/ui/prompts/blacklist_window.py:1258
+#: src/teikr/ui/prompts/blacklist_window.py:1307
 msgid "Import Error"
 msgstr "가져오기 오류"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1245
+#: src/teikr/ui/prompts/blacklist_window.py:1263
 msgid "Import Warnings"
 msgstr "가져오기 경고"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1254
+#: src/teikr/ui/prompts/blacklist_window.py:1272
 msgid "Export Blacklist"
 msgstr "블랙리스트 내보내기"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1255
+#: src/teikr/ui/prompts/blacklist_window.py:1273
 msgid "CSV (*.csv);;JSON (*.json);;Text (*.txt)"
 msgstr "CSV (*.csv);;JSON (*.json);;텍스트 (*.txt)"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1266
+#: src/teikr/ui/prompts/blacklist_window.py:1284
 msgid "Successfully exported blacklist"
 msgstr "성공적으로 내보낸 블랙리스트"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1268
-#: src/teikr/ui/prompts/blacklist_window.py:1303
+#: src/teikr/ui/prompts/blacklist_window.py:1286
+#: src/teikr/ui/prompts/blacklist_window.py:1321
 msgid "Export Error"
 msgstr "내보내기 오류"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1273
+#: src/teikr/ui/prompts/blacklist_window.py:1291
 msgid "Import Model Blacklist"
 msgstr "모델 수입블랙리스트"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1286
+#: src/teikr/ui/prompts/blacklist_window.py:1304
 msgid "Successfully imported model blacklist"
 msgstr "모델 블랙리스트 성공적으로 가져옴"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1294
+#: src/teikr/ui/prompts/blacklist_window.py:1312
 msgid "Export Model Blacklist"
 msgstr "모델 블랙리스트 내보내기"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1295
+#: src/teikr/ui/prompts/blacklist_window.py:1313
 msgid "JSON (*.json)"
 msgstr "JSON (*.json)"
 
-#: src/teikr/ui/prompts/blacklist_window.py:1301
+#: src/teikr/ui/prompts/blacklist_window.py:1319
 msgid "Successfully exported model blacklist"
 msgstr "모델 블랙리스트를 성공적으로 수출했습니다"
 
@@ -3650,7 +3694,7 @@ msgstr "검색/개념 추가:"
 
 #: src/teikr/ui/prompts/concept_editor_window.py:181
 msgid "Type to search concepts..."
-msgstr "콘цеп트를 입력하여 검색하십시오..."
+msgstr "개념을 검색하려면 입력하세요..."
 
 #: src/teikr/ui/prompts/concept_editor_window.py:219
 msgid "File:"
@@ -4630,40 +4674,40 @@ msgstr "이전 빌드 폴더 {0}을(를) 제거했습니다"
 msgid "The environment variable {0} is no longer read; rename it to {1}."
 msgstr "환경 변수 {0}은(는) 더 이상 읽지 않습니다. 이름을 {1}(으)로 변경하세요."
 
-#: src/teikr/config.py:467
+#: src/teikr/config.py:470
 msgid ""
 "Setting {0} pointed into the former app data folder; changed {1} to {2}"
 msgstr "설정 {0}이(가) 이전 앱 데이터 폴더를 가리키고 있어 {1}을(를) {2}(으)로 변경했습니다"
 
-#: src/teikr/config.py:473
+#: src/teikr/config.py:476
 msgid ""
 "Could not save the relocated paths to {0}; they are relocated again at the "
 "next start: {1}"
 msgstr "이동한 경로를 {0}에 저장할 수 없습니다. 다음 시작 시 다시 이동됩니다: {1}"
 
-#: src/teikr/config.py:546
+#: src/teikr/config.py:549
 msgid "path_variables must map names to paths, not {0!r}"
 msgstr "path_variables는 이름을 경로에 매핑해야 합니다({0!r}이(가) 아님)"
 
-#: src/teikr/config.py:550
+#: src/teikr/config.py:553
 msgid ""
 "Path variable {0!r}: a name is letters, digits and underscores, and does not"
 " start with a digit"
 msgstr "경로 변수 {0!r}: 이름은 문자, 숫자, 밑줄로 이루어지며 숫자로 시작할 수 없습니다"
 
-#: src/teikr/config.py:553
+#: src/teikr/config.py:556
 msgid "Path variable {0}: the name is built in"
 msgstr "경로 변수 {0}: 기본 제공 이름입니다"
 
-#: src/teikr/config.py:555
+#: src/teikr/config.py:558
 msgid "Path variable {0}: its value is not a path"
 msgstr "경로 변수 {0}: 값이 경로가 아닙니다"
 
-#: src/teikr/config.py:564
+#: src/teikr/config.py:567
 msgid "Ignoring an entry of path_variables: {0}"
 msgstr "path_variables의 항목을 무시합니다: {0}"
 
-#: src/teikr/config.py:581
+#: src/teikr/config.py:584
 msgid ""
 "{0} in the configured path {1} is not a defined path variable; add it to "
 "path_variables"
@@ -4673,25 +4717,32 @@ msgstr "구성된 경로 {1}의 {0}은(는) 정의된 경로 변수가 아닙니
 msgid ""
 "Copied the encryption keys from '{0}' to '{1}'. The keys under '{0}' were "
 "left in place; remove them only once everything opens under '{1}'."
-msgstr "암호화 키를 '{0}'에서 '{1}'(으)로 복사했습니다. '{0}'의 키는 그대로 남겨 두었습니다. '{1}'에서 모든 항목이 열리는 것을 확인한 후에만 삭제하세요."
+msgstr ""
+"암호화 키를 '{0}'에서 '{1}'(으)로 복사했습니다. '{0}'의 키는 그대로 남겨 두었습니다. '{1}'에서 모든 항목이 열리는 "
+"것을 확인한 후에만 삭제하세요."
 
 #: src/teikr/persistence/key_identity.py:106
 msgid ""
 "No key store was found for '{0}'; '{0}' stays in use, and its keys are "
 "copied to '{1}' at a start that finds one."
-msgstr "'{0}'의 키 저장소를 찾을 수 없습니다. '{0}'을(를) 계속 사용하며, 키 저장소를 찾는 시작 시 해당 키를 '{1}'(으)로 복사합니다."
+msgstr ""
+"'{0}'의 키 저장소를 찾을 수 없습니다. '{0}'을(를) 계속 사용하며, 키 저장소를 찾는 시작 시 해당 키를 '{1}'(으)로 "
+"복사합니다."
 
 #: src/teikr/persistence/key_identity.py:114
 msgid ""
 "The passphrase for the encryption keys under '{0}' could not be read; '{0}' "
 "stays in use until a later start copies them to '{1}'."
-msgstr "'{0}' 암호화 키의 암호 문구를 읽을 수 없습니다. 이후 시작 시 키가 '{1}'(으)로 복사될 때까지 '{0}'을(를) 계속 사용합니다."
+msgstr ""
+"'{0}' 암호화 키의 암호 문구를 읽을 수 없습니다. 이후 시작 시 키가 '{1}'(으)로 복사될 때까지 '{0}'을(를) 계속 "
+"사용합니다."
 
 #: src/teikr/persistence/key_identity.py:132
 msgid ""
 "Could not copy the encryption keys from '{0}' to '{1}'; '{0}' stays in use "
 "until a later start succeeds: {2}"
-msgstr "암호화 키를 '{0}'에서 '{1}'(으)로 복사할 수 없습니다. 이후 시작에서 성공할 때까지 '{0}'을(를) 계속 사용합니다: {2}"
+msgstr ""
+"암호화 키를 '{0}'에서 '{1}'(으)로 복사할 수 없습니다. 이후 시작에서 성공할 때까지 '{0}'을(를) 계속 사용합니다: {2}"
 
 #: src/teikr/presets/presets_state.py:185
 msgid ""
@@ -4708,7 +4759,10 @@ msgid ""
 "A path below can start with {NAME}, e.g. {EXTERNAL_DRIVE}\\models, to use "
 "the value of the path variable NAME. To move every such path to another "
 "drive, change the variable. Blank removes it."
-msgstr "아래의 경로는 경로 변수 NAME의 값을 사용하도록 {NAME}으로 시작할 수 있습니다(예: {EXTERNAL_DRIVE}\\models). 이러한 경로를 모두 다른 드라이브로 이동하려면 변수 값을 변경하십시오. 비워 두면 변수가 제거됩니다."
+msgstr ""
+"아래의 경로는 경로 변수 NAME의 값을 사용하도록 {NAME}으로 시작할 수 있습니다(예: "
+"{EXTERNAL_DRIVE}\\models). 이러한 경로를 모두 다른 드라이브로 이동하려면 변수 값을 변경하십시오. 비워 두면 변수가"
+" 제거됩니다."
 
 #: src/teikr/ui/config_window.py:96
 msgid "New Variable Name"
@@ -4740,10 +4794,12 @@ msgstr "서버 요청의 편집 접미사로는 활성 사전 설정만 선택�
 msgid ""
 "Active presets share the edit suffix \"{0}\": {1}. A request with it picks "
 "one of them at random."
-msgstr "활성 사전 설정이 편집 접미사 “{0}”을(를) 공유합니다: {1}. 이 접미사가 포함된 요청은 그중 하나를 무작위로 선택합니다."
+msgstr ""
+"활성 사전 설정이 편집 접미사 “{0}”을(를) 공유합니다: {1}. 이 접미사가 포함된 요청은 그중 하나를 무작위로 선택합니다."
 
 #: src/teikr/ui/presets/presets_window.py:348
 msgid ""
 "{0} active presets now have the edit suffix \"{1}\"; a request with it picks"
 " one of them at random."
-msgstr "{0}개의 활성 사전 설정에 이제 편집 접미사 “{1}”이(가) 붙습니다. 이 접미사가 포함된 요청은 그중 하나를 무작위로 선택합니다."
+msgstr ""
+"{0}개의 활성 사전 설정에 이제 편집 접미사 “{1}”이(가) 붙습니다. 이 접미사가 포함된 요청은 그중 하나를 무작위로 선택합니다."
