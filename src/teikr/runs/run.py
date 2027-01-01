@@ -22,6 +22,7 @@ from teikr.models.resolution import Resolution
 from teikr.runs.run_config import RunConfig
 from teikr.generators.sdwebui import SDWebuiGen
 from teikr.runs.failure_streak import improvement_failure_streak
+from teikr.runs.run_outcomes import run_outcomes
 from teikr.presets.timed_schedules_manager import timed_schedules_manager, ScheduledShutdownException
 from teikr.workflow_prompts.base import WorkflowPrompt
 from teikr.config import config
@@ -75,6 +76,8 @@ class Run:
         #: Set when the application ending cancelled this run, which leaves it
         #: eligible to be queued again at the next start.
         self.cancelled_for_shutdown = False
+        #: The first reason given for cancelling.
+        self.cancel_reason: Optional[str] = None
         #: Passed to the run's LLM requests; cancel() ends the one in flight.
         self.llm_cancel = CancelToken()
         self.delay_after_last_run = delay_after_last_run
@@ -489,6 +492,7 @@ class Run:
                 except LLMGenerationCancelled:
                     break
                 except Exception as e:
+                    run_outcomes.record_error(self.id, e)
                     from lib.image_converter import ImageHandlingError
                     if not isinstance(e, ImageHandlingError):
                         logger.exception(f"Workflow {workflow_tag} failed: {e}")
@@ -601,6 +605,7 @@ class Run:
         self.is_complete = False
         self.is_cancelled = False
         self.cancelled_for_shutdown = False
+        self.cancel_reason = None
         self.llm_cancel = CancelToken()
         Model.load_all()
         Model.set_lora_strength(Globals.DEFAULT_LORA_STRENGTH)
@@ -682,5 +687,6 @@ class Run:
         self.print(cancel_message)
         self.is_cancelled = True
         self.cancelled_for_shutdown = for_shutdown
+        self.cancel_reason = self.cancel_reason or reason
         self.llm_cancel.cancel()
         # TODO send cancel/delete call to ComfyUI for all previously started prompts

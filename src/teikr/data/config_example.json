@@ -122,6 +122,7 @@
     "llm_keep_alive": "",
     "llm_thinking_budget_chars": 8000,
     "llm_track_prompts_and_responses": false,
+    "llm_mcp_send_images_to_remote": false,
     "path_variables": {
         "EXTERNAL_DRIVE": "E:\\"
     },

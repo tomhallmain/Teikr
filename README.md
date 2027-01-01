@@ -323,9 +323,11 @@ Set configuration options for a server port to make use of the server while the 
 
 A request that carries its own parameters (`renoiser`, `control_net`, `ip_adapter`, `image_edit`, `img2img`, `redo_prompt`, `take_prompt`) runs without disturbing the sidebar: anything it does not specify — the model, resolutions, counts and the rest — comes from your current settings, and the request's own values are not saved over them. Such runs are marked in the progress label with the name of the client that asked for them, and shown under an Origin column in the runs window; they queue behind any run already in progress, and once that queue is full they are staged instead — saved with the rest of the cache, so a restart resumes them rather than dropping them. The `last_settings` request is the exception — reusing what is currently set in the UI is the point of that command — and `cancel` and `revert_to_simple_gen` act on the UI directly.
 
-A request is refused, rather than run, when it would produce nothing useful: `no models found` when your model tags match no installed model, and `run too large` when the estimate exceeds `server_run_max_seconds` (unset means no ceiling). Both name the reason in the reply, since there is no user at that end to ask.
+A request is refused, rather than run, when it would produce nothing useful: `no models found` when your model tags match no installed model, and `run too large` when the estimate exceeds `server_run_max_seconds` (unset means no ceiling). `llm unavailable` means its prompts are to be improved but the LLM is switched off. Each names the reason in the reply, since there is no user at that end to ask.
 
-Every accepted request replies with a `run_id` — `run_batch` replies with a `run_ids` list, one per accepted item in order — which identifies that run from acceptance onward, including across a restart while it sits staged. It is a handle, not a subscription: nothing is pushed when the run finishes, and nothing retains the id afterwards.
+Such a request can set `improve` (`true` or `false`) to have the [LLM](#llm) improve its prompts or not, and `improve_wish` to say what to change. Without them, the sidebar's settings apply.
+
+Every accepted request replies with a `run_id` — `run_batch` replies with a `run_ids` list, one per accepted item in order — which identifies that run from acceptance onward, including across a restart while it sits staged. It is a handle, not a subscription: nothing is pushed when the run finishes. An MCP client can ask `run_status` how it ended.
 
 A client names itself by putting a `client_id` on any message it sends; it is optional, sticky for the connection, and only needs sending once. A client that sends none is shown as `server`, since two clients on the same machine cannot be told apart from the connection alone.
 
@@ -373,9 +375,11 @@ It needs the optional `mcp` package (`pip install -r requirements-optional.txt`)
 
 Without a port it does not start, and without the package it logs once and declines — the app runs normally either way.
 
-The tools are `generate` (naming one of the same commands the server takes, with that command's arguments), `generate_batch`, `cancel`, `revert_to_simple_gen`, `health_check`, and `run_status`.
+The tools are `generate` (naming one of the same commands the server takes, with that command's arguments), `generate_batch`, `cancel`, `revert_to_simple_gen`, `health_check`, `run_status`, `improve_prompt` and `describe_image`.
 
-`generate` returns when the run is **queued**, not when it has finished — the images come later and are not part of the result. It replies with a `run_id`, and `generate_batch` replies with `run_ids`, one per accepted item in order. Poll `run_status` to find out when work is done: with no arguments it answers for the client as a whole, and given a `run_id` it reports that run as `running`, `queued`, `staged`, or `unknown` once it is no longer outstanding. Nothing keeps a record of a finished run, so `unknown` covers both "done" and "never issued".
+`improve_prompt` and `describe_image` use the [LLM](#llm) without starting a run and reply with the finished text. If the LLM runs on another machine, `describe_image` is refused until you set `llm_mcp_send_images_to_remote` to `true` in `config.json`, because any program on your computer can call it.
+
+`generate` returns when the run is **queued**, not when it has finished — the images come later and are not part of the result. It replies with a `run_id`, and `generate_batch` replies with `run_ids`, one per accepted item in order. Poll `run_status` to find out when work is done: with no arguments it answers for the client as a whole, and given a `run_id` it reports that run as `staged`, `queued` or `running`, and once it is over as `finished`, `cancelled`, `failed` or `rejected`, with the reason. The last 1000 runs are remembered until Teikr closes; any other id is `unknown`.
 
 Alongside the tools it exposes three read-only **resources**, so a client can find out what it is driving before asking for anything:
 
@@ -386,6 +390,8 @@ Alongside the tools it exposes three read-only **resources**, so a client can fi
 | `run_history` | `teikr://runs/history` | the most recent runs, newest first — capped, since the entries are near-duplicates |
 
 These read stored settings rather than the window, so they answer the same way with no UI running.
+
+`python scripts/check_mcp_server.py` tests the MCP server with a real client, in a separate process and without touching your data.
 
 **It binds to localhost only.** The other server authenticates with a key belonging to its transport, which does not carry over to HTTP, and the MCP SDK's own answer is a full OAuth resource server rather than a shared secret. Until that exists, remote binds are refused. `mcp_server_token` is reserved for it and currently does nothing — if you set one, the server refuses to start rather than run while leaving it unenforced.
 
@@ -410,7 +416,7 @@ An optional LLM can describe images (**Image to Prompt**) and suggest better pro
 - **Improve prompts with LLM** in the sidebar rewrites every prompt of a run. If the LLM fails, it is asked again; the run ends only if it keeps failing.
 - In the Prompt Generator, suggestions replace a prompt only when you apply them. Variables, choice sets and weights are kept, and the blacklist applies.
 - A server on another machine receives your prompts and images and may charge for them. Images are sent without metadata.
-- The API key is stored encrypted.
+- The API key is stored encrypted. Without a window, enter it as `llm_api_key` in `config.json`; it is moved to encrypted storage on first use.
 - If the LLM shares a graphics card with image generation, set **Keep model loaded (Ollama)** to `0` to free its memory after each request.
 - `llm_track_prompts_and_responses` in `config.json` logs requests and answers unencrypted to the cache folder, for troubleshooting.
 

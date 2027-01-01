@@ -316,11 +316,13 @@ class HeadlessApp:
         if not getattr(config, "mcp_server_port", 0):
             return
         from extensions.mcp_server import MCPServerExtension
+        from teikr.runs.llm_tools import LLMTools
         try:
             self.mcp_server = MCPServerExtension(
                 *callbacks,
                 bridge(self.run_ctrl.run_status),
                 bridge(self.run_ctrl.server_resource),
+                LLMTools(bridge(self.run_ctrl.model_selection)),
             )
             Utils.start_thread(self.mcp_server.start)
         except Exception as e:

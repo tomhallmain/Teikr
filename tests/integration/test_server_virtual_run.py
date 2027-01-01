@@ -640,3 +640,21 @@ class TestServerRunIndicator:
         monkeypatch.setattr(Run, "execute", capture_execute)
         app_window.run_ctrl.run()
         assert seen == [False]
+
+
+class TestImprovingPrompts:
+    def test_it_is_refused_while_the_llm_is_switched_off(self, app_window, run_stubs, executed):
+        reply = app_window.run_ctrl.server_run_callback(
+            CommandType.RENOISER, {"image": "remote.png", "improve": True})
+        assert reply["error"] == "llm unavailable"
+        assert executed == []
+
+    def test_the_run_carries_switch_and_wish_and_the_sidebar_does_not(
+        self, app_window, run_stubs, executed, app_config, monkeypatch
+    ):
+        monkeypatch.setattr(app_config, "llm_enabled", True)
+        app_window.run_ctrl.server_run_callback(
+            CommandType.RENOISER, {"image": "remote.png", "improve": True, "improve_wish": "more mood"})
+        assert (executed[0].args.improve_prompts, executed[0].args.improve_wish) == (True, "more mood")
+        assert not app_window.sidebar_panel.improve_prompts_check.isChecked()
+        assert app_window.runner_app_config.improve_prompts is False

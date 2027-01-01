@@ -105,3 +105,7 @@ class TestHeadlessAnswersTheSame:
         """Wired, not merely available: the headless MCP server has to be
         handed the callback or its resources refuse."""
         assert headless_app.run_ctrl.server_resource is not None
+
+    def test_the_model_selection_is_readable(self, headless_app):
+        cfg = headless_app.runner_app_config
+        assert headless_app.run_ctrl.model_selection() == (cfg.software_type, cfg.model_tags, cfg.inpainting)

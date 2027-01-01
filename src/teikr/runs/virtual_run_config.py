@@ -32,6 +32,7 @@ from teikr.globals import (
     PromptMode, Sampler, Scheduler, WorkflowType,
 )
 from lib.logging_setup import get_logger
+from lib.translations import _
 
 logger = get_logger("runs.virtual_run_config")
 
@@ -51,6 +52,15 @@ def _join(existing: str, addition: str, append: bool) -> str:
     if append and existing:
         return existing + "," + addition
     return addition
+
+
+def _to_bool(value, name: str) -> bool:
+    """bool("false") is True, so a text is read by its meaning."""
+    if isinstance(value, str) and value.strip().lower() in ("true", "false"):
+        return value.strip().lower() == "true"
+    if not isinstance(value, bool):
+        raise ValueError(_("{0} must be true or false, not {1!r}").format(name, value))
+    return value
 
 
 def _to_int(value, default: int) -> int:
@@ -235,6 +245,12 @@ def apply_request_args(args: dict, workflow_type, request: dict) -> dict:
         args["positive_prompt"] = request["positive_prompt"]
     if request.get("negative_prompt") is not None:
         args["negative_prompt"] = request["negative_prompt"]
+
+    # Null counts as not given, as for the prompts.
+    if request.get("improve") is not None:
+        args["improve_prompts"] = _to_bool(request["improve"], "improve")
+    if request.get("improve_wish") is not None:
+        args["improve_wish"] = str(request["improve_wish"]).strip()
 
     if "image" in request:
         image_path = escape_path(request["image"])

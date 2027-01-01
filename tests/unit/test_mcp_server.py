@@ -77,6 +77,7 @@ class TestToolSurface:
         assert names == {
             "generate", "generate_batch", "cancel",
             "revert_to_simple_gen", "health_check", "run_status",
+            "improve_prompt", "describe_image",
         }
 
     def test_each_tool_describes_itself(self):
@@ -193,6 +194,12 @@ class TestStateTools:
         server.dispatch("revert_to_simple_gen")
         assert rec.calls[0] == ("revert", MCP_CLIENT_ID)
 
+    def test_a_refused_revert_is_raised(self, app_config):
+        server, _rec = make_server()
+        server.revert_callback = lambda client_id: {"error": "no user interface"}
+        with pytest.raises(MCPToolError, match="no user interface"):
+            server.dispatch("revert_to_simple_gen")
+
     def test_batch_requires_a_list(self, app_config):
         server, _rec = make_server()
         with pytest.raises(MCPToolError):
@@ -249,10 +256,75 @@ class TestStateTools:
         server._register_tools(FakeSDKServer())
         assert "run_id" in inspect.signature(registered["run_status"]).parameters
 
+    def test_a_refusal_reaches_the_client_in_the_sdks_own_type(self, app_config, monkeypatch):
+        """The SDK withholds the text of any other exception."""
+        import sys
+        import types
+
+        class ToolError(Exception):
+            pass
+
+        for name in ("mcp", "mcp.server", "mcp.server.mcpserver"):
+            package = types.ModuleType(name)
+            package.__path__ = []
+            monkeypatch.setitem(sys.modules, name, package)
+        exceptions = types.ModuleType("mcp.server.mcpserver.exceptions")
+        exceptions.ToolError = ToolError
+        monkeypatch.setitem(sys.modules, "mcp.server.mcpserver.exceptions", exceptions)
+
+        server, _rec = make_server()
+        with pytest.raises(ToolError, match="not_a_command"):
+            server._dispatch_for_sdk("generate", {"command": "not_a_command"})
+
     def test_an_unknown_tool_is_refused(self, app_config):
         server, _rec = make_server()
         with pytest.raises(MCPToolError):
             server.dispatch("drop_database")
+
+
+class FakeLLMTools:
+    def __init__(self, reply):
+        self.reply, self.calls, self.closed = reply, [], False
+
+    def improve_prompt(self, prompt, wish=""):
+        self.calls.append((prompt, wish))
+        return self.reply
+
+    def describe_image(self, image_path, hint=""):
+        self.calls.append((image_path, hint))
+        return self.reply
+
+    def close(self):
+        self.closed = True
+
+
+class TestLLMTools:
+    @pytest.mark.parametrize("tool, arguments, call", [
+        ("improve_prompt", {"prompt": "a cat", "wish": "fog"}, ("a cat", "fog")),
+        ("improve_prompt", {"prompt": "a cat"}, ("a cat", "")),
+        ("describe_image", {"image_path": "/a.png", "hint": "sky"}, ("/a.png", "sky")),
+    ])
+    def test_the_arguments_and_the_reply_are_passed_on(self, app_config, tool, arguments, call):
+        llm_tools = FakeLLMTools({"prompt": "better"})
+        server, _rec = make_server(llm_tools=llm_tools)
+        assert server.dispatch(tool, arguments) == {"prompt": "better"}
+        assert llm_tools.calls == [call]
+
+    def test_a_failure_is_raised_with_its_reason(self, app_config):
+        server, _rec = make_server(llm_tools=FakeLLMTools({"error": "llm failed", "data": "switched off"}))
+        with pytest.raises(MCPToolError, match="switched off"):
+            server.dispatch("improve_prompt", {"prompt": "a cat"})
+
+    def test_they_are_optional(self, app_config):
+        server, _rec = make_server()
+        with pytest.raises(MCPToolError):
+            server.dispatch("improve_prompt", {"prompt": "a cat"})
+
+    def test_stopping_closes_them(self, app_config):
+        llm_tools = FakeLLMTools({})
+        server, _rec = make_server(llm_tools=llm_tools)
+        server.stop()
+        assert llm_tools.closed
 
 
 # ---------------------------------------------------------------------------

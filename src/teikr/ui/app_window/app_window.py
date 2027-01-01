@@ -889,6 +889,7 @@ class AppWindow(FramelessWindowMixin, SmartMainWindow):
             return None
 
         from extensions.mcp_server import MCPServerExtension
+        from teikr.runs.llm_tools import LLMTools
 
         bridge = self._thread_bridge.wrap
         server = MCPServerExtension(
@@ -902,6 +903,8 @@ class AppWindow(FramelessWindowMixin, SmartMainWindow):
             # Bridged for the same reason: the stored config, the presets and
             # the history are all shared state the window writes as it runs.
             bridge(self.run_ctrl.server_resource),
+            # Not bridged: an answer can take minutes.
+            LLMTools(bridge(self.run_ctrl.model_selection)),
         )
         try:
             Utils.start_thread(server.start)

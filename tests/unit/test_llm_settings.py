@@ -179,3 +179,62 @@ def test_the_service_module_imports_no_qt():
 def test_the_isolated_config_reaches_no_real_server():
     assert config_module.config.llm_enabled is False
     assert config_module.config.llm_base_url == "http://127.0.0.1:1"
+
+
+class TestKeyFromConfigJson:
+    """A key entered as llm_api_key in config.json, for use without a window."""
+
+    SERVER = "openai_compatible https://a.example/v1"
+
+    @pytest.fixture
+    def entered(self, app_config):
+        app_config.dict["llm_api_key"] = " secret "
+        app_config.llm_backend = app_config.dict["llm_backend"] = "openai_compatible"
+        app_config.llm_base_url = app_config.dict["llm_base_url"] = "https://a.example/v1"
+        app_config.persist()
+        return app_config
+
+    @staticmethod
+    def in_file(config):
+        with open(config.config_path, encoding="utf-8") as f:
+            return json.load(f)["llm_api_key"]
+
+    def test_the_first_use_moves_it_to_the_store(self, entered):
+        assert get_api_key(self.SERVER) == "secret"
+        assert self.in_file(entered) is None
+        forget_cached_api_key()
+        assert get_api_key(self.SERVER) == "secret"
+
+    def test_it_belongs_to_the_configured_server_only(self, entered):
+        assert get_api_key("openai_compatible https://b.example/v1") == ""
+        assert get_api_key(self.SERVER) == "secret"
+
+    def test_it_replaces_the_stored_key(self, app_config, entered):
+        entered.dict["llm_api_key"] = None
+        assert set_api_key(self.SERVER, "older")
+        entered.dict["llm_api_key"] = "newer"
+        forget_cached_api_key()
+        assert get_api_key(self.SERVER) == "newer"
+
+    def test_one_that_cannot_be_stored_stays_and_works(self, entered, monkeypatch):
+        monkeypatch.setattr(encryptor, "store_encrypted_password", lambda *_args: False)
+        assert get_api_key(self.SERVER) == "secret"
+        assert self.in_file(entered) == " secret "
+
+    def test_a_key_set_in_the_window_removes_it(self, entered):
+        assert set_api_key(self.SERVER, "newer")
+        assert self.in_file(entered) is None
+        forget_cached_api_key()
+        assert get_api_key(self.SERVER) == "newer"
+
+    def test_with_an_invalid_server_it_is_left_alone(self, entered):
+        entered.llm_backend = "nonsense"
+        assert get_api_key(self.SERVER) == ""
+        assert self.in_file(entered) == " secret "
+
+    def test_it_never_reaches_the_log(self, entered, monkeypatch):
+        messages = []
+        for level in ("info", "warning", "error"):
+            monkeypatch.setattr(api_key_module.logger, level, lambda message, *args: messages.append(str(message)))
+        get_api_key(self.SERVER)
+        assert messages and "secret" not in "".join(messages)

@@ -836,8 +836,24 @@ msgstr ""
 msgid "The stored LLM API key is unreadable; enter it again in the LLM settings"
 msgstr ""
 
+#: src/teikr/llm/api_key.py:96
+msgid "The LLM API key in config.json is not used, the server set there is invalid: {0}"
+msgstr ""
+
 #: src/teikr/llm/api_key.py:104
 msgid "Could not update the stored LLM API key: {0}"
+msgstr ""
+
+#: src/teikr/llm/api_key.py:106
+msgid "The LLM API key could not be moved to encrypted storage and stays in config.json"
+msgstr ""
+
+#: src/teikr/llm/api_key.py:108
+msgid "Moved the LLM API key from config.json to encrypted storage"
+msgstr ""
+
+#: src/teikr/llm/api_key.py:123
+msgid "The LLM API key could not be removed from config.json: {0}"
 msgstr ""
 
 #: src/teikr/llm/request.py:31
@@ -1106,6 +1122,10 @@ msgstr ""
 msgid "Confirm (y/n): "
 msgstr ""
 
+#: src/teikr/runs/job_queue.py:14
+msgid "Removed from the queue"
+msgstr ""
+
 #: src/teikr/runs/job_queue.py:63
 msgid " (Pending runs: {0})"
 msgstr ""
@@ -1116,6 +1136,32 @@ msgstr ""
 
 #: src/teikr/runs/job_queue.py:250
 msgid "Server staging: {0} pending"
+msgstr ""
+
+#: src/teikr/runs/llm_tools.py:43
+msgid "There is no prompt to improve"
+msgstr ""
+
+#: src/teikr/runs/llm_tools.py:62
+msgid "The application is closing"
+msgstr ""
+
+#: src/teikr/runs/llm_tools.py:72 src/teikr/runs/llm_tools.py:75
+msgid "An LLM request of an MCP client failed: {0}"
+msgstr ""
+
+#: src/teikr/runs/llm_tools.py:85
+msgid ""
+"The LLM server is on another machine, and sending it images for MCP clients is not allowed. Set {0} to true in "
+"config.json to allow it."
+msgstr ""
+
+#: src/teikr/runs/llm_tools.py:93
+msgid "Not the full path of a file on this machine: {0}"
+msgstr ""
+
+#: src/teikr/runs/llm_tools.py:97
+msgid "The blacklist blocked the whole description"
 msgstr ""
 
 #: src/teikr/runs/run.py:139
@@ -1302,6 +1348,10 @@ msgstr ""
 msgid "{0} pending generations"
 msgstr ""
 
+#: src/teikr/runs/run_controller.py:1487
+msgid "The LLM that is to improve the prompts is switched off"
+msgstr ""
+
 #: src/teikr/runs/time_estimator.py:66
 msgid "~{0}d"
 msgstr ""
@@ -1316,6 +1366,10 @@ msgstr ""
 
 #: src/teikr/runs/time_estimator.py:71
 msgid "{0}s"
+msgstr ""
+
+#: src/teikr/runs/virtual_run_config.py:62
+msgid "{0} must be true or false, not {1!r}"
 msgstr ""
 
 #: src/teikr/runtime/unpack_cleanup.py:72

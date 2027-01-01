@@ -26,6 +26,7 @@ import uuid
 
 from teikr.models.model import NoModelsFound
 from teikr.runs.failure_streak import failure_streak, improvement_failure_streak, reset_failure_streaks
+from teikr.runs.run_outcomes import CANCELLED, FAILED, FINISHED, REJECTED, run_outcomes
 from lib.logging_setup import get_logger
 from lib.translations import _
 from lib.utils import Utils
@@ -85,6 +86,8 @@ class RunController:
         # _post_run() so that run doesn't immediately cascade into promoting
         # a staged request — the user's resume already chose the SD queue.
         self._skip_next_staging_promotion = False
+        # Ids of staged requests taken out of staging and not yet queued.
+        self._promoting: set[str] = set()
 
     # ------------------------------------------------------------------
     # Helpers
@@ -125,12 +128,11 @@ class RunController:
         mine in progress -- and *run_id* the precise one, which is the handle
         returned when the request was accepted.
 
-        ``run_state`` is one of ``running``, ``queued``, ``staged`` or
-        ``unknown``. Unknown covers both a finished run and an id that was
-        never issued, because nothing keeps a record of a run once it is done:
-        distinguishing the two would mean retaining every id for the life of
-        the process. A client that holds an id and sees ``unknown`` should read
-        it as "no longer outstanding".
+        ``run_state`` is ``staged``, ``queued`` or ``running``, and for a run
+        that is over ``finished``, ``cancelled``, ``failed`` or ``rejected``,
+        with the ``reason`` if there is one and the number of generations. Only
+        the last runs of this process are remembered, so ``unknown`` is an
+        older run or an id that was never issued.
 
         GUI thread only -- reads the queues and the current run.
         """
@@ -148,11 +150,11 @@ class RunController:
             status["mine_running"] = current_origin == origin
         if run_id:
             status["run_id"] = run_id
-            status["run_state"] = self._state_of_run(run_id)
+            status.update(run_outcomes.describe(run_id) or {"run_state": self._state_of_run(run_id)})
         return status
 
     def _state_of_run(self, run_id: str) -> str:
-        """Where *run_id* is, searched nearest-first. GUI thread only.
+        """Where the outstanding *run_id* is, searched nearest-first. GUI thread only.
 
         Running before queued before staged, which is the order a run passes
         through, so an id can only match one of them.
@@ -163,6 +165,12 @@ class RunController:
                 and not getattr(current_run, "is_complete", False)
                 and getattr(current_run, "id", None) == run_id):
             return "running"
+        # Set before the backend is started, which can take minutes, and so
+        # before the run is the current one.
+        if getattr(getattr(app.job_queue, "running_job", None), "run_id", None) == run_id:
+            return "running"
+        if run_id in self._promoting:
+            return "staged"
         for queued in getattr(app.job_queue, "pending_jobs", []):
             if getattr(queued, "run_id", None) == run_id:
                 return "queued"
@@ -178,6 +186,15 @@ class RunController:
     #: near-duplicates of each other -- the twentieth adds little the first
     #: twenty did not say.
     RESOURCE_HISTORY_LIMIT = 20
+
+    def model_selection(self) -> tuple[str, str, bool]:
+        """Software type, model tags and inpainting switch as currently set.
+        GUI thread only."""
+        sync = getattr(self._app, "sync_config_from_widgets", None)
+        if sync is not None:
+            sync()
+        cfg = self._app.runner_app_config
+        return cfg.software_type, cfg.model_tags, cfg.inpainting
 
     def server_resource(self, name: str):
         """Read-only context for a client, by resource name. GUI thread only.
@@ -463,6 +480,7 @@ class RunController:
             ui_callbacks=app.app_actions,
             delay_after_last_run=self.should_delay_after_last_run(run_args),
         )
+        failure = None
         try:
             app.current_run.execute()
         except ScheduledShutdownException as e:
@@ -471,12 +489,14 @@ class RunController:
             app.current_run.cancel("Scheduled shutdown")
             self._handle_scheduled_shutdown(e)
         except MissingImageError as e:
+            failure = str(e)
             # Only this run has nothing to work on; the next may well be fine.
             # No alert and no failure in a row: either would hold up a queue
             # that is otherwise working. The log is where it is reported.
             logger.error(_("Skipped run {0}: {1}").format(app.current_run.id, e))
             app.current_run.cancel("Missing image")
         except PromptImprovementError as e:
+            failure = str(e)
             # The image backend is not at fault, so its count stays as it is.
             improvement_failure_streak.record_failure(e)
             logger.error(_("Run {0} ended, its prompt could not be improved: {1}").format(app.current_run.id, e))
@@ -485,6 +505,7 @@ class RunController:
                 app.notification_ctrl.alert, _("LLM Error"), str(e), kind="error"
             )
         except Exception as e:
+            failure = str(e) or type(e).__name__
             traceback.print_exc()
             # A run that fails before dispatching anything is a failure in a
             # row as much as a generation that fails on the backend.
@@ -497,6 +518,13 @@ class RunController:
             self._on_main(
                 app.notification_ctrl.alert, _("Run Error"), str(e), kind="error"
             )
+        run = app.current_run
+        if failure is not None:
+            run_outcomes.run_ended(run.id, FAILED, failure)
+        elif run.is_cancelled:
+            run_outcomes.run_ended(run.id, CANCELLED, run.cancel_reason)
+        else:
+            run_outcomes.run_ended(run.id, FINISHED)
         app.app_actions.set_run_controls_visible(False)
         # All post-run state changes (job_running flag, queue take, staging
         # promotion, next-run dispatch) are marshalled to the main thread so
@@ -1285,6 +1313,7 @@ class RunController:
         this may reach is inside the bridged commit, so both ends of the queue
         remain main-thread only.
         """
+        self._promoting.add(run_id)
         Utils.start_thread(
             self._run_promoted_async, use_asyncio=False,
             args=[command_type, args, client_id, run_id],
@@ -1298,7 +1327,13 @@ class RunController:
         except Exception as e:
             logger.error(f"Promoted server request '{command_type}' failed: {e}")
             result = {"error": "promotion failed", "data": str(e)}
-        if isinstance(result, dict) and result.get("error"):
+        rejected = isinstance(result, dict) and result.get("error")
+        if rejected:
+            # The client was told long ago that the request was accepted.
+            run_outcomes.run_ended(run_id, REJECTED, ": ".join(
+                str(part) for part in (result["error"], result.get("data")) if part))
+        self._promoting.discard(run_id)
+        if rejected:
             # Nothing was enqueued. The promoting site left the progress and
             # wake state in place expecting a run to follow, so release it if
             # nothing else has started meanwhile.
@@ -1445,6 +1480,7 @@ class RunController:
         validation, and the size estimate's directory scans -- is widget-free
         and stays off the GUI thread.
         """
+        from teikr.globals import WorkflowType
         from teikr.runs.virtual_run_config import build_from_base_args
 
         request = request or {}
@@ -1478,6 +1514,14 @@ class RunController:
             # here would block the listener thread waiting on this call.
             logger.error(f"Rejected server request '{command_type}': {e}")
             return {"error": "invalid run config", "data": str(e)}
+
+        # The run would end without an image, which the client is not told.
+        if run_config.improve_prompts and command_type.workflow_type is not WorkflowType.REDO_PROMPT:
+            from teikr.llm.settings import llm_enabled
+            if not llm_enabled():
+                message = _("The LLM that is to improve the prompts is switched off")
+                logger.error(f"Rejected server request '{command_type}': {message}")
+                return {"error": "llm unavailable", "data": message}
 
         rejection = self._server_run_exceeds_ceiling(command_type, run_config)
         if rejection is not None:

@@ -18,6 +18,7 @@ from teikr.runs.failure_streak import (
     failure_streak,
     improvement_failure_streak,
 )
+from teikr.runs.run_outcomes import FAILED, FINISHED, run_outcomes
 from teikr.runs.job_queue import SDRunsQueue, ServerStagingQueue
 from teikr.runs.run_controller import RunController
 
@@ -97,7 +98,7 @@ class TestWrapTaskRecordsOutcomes:
             _arm_pending_release=lambda: None,
             _timing_context=SimpleNamespace(),
             _timing_descriptors=lambda kwargs: None,
-            gen_config=SimpleNamespace(),
+            gen_config=SimpleNamespace(run_id="run"),
             _record_recent_adapters=lambda *a, **k: None,
             _handle_error=lambda error, name: None,
             release_pending=lambda: None,
@@ -110,6 +111,14 @@ class TestWrapTaskRecordsOutcomes:
         with pytest.raises(ConnectionRefusedError):
             self.wrapped(image_edit)()
         assert failure_streak.snapshot() == (1, "refused")
+
+    def test_the_outcome_is_counted_for_its_run(self):
+        def image_edit():
+            raise ConnectionRefusedError("refused")
+        with pytest.raises(ConnectionRefusedError):
+            self.wrapped(image_edit)()
+        run_outcomes.run_ended("run", FINISHED)
+        assert run_outcomes.describe("run")["run_state"] == FAILED
 
     def test_a_successful_task_resets_the_count(self):
         fail(2)

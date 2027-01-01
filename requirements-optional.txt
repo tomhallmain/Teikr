@@ -52,4 +52,4 @@ openai-clip
 # Model Context Protocol front end (extensions/mcp_server.py). Only needed to
 # expose this app to an MCP client; the import is lazy, so without it the app
 # starts normally and the MCP server declines to run.
-mcp
+mcp>=2.3

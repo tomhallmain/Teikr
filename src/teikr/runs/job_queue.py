@@ -2,10 +2,17 @@ import uuid
 
 from teikr.config import config
 from lib.logging_setup import get_logger
+from teikr.runs.run_outcomes import CANCELLED, run_outcomes
 from teikr.runs.time_estimator import TimeEstimator
 from lib.translations import _
 
 logger = get_logger("runs.job_queue")
+
+
+def _record_removed(run_ids) -> None:
+    for run_id in run_ids:
+        run_outcomes.run_ended(run_id, CANCELLED, _("Removed from the queue"))
+
 
 class JobQueue:
     JOB_QUEUE_SD_RUNS_KEY = "Stable Diffusion Runs"
@@ -39,6 +46,7 @@ class JobQueue:
             logger.debug(f"JobQueue {self.name} - Added pending job: {job_args}")
 
     def cancel(self):
+        _record_removed(getattr(job, "run_id", "") for job in self.pending_jobs)
         self.pending_jobs = []
         self.job_running = False
         self.running_job = None
@@ -50,11 +58,13 @@ class JobQueue:
         left alone: the job in progress is not in ``pending_jobs``, and clearing
         the flag here would report the queue idle while that job is still going.
         """
-        kept = [job for job in self.pending_jobs if not predicate(job)]
-        removed = len(self.pending_jobs) - len(kept)
-        if removed:
+        kept, dropped = [], []
+        for job in self.pending_jobs:
+            (dropped if predicate(job) else kept).append(job)
+        if dropped:
             self.pending_jobs[:] = kept
-        return removed
+            _record_removed(getattr(job, "run_id", "") for job in dropped)
+        return len(dropped)
 
     def pending_text(self):
         if len(self.pending_jobs) == 0:
@@ -229,6 +239,7 @@ class ServerStagingQueue:
         return len(self._requests)
 
     def cancel(self) -> None:
+        _record_removed(entry[3] for entry in self._requests if len(entry) > 3)
         self._requests = []
 
     def remove_matching(self, predicate) -> int:
@@ -237,11 +248,13 @@ class ServerStagingQueue:
         The list object stays the one callers already hold, as with
         ``JobQueue.remove_matching``.
         """
-        kept = [entry for entry in self._requests if not predicate(entry)]
-        removed = len(self._requests) - len(kept)
-        if removed:
+        kept, dropped = [], []
+        for entry in self._requests:
+            (dropped if predicate(entry) else kept).append(entry)
+        if dropped:
             self._requests[:] = kept
-        return removed
+            _record_removed(entry[3] for entry in dropped if len(entry) > 3)
+        return len(dropped)
 
     def pending_text(self) -> str:
         n = self.pending_count()

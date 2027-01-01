@@ -294,6 +294,8 @@ def _reset_class_state() -> None:
     try:
         from teikr.runs.failure_streak import reset_failure_streaks
         reset_failure_streaks()
+        from teikr.runs.run_outcomes import run_outcomes
+        run_outcomes.clear()
     except Exception:
         pass
 

@@ -64,6 +64,7 @@ def _smoke_test(expect_oqs: bool = False) -> int:
         from extensions.mcp_server import MCPServerExtension
         from extensions.teikr_server import TeikrServer
         from teikr.runs.headless_app import HeadlessApp
+        from teikr.runs.llm_tools import LLMTools
 
         app = HeadlessApp()
         run_ctrl = app.run_ctrl
@@ -76,7 +77,8 @@ def _smoke_test(expect_oqs: bool = False) -> int:
         )
         # Constructed only; start() is what binds.
         TeikrServer(*callbacks)
-        MCPServerExtension(*callbacks, run_ctrl.run_status, run_ctrl.server_resource)
+        MCPServerExtension(*callbacks, run_ctrl.run_status, run_ctrl.server_resource,
+                           LLMTools(run_ctrl.model_selection))
 
     smoke.check_call("headless application and servers", servers)
     return smoke.result()

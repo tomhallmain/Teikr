@@ -15,6 +15,7 @@ from teikr.globals import Globals, WorkflowType, SoftwareType, image_input_field
 from teikr.prompts.blacklist import Blacklist
 from teikr.prompts import similarity_choices
 from teikr.runs.failure_streak import failure_streak
+from teikr.runs.run_outcomes import run_outcomes
 from teikr.runs.gen_config import GenConfig
 from lib.image_converter import convert_image_if_needed, cleanup_converter, clear_converter_cache
 from teikr.models.model import Model
@@ -27,6 +28,12 @@ from lib.translations import _
 from lib.utils import Utils
 
 logger = get_logger("base_image_generator")
+
+
+def _run_id_of(generator) -> str:
+    """Id of the run *generator* works for, empty if it has none."""
+    return getattr(getattr(generator, "gen_config", None), "run_id", "")
+
 
 class BaseImageGenerator(ABC):
     ORDER = config.gen_order
@@ -652,6 +659,7 @@ class BaseImageGenerator(ABC):
         a backend.
         """
         self.count_pending_dispatch()
+        run_outcomes.generation_started(_run_id_of(self))
         try:
             with BaseImageGenerator._executor_lock:
                 return self._executor.submit(
@@ -665,6 +673,7 @@ class BaseImageGenerator(ABC):
             with self._lock:
                 self.pending_counter -= 1
                 self.update_ui_pending()
+            run_outcomes.generation_not_started(_run_id_of(self))
             raise
 
     def update_ui_pending(self):
@@ -721,6 +730,7 @@ class BaseImageGenerator(ABC):
             # First statement, so that anything below failing still leaves the
             # dispatch accountable to the release in the finally.
             self._arm_pending_release()
+            run_id = _run_id_of(self)
             # What this thread is generating, for the backend to attribute its
             # timing to. Set here rather than passed down because the workflow
             # methods all reach queue_prompt without carrying their arguments
@@ -733,6 +743,7 @@ class BaseImageGenerator(ABC):
                 start_time = time.time()
                 result = task_fn(*args, **kwargs)
                 failure_streak.record_success()
+                run_outcomes.generation_ended(run_id)
                 logger.debug(f"Completed {task_fn.__name__} in {time.time()-start_time:.2f}s")
                 # Record recently used adapter files when a task completes
                 try:
@@ -747,6 +758,7 @@ class BaseImageGenerator(ABC):
                 # The future is never read, so this is the only place the run
                 # path can learn that the generation failed.
                 failure_streak.record_failure(e)
+                run_outcomes.generation_ended(run_id, e)
                 self._handle_error(e, task_fn.__name__)
                 raise
             finally:

@@ -1,7 +1,7 @@
 """Model Context Protocol front end.
 
-A second front end over the same five callables ``TeikrServer`` is built
-from, so an MCP client can drive generation without either server knowing about
+A second front end over the callables ``TeikrServer`` is built from, and some
+of its own, so an MCP client can drive generation without either server knowing about
 the other. ``teikr_server`` is imported read-only, for its command
 vocabulary, and is never modified: two front ends with two ideas of what a
 command means is the failure that import avoids.
@@ -64,7 +64,10 @@ def tool_descriptors() -> list:
             "name": "generate",
             "description": (
                 "Start an image generation run. 'command' names the kind of "
-                "run; 'args' carries that command's own parameters. Returns "
+                "run; 'args' carries that command's own parameters. Every "
+                "command but last_settings also takes 'improve' (true or "
+                "false: have an LLM improve the prompts, by default as set in "
+                "the app) and 'improve_wish' (what it should change). Returns "
                 "when the run is queued, not when it has finished -- images "
                 "are produced afterwards and are not part of the result."
             ),
@@ -78,7 +81,7 @@ def tool_descriptors() -> list:
         },
         {
             "name": "cancel",
-            "description": "Cancel the running generation and clear the queue.",
+            "description": "Cancel the current run. Runs that are queued or staged stay and go on.",
         },
         {
             "name": "revert_to_simple_gen",
@@ -91,8 +94,10 @@ def tool_descriptors() -> list:
                 "it came from this client. Poll this after 'generate' to find "
                 "out when a run has finished. Pass the 'run_id' that "
                 "'generate' returned to ask about one run in particular: "
-                "run_state comes back as running, queued, staged, or unknown "
-                "once it is no longer outstanding."
+                "run_state is staged, queued or running, and then finished, "
+                "cancelled, failed or rejected, with a 'reason' where there is "
+                "one. It is unknown for an id that was never issued, and for "
+                "runs that ended long ago or before the app was last started."
             ),
         },
         {
@@ -100,6 +105,24 @@ def tool_descriptors() -> list:
             "description": (
                 "Whether a generation backend is usable. Level 1 confirms it "
                 "answers; level 2 also confirms it has a model loaded."
+            ),
+        },
+        {
+            "name": "improve_prompt",
+            "description": (
+                "Have the app's LLM rewrite an image generation prompt, "
+                "without starting a run. 'wish' says what to change. Returns "
+                "the new prompt once it is finished, which can take minutes."
+            ),
+        },
+        {
+            "name": "describe_image",
+            "description": (
+                "Have the app's LLM describe an image as a generation prompt, "
+                "without starting a run. 'image_path' is the full path of an "
+                "image on the machine the app runs on; 'hint' says what to "
+                "look at. Returns the prompt once it is finished, which can "
+                "take minutes."
             ),
         },
     ]
@@ -168,6 +191,7 @@ class MCPServerExtension:
         health_check_callback: callable = None,
         run_status_callback: callable = None,
         resource_callback: callable = None,
+        llm_tools=None,
         host: str = None,
         port: int = None,
         token: str = None,
@@ -184,6 +208,7 @@ class MCPServerExtension:
         self.health_check_callback = health_check_callback
         self.run_status_callback = run_status_callback
         self.resource_callback = resource_callback
+        self.llm_tools = llm_tools
 
         self._host = host if host is not None else getattr(_config, "mcp_server_host", "localhost")
         self._port = port if port is not None else getattr(_config, "mcp_server_port", 0)
@@ -254,7 +279,7 @@ class MCPServerExtension:
             self.cancel_callback(reason="MCP cancel")
             return {}
         if tool_name == "revert_to_simple_gen":
-            self.revert_callback(MCP_CLIENT_ID)
+            self._raise_error_reply(self.revert_callback(MCP_CLIENT_ID))
             return {}
         if tool_name == "run_status":
             if self.run_status_callback is None:
@@ -270,6 +295,19 @@ class MCPServerExtension:
                 timeout=int(arguments.get("timeout", 60) or 60),
                 software=str(arguments.get("software", "") or ""),
             )
+        if tool_name in ("improve_prompt", "describe_image"):
+            if self.llm_tools is None:
+                raise MCPToolError("the LLM is not available")
+            if tool_name == "improve_prompt":
+                reply = self.llm_tools.improve_prompt(
+                    str(arguments.get("prompt") or ""), str(arguments.get("wish") or "")
+                )
+            else:
+                reply = self.llm_tools.describe_image(
+                    str(arguments.get("image_path") or ""), str(arguments.get("hint") or "")
+                )
+            self._raise_error_reply(reply)
+            return reply
         raise MCPToolError(f"unknown tool: {tool_name}")
 
     def read_resource(self, name: str) -> dict:
@@ -312,7 +350,13 @@ class MCPServerExtension:
         ))
 
     @staticmethod
-    def _translate_reply(reply) -> dict:
+    def _raise_error_reply(reply) -> None:
+        if isinstance(reply, dict) and reply.get("error"):
+            detail = reply.get("data")
+            raise MCPToolError(f"{reply['error']}: {detail}" if detail else str(reply["error"]))
+
+    @classmethod
+    def _translate_reply(cls, reply) -> dict:
         """Turn a run callback's reply into a tool result.
 
         Two changes, both because the reader is different. The other protocol's
@@ -323,9 +367,7 @@ class MCPServerExtension:
         marks the call a success whose payload happens to contain an error --
         the one shape a client is most likely to act on wrongly.
         """
-        if isinstance(reply, dict) and reply.get("error"):
-            detail = reply.get("data")
-            raise MCPToolError(f"{reply['error']}: {detail}" if detail else str(reply["error"]))
+        cls._raise_error_reply(reply)
         if not isinstance(reply, dict):
             return {"status": "accepted"}
         if reply.get("queued") == "staged":
@@ -353,7 +395,7 @@ class MCPServerExtension:
             from mcp.server import MCPServer  # noqa: F401
         except ImportError:
             logger.info(
-                "MCP server not started: the 'mcp' package is not installed "
+                "MCP server not started: the 'mcp' package is missing or too old "
                 "(see requirements-optional.txt)"
             )
             return False
@@ -376,8 +418,11 @@ class MCPServerExtension:
         ``MCPServer.run`` blocks and exposes no shutdown, so there is nothing
         to call. The thread is a daemon, so process exit ends it -- which is
         enough for an app-lifetime server, and would not be for one that needed
-        restarting in place.
+        restarting in place. Its tool calls run on threads that are not daemons,
+        so the LLM requests among them are cancelled.
         """
+        if self.llm_tools is not None:
+            self.llm_tools.close()
         with self._lock:
             self._running = False
 
@@ -402,6 +447,18 @@ class MCPServerExtension:
         self._register_resources(server)
         server.run(transport="streamable-http", host=self._host, port=self._port)
 
+    def _dispatch_for_sdk(self, tool_name: str, arguments: dict = None) -> dict:
+        """``dispatch`` with its error in the SDK's own type: of any other
+        exception the client learns only that the tool failed."""
+        try:
+            return self.dispatch(tool_name, arguments)
+        except MCPToolError as e:
+            try:
+                from mcp.server.mcpserver.exceptions import ToolError
+            except ImportError:
+                raise e
+            raise ToolError(str(e)) from e
+
     def _register_tools(self, server) -> None:
         """Bind each tool to a handler whose signature *is* its schema.
 
@@ -415,32 +472,42 @@ class MCPServerExtension:
 
         @server.tool(name="generate", description=described["generate"])
         def generate(command: str, args: dict | None = None) -> dict:
-            return self.dispatch("generate", {"command": command, "args": args or {}})
+            return self._dispatch_for_sdk("generate", {"command": command, "args": args or {}})
 
         @server.tool(name="generate_batch", description=described["generate_batch"])
         def generate_batch(requests: list) -> dict:
-            return self.dispatch("generate_batch", {"requests": requests})
+            return self._dispatch_for_sdk("generate_batch", {"requests": requests})
 
         @server.tool(name="cancel", description=described["cancel"])
         def cancel() -> dict:
-            return self.dispatch("cancel")
+            return self._dispatch_for_sdk("cancel")
 
         @server.tool(
             name="revert_to_simple_gen",
             description=described["revert_to_simple_gen"],
         )
         def revert_to_simple_gen() -> dict:
-            return self.dispatch("revert_to_simple_gen")
+            return self._dispatch_for_sdk("revert_to_simple_gen")
 
         @server.tool(name="run_status", description=described["run_status"])
         def run_status(run_id: str = "") -> dict:
-            return self.dispatch("run_status", {"run_id": run_id})
+            return self._dispatch_for_sdk("run_status", {"run_id": run_id})
 
         @server.tool(name="health_check", description=described["health_check"])
         def health_check(level: int = 1, timeout: int = 60, software: str = "") -> dict:
-            return self.dispatch("health_check", {
+            return self._dispatch_for_sdk("health_check", {
                 "level": level, "timeout": timeout, "software": software,
             })
+
+        # Plain functions: the SDK runs those on a worker thread each, so a
+        # long answer does not hold up other calls.
+        @server.tool(name="improve_prompt", description=described["improve_prompt"])
+        def improve_prompt(prompt: str, wish: str = "") -> dict:
+            return self._dispatch_for_sdk("improve_prompt", {"prompt": prompt, "wish": wish})
+
+        @server.tool(name="describe_image", description=described["describe_image"])
+        def describe_image(image_path: str, hint: str = "") -> dict:
+            return self._dispatch_for_sdk("describe_image", {"image_path": image_path, "hint": hint})
 
     def _register_resources(self, server) -> None:
         """Bind each resource to a reader, by URI.
@@ -465,5 +532,12 @@ class MCPServerExtension:
     def _resource_reader(self, name: str):
         """A zero-argument reader bound to one resource name."""
         def read() -> dict:
-            return self.read_resource(name)
+            try:
+                return self.read_resource(name)
+            except MCPToolError as e:
+                try:
+                    from mcp.server.mcpserver.exceptions import ResourceError
+                except ImportError:
+                    raise e
+                raise ResourceError(str(e)) from e
         return read

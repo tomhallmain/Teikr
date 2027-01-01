@@ -225,6 +225,28 @@ class TestExplicitPrompts:
         assert run_config.positive_tags == "user positive"
 
 
+class TestImprove:
+    @pytest.mark.parametrize("value, expected", [(True, True), (False, False), ("true", True), ("False", False)])
+    def test_a_request_overrides_the_stored_switch(self, app_config, value, expected):
+        app_config.improve_prompts = not expected
+        assert build(app_config, CommandType.IMAGE_EDIT, {"improve": value}).improve_prompts is expected
+
+    def test_a_request_overrides_the_stored_wish(self, app_config):
+        app_config.improve_wish = "stored"
+        run_config = build(app_config, CommandType.IMAGE_EDIT, {"improve": True, "improve_wish": " more mood "})
+        assert run_config.improve_wish == "more mood"
+
+    def test_null_keeps_what_is_stored(self, app_config):
+        app_config.improve_prompts, app_config.improve_wish = True, "stored"
+        run_config = build(app_config, CommandType.IMAGE_EDIT, {"improve": None, "improve_wish": None})
+        assert (run_config.improve_prompts, run_config.improve_wish) == (True, "stored")
+
+    @pytest.mark.parametrize("value", ["yes", 1, []])
+    def test_another_value_is_refused(self, app_config, value):
+        with pytest.raises(ValueError, match="improve"):
+            build(app_config, CommandType.IMAGE_EDIT, {"improve": value})
+
+
 class TestAppend:
     def test_append_extends_the_stored_value(self, app_config):
         app_config.control_net_file = "existing.png"

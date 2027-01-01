@@ -55,6 +55,8 @@ class GenConfig:
         self.similarity_choices: list = []
         self.loras = loras
         self.resolutions = resolutions
+        #: The run that generations of this config are counted for.
+        self.run_id = getattr(run_config, "run_id", "")
         self.seed = run_config.seed
         self.steps = run_config.steps
         self.cfg = run_config.cfg

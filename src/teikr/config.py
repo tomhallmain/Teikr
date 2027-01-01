@@ -124,6 +124,7 @@ class Config:
         "llm_keep_alive":                   str,
         "llm_thinking_budget_chars":        int,
         "llm_track_prompts_and_responses":  bool,
+        "llm_mcp_send_images_to_remote":    bool,
     }
 
     #: The LLM keys and their defaults. Read as written in config.json, without
@@ -155,6 +156,8 @@ class Config:
         "llm_thinking_budget_chars":        8000,
         # Writes every prompt and response to the cache folder, unencrypted
         "llm_track_prompts_and_responses":  False,
+        # Lets MCP clients have images of this machine sent to a server on another
+        "llm_mcp_send_images_to_remote":    False,
     }
 
     #: Keys of config.json whose value is a directory, and those whose value is

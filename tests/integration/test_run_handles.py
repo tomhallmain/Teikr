@@ -11,8 +11,11 @@ staging queue -- which is the case with no ``RunConfig`` at all until the item
 is promoted.
 """
 
+import pytest
+
 from extensions.teikr_server import CommandType
 from teikr.runs.job_queue import ServerStagingQueue
+from teikr.runs.run import MissingImageError, PromptImprovementError, Run
 from teikr.runs.run_config import RunConfig
 
 
@@ -138,14 +141,54 @@ class TestRunStatusAnswersForOneRun:
     def test_an_unheard_of_id_reports_unknown(self, app_window, run_stubs):
         assert app_window.run_ctrl.run_status(run_id="nope")["run_state"] == "unknown"
 
-    def test_a_finished_run_reports_unknown(self, app_window, run_stubs, executed):
-        """Nothing retains an id once its run is done, so 'no longer
-        outstanding' is the honest answer rather than 'finished'."""
+    def test_a_finished_run_reports_finished(self, app_window, run_stubs, executed):
         resp = app_window.run_ctrl.server_run_callback(
             CommandType.RENOISER, {"image": "remote.png"}, "weidr"
         )
         status = app_window.run_ctrl.run_status(run_id=resp["run_id"])
-        assert status["run_state"] == "unknown"
+        assert status["run_state"] == "finished"
+
+    @pytest.mark.parametrize("error", [PromptImprovementError("model gone"), MissingImageError("model gone"),
+                                       RuntimeError("model gone")])
+    def test_a_failed_run_reports_why(self, app_window, run_stubs, monkeypatch, error):
+        def fail(self):
+            raise error
+
+        monkeypatch.setattr(Run, "execute", fail)
+        monkeypatch.setattr(app_window.notification_ctrl, "alert", lambda *args, **kwargs: True)
+        resp = app_window.run_ctrl.server_run_callback(CommandType.RENOISER, {"image": "remote.png"}, "weidr")
+        status = app_window.run_ctrl.run_status(run_id=resp["run_id"])
+        assert (status["run_state"], status["reason"]) == ("failed", "model gone")
+
+    def test_a_cancelled_run_reports_the_reason(self, app_window, run_stubs, monkeypatch):
+        monkeypatch.setattr(Run, "execute", lambda self: self.cancel("MCP cancel"))
+        resp = app_window.run_ctrl.server_run_callback(CommandType.RENOISER, {"image": "remote.png"}, "weidr")
+        status = app_window.run_ctrl.run_status(run_id=resp["run_id"])
+        assert (status["run_state"], status["reason"]) == ("cancelled", "MCP cancel")
+
+    def test_a_run_waiting_for_its_backend_is_running(self, app_window, run_stubs, monkeypatch):
+        """The backend is started before the run becomes the current one."""
+        seen = []
+        ctrl = app_window.run_ctrl
+        monkeypatch.setattr(
+            ctrl, "_ensure_backend_started",
+            lambda run_args: seen.append(ctrl.run_status(run_id=run_args.run_id)["run_state"]))
+        ctrl.server_run_callback(CommandType.RENOISER, {"image": "remote.png"}, "weidr")
+        assert seen == ["running"]
+
+    def test_a_staged_request_refused_at_its_turn_reports_why(self, app_window, run_stubs, monkeypatch):
+        ctrl = app_window.run_ctrl
+        seen = []
+
+        def refuse(command_type, args, client_id="", run_id=""):
+            seen.append(ctrl.run_status(run_id=run_id)["run_state"])
+            return {"error": "no models found", "data": "no such tag"}
+
+        monkeypatch.setattr(ctrl, "server_run_callback", refuse)
+        resp = ctrl.server_batch_enqueue([{"type": "renoiser", "args": {"image": "a.png"}}], "weidr")
+        status = ctrl.run_status(run_id=resp["run_ids"][0])
+        assert seen == ["staged"]
+        assert (status["run_state"], status["reason"]) == ("rejected", "no models found: no such tag")
 
     def test_the_origin_answer_is_unchanged(self, app_window, run_stubs):
         """Asking by id must not take away the coarse answer clients already use."""
