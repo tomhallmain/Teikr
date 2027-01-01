@@ -3,6 +3,7 @@ from __future__ import annotations
 from teikr.image_to_prompt.base import ImageToPromptProvider
 from teikr.image_to_prompt.providers.captioner_provider import CaptionerProvider
 from teikr.image_to_prompt.providers.fast_tagger_provider import FastTaggerProvider
+from teikr.image_to_prompt.providers.llm_provider import LLMProvider
 from teikr.image_to_prompt.providers.vlm_provider import VLMProvider
 from teikr.image_to_prompt.types import ImageToPromptBackend
 
@@ -32,4 +33,6 @@ class ImageToPromptProviderRegistry:
                 repo_id=kwargs.get("vlm_repo_id"),
                 load_in_4bit=bool(kwargs.get("vlm_load_in_4bit", False)),
             )
+        if backend_enum == ImageToPromptBackend.LLM:
+            return LLMProvider(llm_impl=kwargs.get("llm_impl"))
         raise ValueError(f"Unhandled image-to-prompt backend: {backend_enum}")

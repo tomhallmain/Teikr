@@ -42,8 +42,8 @@ class ImageToPromptService:
     ) -> ImageToPromptResult:
         """Settle the result's negative according to ``include_negative``.
 
-        Here rather than in each provider because the rule is the same for all
-        three and is not about what a model can see. ``include_negative`` is
+        Here rather than in each provider because the rule is the same for
+        all of them and is not about what a model can see. ``include_negative`` is
         authoritative in both directions: unasked-for, a negative is cleared
         rather than passed on, so a provider that starts producing one cannot
         quietly override the choice.

@@ -1,44 +1,14 @@
 from __future__ import annotations
 
 import os
-import re
 import threading
 
 from extensions.hf_hub_api import ensure_hf_snapshot
 from lib.logging_setup import get_logger
 from lib.translations import _
+from teikr.image_to_prompt.instruction import instruction_for, strip_lead_in
 
 logger = get_logger("image_to_prompt.llava")
-
-#: Lead-ins a LLaVA-family model habitually opens with. They are prose framing,
-#: not image content, so they are noise in a generation prompt. Anchored at the
-#: start and matched case-insensitively; only one is stripped, because a second
-#: match is more likely to be real description than another lead-in.
-_LEAD_IN_PATTERN = re.compile(
-    r"^\s*(?:"
-    r"(?:in\s+)?(?:the|this)\s+(?:image|picture|photo|photograph|artwork|illustration|scene)"
-    r"(?:\s+\w+){0,3}?\s*(?:,|:|\s)\s*(?:we\s+see|you\s+can\s+see|there\s+is|there\s+are|"
-    r"shows|depicts|features|displays|captures|portrays|is\s+of)"
-    r"|sure[,!]?\s+(?:here(?:'s| is)[^.:]*[.:])?"
-    r")\s*",
-    re.IGNORECASE,
-)
-
-
-def strip_lead_in(text: str) -> str:
-    """Drop a natural-language opener from a model's description.
-
-    "The image shows a red car" is not a usable generation prompt; "a red car"
-    is. Returns the text unchanged when nothing matches, and never returns an
-    empty string in place of a non-empty one -- a description that is *only* a
-    lead-in is better shown to the user than silently blanked.
-    """
-    if not text:
-        return ""
-    stripped = _LEAD_IN_PATTERN.sub("", text, count=1).strip()
-    if not stripped:
-        return text.strip()
-    return stripped[0].lower() + stripped[1:] if stripped[:1].isupper() else stripped
 
 
 class LlavaTransformersImpl:
@@ -68,17 +38,6 @@ class LlavaTransformersImpl:
     DEFAULT_REPO_ID = "llava-hf/llava-1.5-7b-hf"
 
     DEFAULT_MAX_NEW_TOKENS = 256
-
-    #: Asks for the comma-separated phrasing a generation prompt wants, rather
-    #: than the prose a chat-tuned model defaults to. Used whenever the caller
-    #: supplies no hint of their own.
-    DEFAULT_INSTRUCTION = (
-        "Describe this image as a Stable Diffusion generation prompt. "
-        "Give comma-separated descriptive phrases covering subject, setting, "
-        "composition, lighting, colour palette, artistic style and mood. "
-        "Be specific and concrete. Do not write full sentences and do not "
-        "explain what you are doing."
-    )
 
     _load_lock = threading.Lock()
     _shared_processor = None
@@ -255,17 +214,6 @@ class LlavaTransformersImpl:
         except Exception:
             return f"USER: <image>\n{instruction} ASSISTANT:"
 
-    def _instruction_for(self, prompt_hint: str = "") -> str:
-        """Combine the user's hint with the standing instruction.
-
-        A hint narrows what to look at; it does not say what shape the answer
-        should take. Replacing the instruction with it would drop the request
-        for comma-separated phrases and the model would return prose again, so
-        the hint is appended rather than substituted.
-        """
-        hint = (prompt_hint or "").strip()
-        return f"{self.DEFAULT_INSTRUCTION} {hint}" if hint else self.DEFAULT_INSTRUCTION
-
     def describe_image(self, image_path: str, prompt_hint: str = "") -> str:
         """Return a generation-prompt description of the image at *image_path*."""
         import torch
@@ -277,7 +225,7 @@ class LlavaTransformersImpl:
         ensure_pillow_plugins_registered()
         image = Image.open(image_path).convert("RGB")
 
-        prompt = self._build_prompt(self._instruction_for(prompt_hint))
+        prompt = self._build_prompt(instruction_for(prompt_hint))
         inputs = self._processor(images=image, text=prompt, return_tensors="pt")
         inputs = {k: v.to(self._device) for k, v in inputs.items()}
 

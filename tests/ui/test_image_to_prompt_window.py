@@ -10,10 +10,14 @@ The backends themselves are not exercised -- a stub service stands in, because
 what is asserted is the window's handling, not what a model returns.
 """
 
+import threading
+import time
 from types import SimpleNamespace
 
 import pytest
+from PySide6.QtWidgets import QApplication
 
+from extensions.llm import LLMGenerationCancelled, LLMResponseException
 from teikr.image_to_prompt.types import (
     ImageToPromptBackend,
     ImageToPromptResult,
@@ -210,3 +214,123 @@ class TestWithNoImage:
         run_with(window, service)
         assert service.calls == 0
         assert window._test_actions.toasts
+
+
+# ---------------------------------------------------------------------------
+# The LLM backend
+# ---------------------------------------------------------------------------
+
+class BlockingLLMService:
+    """Answers once ``release`` is set, whatever the cancel token says: a
+    connection can block until the first token."""
+
+    def __init__(self, error=None):
+        self.release = threading.Event()
+        self.returned = threading.Event()
+        self.cancel = None
+        self._error = error
+
+    def generate(self, image_path, prompt_hint="", include_negative=False, extra=None):
+        self.cancel = extra["cancel"]
+        try:
+            assert self.release.wait(5)
+            if self._error is not None:
+                raise self._error
+            return ImageToPromptResult(backend=ImageToPromptBackend.LLM, positive_prompt="a red car")
+        finally:
+            self.returned.set()
+
+
+def wait_until(condition):
+    deadline = time.monotonic() + 5
+    while not condition() and time.monotonic() < deadline:
+        QApplication.processEvents()
+        time.sleep(0.01)
+    assert condition()
+
+
+def let_it_answer(service):
+    """Have the abandoned request answer and deliver whatever it reports."""
+    service.release.set()
+    assert service.returned.wait(5)
+    for _round in range(10):
+        QApplication.processEvents()
+        time.sleep(0.01)
+
+
+class TestLLMBackend:
+    @pytest.fixture
+    def llm_window(self, window, app_config):
+        app_config.llm_enabled = True
+        window._backend_combo.setCurrentIndex(window._backend_combo.findData("llm"))
+        return window
+
+    def start(self, window, service):
+        window._service_for_backend = lambda backend: service
+        window._generate()
+        wait_until(lambda: service.cancel is not None)
+
+    def test_the_answer_arrives_without_blocking_the_window(self, llm_window):
+        service = BlockingLLMService()
+        self.start(llm_window, service)
+        assert not llm_window._generate_btn.isEnabled()
+        assert llm_window._stop_btn.isEnabled()
+        service.release.set()
+        wait_until(llm_window._generate_btn.isEnabled)
+        assert llm_window._positive_box.toPlainText() == "a red car"
+        assert not llm_window._stop_btn.isEnabled()
+
+    def test_an_error_reaches_the_user(self, llm_window):
+        service = BlockingLLMService(error=LLMResponseException("boom"))
+        self.start(llm_window, service)
+        service.release.set()
+        wait_until(llm_window._generate_btn.isEnabled)
+        [(_title, message, kind)] = llm_window._test_actions.alerts
+        assert (message, kind) == ("boom", "error")
+
+    @pytest.mark.parametrize("error", [None, LLMGenerationCancelled()])
+    def test_stop_does_not_wait_and_drops_the_late_answer(self, llm_window, error):
+        service = BlockingLLMService(error=error)
+        self.start(llm_window, service)
+        llm_window.stop()
+        assert service.cancel.is_cancelled
+        assert llm_window._generate_btn.isEnabled()
+        let_it_answer(service)
+        assert llm_window._positive_box.toPlainText() == ""
+        assert llm_window._test_actions.alerts == []
+
+    @pytest.mark.parametrize("dismiss", ["close", "reject"])
+    def test_closing_and_escape_cancel_the_request(self, llm_window, dismiss):
+        service = BlockingLLMService()
+        self.start(llm_window, service)
+        getattr(llm_window, dismiss)()
+        assert service.cancel.is_cancelled
+        assert ImageToPromptWindow._instance is None
+        let_it_answer(service)
+        assert llm_window._test_actions.alerts == []
+
+    def test_switched_off_it_leads_to_the_settings(self, llm_window, app_config):
+        app_config.llm_enabled = False
+        opened = []
+        llm_window._app.window_launcher = SimpleNamespace(open_llm_settings=lambda: opened.append(True))
+        service = BlockingLLMService()
+        llm_window._service_for_backend = lambda backend: service
+        llm_window._generate()
+        assert opened == [True]
+        assert service.cancel is None
+        assert llm_window._generate_btn.isEnabled()
+
+    def test_the_label_names_server_and_model(self, llm_window, app_config):
+        app_config.llm_backend = "openai_compatible"
+        app_config.llm_base_url = "https://user:pass@llm.example/v1"
+        app_config.llm_image_model = "eyes"
+        llm_window._refresh_llm_label()
+        text = llm_window._llm_label.text()
+        assert "llm.example" in text and "eyes" in text
+        assert "pass" not in text
+
+    def test_the_llm_row_is_shown_for_this_backend_only(self, llm_window):
+        assert llm_window._llm_label.isVisibleTo(llm_window)
+        llm_window._backend_combo.setCurrentIndex(llm_window._backend_combo.findData("captioner"))
+        assert not llm_window._llm_label.isVisibleTo(llm_window)
+        assert not llm_window._stop_btn.isVisibleTo(llm_window)

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-12-12 23:13-0500\n"
-"PO-Revision-Date: 2026-12-30 16:16-0500\n"
+"PO-Revision-Date: 2026-12-31 21:05-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: ko Team <<EMAIL>>\n"
 "Language: ko\n"
@@ -23,6 +23,180 @@ msgstr "시작 오류"
 #: app_gui.py:272
 msgid "Failed to create main window:"
 msgstr "메인 윈도우를 만들 때 실패했습니다:"
+
+#: extensions/llm/client.py:217
+msgid "LLM failure count increased to {0} for \"{1}\""
+msgstr "\"{1}\"의 LLM 실패 수가 {0}(으)로 증가했습니다"
+
+#: extensions/llm/client.py:267
+msgid "The LLM server at {0} lists no models"
+msgstr "{0}에 있는 LLM 서버에 모델이 나열되어 있지 않습니다"
+
+#: extensions/llm/client.py:282
+msgid "The configured LLM does not accept images"
+msgstr "설정된 LLM은 이미지를 허용하지 않습니다"
+
+#: extensions/llm/client.py:284
+msgid "The configured LLM does not accept video"
+msgstr "구성된 LLM은 동영상을 허용하지 않습니다"
+
+#: extensions/llm/client.py:286
+msgid "The configured LLM does not accept documents"
+msgstr "설정된 LLM은 문서를 허용하지 않습니다"
+
+#: extensions/llm/client.py:288
+msgid "The configured LLM does not accept audio"
+msgstr "구성된 LLM은 오디오를 허용하지 않습니다"
+
+#: extensions/llm/client.py:327
+msgid ""
+"The LLM server at {0} failed {1} times in a row; requests resume after a "
+"pause"
+msgstr "{0}의 LLM 서버가 {1}회 연속 실패했습니다. 잠시 휴식 후 요청이 재개됩니다"
+
+#: extensions/llm/client.py:360
+msgid "The {0} server at {1} does not know the model \"{2}\": {3}"
+msgstr "{1}에 있는 {0} 서버가 모델 \"{2}\"을 알지 못합니다: {3}"
+
+#: extensions/llm/client.py:373
+msgid "LLM generation failed: {0}"
+msgstr "LLM 생성 실패: {0}"
+
+#: extensions/llm/client.py:420
+msgid "The LLM did not finish within {0} seconds"
+msgstr "LLM이 {0}초 내에 완료되지 않았습니다"
+
+#: extensions/llm/client.py:490
+msgid "Could not write the LLM prompt/response history: {0}"
+msgstr "LLM 프롬프트/응답 기록을 쓸 수 없습니다: {0}"
+
+#: extensions/llm/json_extract.py:63
+msgid "The LLM response contains no JSON object"
+msgstr "LLM 응답에 JSON 개체가 없습니다"
+
+#: extensions/llm/json_extract.py:67
+msgid "The LLM response has no JSON key \"{0}\""
+msgstr "LLM 응답에 JSON 키 \"{0}\"이(가) 없습니다"
+
+#: extensions/llm/media.py:107
+msgid "Cannot read the image {0}: {1}"
+msgstr "이미지 {0}을(를) 읽을 수 없습니다: {1}"
+
+#: extensions/llm/media.py:150
+msgid "{0} is not a video type the LLM can read"
+msgstr "{0}은(는) LLM이 읽을 수 있는 영상 형식이 아닙니다"
+
+#: extensions/llm/media.py:154
+msgid "Cannot read the video {0}: {1}"
+msgstr "동영상 {0}을(를) 읽을 수 없습니다: {1}"
+
+#: extensions/llm/media.py:157
+msgid "The video {0} is larger than {1} MB"
+msgstr "동영상 {0}이(가) {1} MB보다 큽니다"
+
+#: extensions/llm/transport.py:99 extensions/llm/transport.py:106
+msgid "The LLM server at {0} did not respond within {1} seconds"
+msgstr "{0}의 LLM 서버가 {1}초 내에 응답하지 않았습니다"
+
+#: extensions/llm/transport.py:102 extensions/llm/transport.py:109
+msgid "Cannot reach the LLM server at {0}: {1}"
+msgstr "{0}에 있는 LLM 서버에 연결할 수 없습니다: {1}"
+
+#: extensions/llm/transport.py:129
+msgid "The LLM server at {0} answered HTTP {1}: {2}"
+msgstr "{0}의 LLM 서버가 HTTP {1}으로 응답했습니다: {2}"
+
+#: extensions/llm/transport.py:140
+msgid "The LLM server at {0} sent a response that is not JSON: {1}"
+msgstr "{0}에 있는 LLM 서버가 JSON이 아닌 응답을 보냈습니다: {1}"
+
+#: extensions/llm/transport.py:154
+msgid "The LLM server stopped sending for {0} seconds"
+msgstr "LLM 서버가 {0}초 동안 전송을 중단했습니다"
+
+#: extensions/llm/transport.py:159
+msgid "The LLM response stream broke off: {0}"
+msgstr "LLM 응답 스트림이 중단되었습니다: {0}"
+
+#: extensions/llm/usage.py:93
+msgid "The daily limit of {0} LLM requests to {1} is reached"
+msgstr "{1}에 대한 LLM 요청의 일일 한도 {0}에 도달했습니다"
+
+#: extensions/llm/backends/__init__.py:35
+msgid "The LLM backend \"{0}\" is not available yet"
+msgstr "LLM 백엔드 \"{0}\"은 아직 사용할 수 없습니다"
+
+#: extensions/llm/backends/anthropic.py:77
+msgid "This LLM backend does not accept {0}"
+msgstr "이 LLM 백엔드는 {0}을(를) 허용하지 않습니다"
+
+#: extensions/llm/backends/anthropic.py:162
+msgid "The model {0} rejected adaptive thinking; sending requests without it"
+msgstr "모델 {0}이(가) 적응적 사고를 거부했습니다. 적응적 사고 없이 요청 전송"
+
+#: extensions/llm/backends/anthropic.py:206
+#: extensions/llm/backends/openai_compat.py:281
+msgid "The LLM server sent a stream event that is not JSON: {0}"
+msgstr "LLM 서버가 JSON이 아닌 스트림 이벤트를 보냈습니다: {0}"
+
+#: extensions/llm/backends/anthropic.py:213
+#: extensions/llm/backends/openai_compat.py:287
+msgid "The LLM server reported an error: {0}"
+msgstr "LLM 서버에서 오류를 보고했습니다: {0}"
+
+#: extensions/llm/backends/ollama.py:57
+msgid "Ollama accepts images only, not video or documents"
+msgstr "Ollama는 이미지만 허용하며 동영상과 문서는 허용하지 않습니다"
+
+#: extensions/llm/backends/ollama.py:181
+msgid ""
+"Ollama at {0} rejected the reasoning setting; sending requests without it"
+msgstr "{0}의 Ollama가 reasoning 설정을 거부했습니다. 설정 없이 요청을 보냅니다"
+
+#: extensions/llm/backends/ollama.py:185
+msgid ""
+"Ollama at {0} rejected token probabilities; sending requests without them"
+msgstr "{0}의 Ollama가 토큰 확률을 거부했습니다. 토큰 확률 없이 요청을 보냅니다"
+
+#: extensions/llm/backends/ollama.py:218
+msgid "Ollama reported an error: {0}"
+msgstr "Ollama에서 오류가 보고되었습니다: {0}"
+
+#: extensions/llm/backends/ollama.py:230
+msgid "Ollama sent a stream line that is not JSON: {0}"
+msgstr "Ollama가 JSON이 아닌 스트림 라인을 보냈습니다: {0}"
+
+#: extensions/llm/backends/openai_compat.py:101
+msgid "This LLM backend does not accept documents"
+msgstr "이 LLM 백엔드는 문서를 허용하지 않습니다"
+
+#: extensions/llm/backends/openai_compat.py:103
+msgid "This LLM backend does not accept audio"
+msgstr "이 LLM 백엔드는 오디오를 지원하지 않습니다"
+
+#: extensions/llm/backends/openai_compat.py:231
+msgid "The LLM server at {0} rejected some request fields; adjusted: {1}"
+msgstr "{0}의 LLM 서버가 일부 요청 필드를 거부했습니다. 조정됨: {1}"
+
+#: extensions/llm/backends/openai_compat.py:260
+msgid "The LLM response contains no choices"
+msgstr "LLM 응답에 선택지가 없습니다"
+
+#: extensions/llm/backends/systemone.py:62
+msgid "The audio service needs a question"
+msgstr "음성 서비스에는 질문이 필요합니다"
+
+#: extensions/llm/backends/systemone.py:67
+msgid "The audio service accepts audio only"
+msgstr "오디오 서비스는 오디오만 허용합니다"
+
+#: extensions/llm/backends/systemone.py:70
+msgid "The audio service needs an audio file"
+msgstr "오디오 서비스에 오디오 파일이 필요합니다"
+
+#: extensions/llm/backends/systemone.py:104
+msgid "The audio service sent no probability: {0}"
+msgstr "음성 서비스가 확률을 보내지 않았습니다: {0}"
 
 #: lib/custom_title_bar.py:158
 msgid "Minimize"
@@ -191,371 +365,371 @@ msgstr "목록"
 msgid "Improve"
 msgstr "개선"
 
-#: src/teikr/globals.py:73
+#: src/teikr/globals.py:83
 msgid "Remove word/phrase (only the blacklisted part)"
 msgstr "단어/문구 제거(블랙리스트에 오른 부분만)"
 
-#: src/teikr/globals.py:74
+#: src/teikr/globals.py:84
 msgid "Remove entire tag (if any part matches)"
 msgstr "전체 태그 제거(일치하는 부분이 있는 경우)"
 
-#: src/teikr/globals.py:75
+#: src/teikr/globals.py:85
 msgid "Replace word/phrase (with a random allowed word)"
 msgstr "단어/구문 교체 (허용된 단어 중 무작위로 선택)"
 
-#: src/teikr/globals.py:76
+#: src/teikr/globals.py:86
 msgid "Fail prompt (block generation)"
 msgstr "실패 프롬프트(모든 생성 차단)"
 
-#: src/teikr/globals.py:77
+#: src/teikr/globals.py:87
 msgid "Log only (do not remove, just log)"
 msgstr "로그 전용(삭제하지 않고 기록만)"
 
-#: src/teikr/globals.py:109 src/teikr/globals.py:134
+#: src/teikr/globals.py:119 src/teikr/globals.py:144
 msgid "Disallow"
 msgstr "허용하지 않음"
 
-#: src/teikr/globals.py:110 src/teikr/globals.py:135
+#: src/teikr/globals.py:120 src/teikr/globals.py:145
 msgid "Allow in NSFW"
 msgstr "NSFW 모드에서 허용"
 
-#: src/teikr/globals.py:170
+#: src/teikr/globals.py:180
 msgid "All visual media"
 msgstr "모든 시각적 미디어"
 
-#: src/teikr/globals.py:171
+#: src/teikr/globals.py:181
 msgid "Text to Image"
 msgstr "텍스트 이미지"
 
-#: src/teikr/globals.py:172 src/teikr/globals.py:373
+#: src/teikr/globals.py:182 src/teikr/globals.py:383
 msgid "Image to Image"
 msgstr "이미지에서 이미지로"
 
-#: src/teikr/globals.py:173
+#: src/teikr/globals.py:183
 msgid "Image to Text"
 msgstr "이미지에서 텍스트로"
 
-#: src/teikr/globals.py:174
+#: src/teikr/globals.py:184
 msgid "Image Classification"
 msgstr "이미지 분류"
 
-#: src/teikr/globals.py:175
+#: src/teikr/globals.py:185
 msgid "Zero-shot Image Classification"
 msgstr "제로샷 이미지 분류"
 
-#: src/teikr/globals.py:176
+#: src/teikr/globals.py:186
 msgid "Object Detection"
 msgstr "객체 감지"
 
-#: src/teikr/globals.py:177
+#: src/teikr/globals.py:187
 msgid "Image Segmentation"
 msgstr "이미지 분할"
 
-#: src/teikr/globals.py:178
+#: src/teikr/globals.py:188
 msgid "Depth Estimation"
 msgstr "심도 추정"
 
-#: src/teikr/globals.py:179
+#: src/teikr/globals.py:189
 msgid "Visual Question Answering"
 msgstr "시각적 질문 응답"
 
-#: src/teikr/globals.py:180
+#: src/teikr/globals.py:190
 msgid "Video Classification"
 msgstr "영상 분류"
 
-#: src/teikr/globals.py:181
+#: src/teikr/globals.py:191
 msgid "Text to Video"
 msgstr "텍스트를 비디오로"
 
-#: src/teikr/globals.py:182
+#: src/teikr/globals.py:192
 msgid "Image Feature Extraction"
 msgstr "이미지 특성추출"
 
-#: src/teikr/globals.py:213 src/teikr/ui/models/models_window.py:257
+#: src/teikr/globals.py:223 src/teikr/ui/models/models_window.py:257
 msgid "Downloads"
 msgstr "총 다운로드 수"
 
-#: src/teikr/globals.py:214 src/teikr/ui/models/models_window.py:257
+#: src/teikr/globals.py:224 src/teikr/ui/models/models_window.py:257
 msgid "Likes"
 msgstr "좋아요"
 
-#: src/teikr/globals.py:215
+#: src/teikr/globals.py:225
 msgid "Last Modified"
 msgstr "최근 수정일"
 
-#: src/teikr/globals.py:216
+#: src/teikr/globals.py:226
 msgid "Created At"
 msgstr "생성일"
 
-#: src/teikr/globals.py:217
+#: src/teikr/globals.py:227
 msgid "Trending Score"
 msgstr "트렌드 스코어"
 
-#: src/teikr/globals.py:241
+#: src/teikr/globals.py:251
 msgid "Descending"
 msgstr "하강"
 
-#: src/teikr/globals.py:242
+#: src/teikr/globals.py:252
 msgid "Ascending"
 msgstr "상승"
 
-#: src/teikr/globals.py:367
+#: src/teikr/globals.py:377
 msgid "Simple Image Gen"
 msgstr "이미지 생성 방법"
 
-#: src/teikr/globals.py:368
+#: src/teikr/globals.py:378
 msgid "Simple Image Gen Lora"
 msgstr "LoRA를 활용한 이미지 생성 방법"
 
-#: src/teikr/globals.py:369
+#: src/teikr/globals.py:379
 msgid "Simple Image Gen Tiled Upscale"
 msgstr "타일링된 고해상도 이미지 생성"
 
-#: src/teikr/globals.py:370
+#: src/teikr/globals.py:380
 msgid "Ella"
 msgstr "ELLA"
 
-#: src/teikr/globals.py:371
+#: src/teikr/globals.py:381
 msgid "Instant Lora"
 msgstr "즉시 LoRA"
 
-#: src/teikr/globals.py:372 src/teikr/ui/models/recent_adapters_window.py:283
+#: src/teikr/globals.py:382 src/teikr/ui/models/recent_adapters_window.py:283
 msgid "IP Adapter"
 msgstr "IP 어댑터"
 
-#: src/teikr/globals.py:374
+#: src/teikr/globals.py:384
 msgid "Image Edit"
 msgstr "이미지 편집"
 
-#: src/teikr/globals.py:375 src/teikr/ui/models/recent_adapters_window.py:282
+#: src/teikr/globals.py:385 src/teikr/ui/models/recent_adapters_window.py:282
 msgid "ControlNet"
 msgstr "컨트롤넷"
 
-#: src/teikr/globals.py:376
+#: src/teikr/globals.py:386
 msgid "Inpaint ClipSeg"
 msgstr "인페인팅 ClipSeg"
 
-#: src/teikr/globals.py:377
+#: src/teikr/globals.py:387
 msgid "Animate Diff"
 msgstr "애니메이트 디프"
 
-#: src/teikr/globals.py:378
+#: src/teikr/globals.py:388
 msgid "Renoiser"
 msgstr "레노이저"
 
-#: src/teikr/globals.py:379 src/teikr/globals.py:688
+#: src/teikr/globals.py:389 src/teikr/globals.py:706
 msgid "Turbo"
 msgstr "터보"
 
-#: src/teikr/globals.py:380
+#: src/teikr/globals.py:390
 msgid "Upscale Simple"
 msgstr "이미지 업스케일링 간단히"
 
-#: src/teikr/globals.py:381
+#: src/teikr/globals.py:391
 msgid "Upscale Better"
 msgstr "이미지 품질을 높이기 더 나은 버전"
 
-#: src/teikr/globals.py:382
+#: src/teikr/globals.py:392
 msgid "Redo Prompt"
 msgstr "프롬프트를 다시 입력하세요"
 
-#: src/teikr/globals.py:495 src/teikr/globals.py:556
+#: src/teikr/globals.py:505 src/teikr/globals.py:566
 msgid "Any"
 msgstr "어떤"
 
-#: src/teikr/globals.py:496
+#: src/teikr/globals.py:506
 msgid "Euler"
 msgstr "오일러"
 
-#: src/teikr/globals.py:497
+#: src/teikr/globals.py:507
 msgid "Euler Ancestral"
 msgstr "Euler Ancestral"
 
-#: src/teikr/globals.py:498
+#: src/teikr/globals.py:508
 msgid "DPM 2"
 msgstr "DPM 2"
 
-#: src/teikr/globals.py:499
+#: src/teikr/globals.py:509
 msgid "DPM 2 Ancestral"
 msgstr "DPM 2 Ancestral"
 
-#: src/teikr/globals.py:500
+#: src/teikr/globals.py:510
 msgid "DPM++ SDE"
 msgstr "DPM++ SDE"
 
-#: src/teikr/globals.py:501
+#: src/teikr/globals.py:511
 msgid "DPM++ SDE GPU"
 msgstr "DPM++ SDE GPU"
 
-#: src/teikr/globals.py:502
+#: src/teikr/globals.py:512
 msgid "DPM++ 2M"
 msgstr "DPM++ 2M"
 
-#: src/teikr/globals.py:503
+#: src/teikr/globals.py:513
 msgid "DPM++ 2M SDE"
 msgstr "DPM++ 2M SDE"
 
-#: src/teikr/globals.py:504
+#: src/teikr/globals.py:514
 msgid "DPM++ 2M SDE GPU"
 msgstr "DPM++ 2M SDE GPU"
 
-#: src/teikr/globals.py:505
+#: src/teikr/globals.py:515
 msgid "DPM++ 3M SDE"
 msgstr "DPM++ 3M SDE"
 
-#: src/teikr/globals.py:506
+#: src/teikr/globals.py:516
 msgid "DPM++ 3M SDE GPU"
 msgstr "DPM++ 3M SDE GPU"
 
-#: src/teikr/globals.py:507
+#: src/teikr/globals.py:517
 msgid "DDIM"
 msgstr "DDIM"
 
-#: src/teikr/globals.py:508
+#: src/teikr/globals.py:518
 msgid "DDPM"
 msgstr "DDPM"
 
-#: src/teikr/globals.py:509
+#: src/teikr/globals.py:519
 msgid "LCM"
 msgstr "LCM"
 
-#: src/teikr/globals.py:557
+#: src/teikr/globals.py:567
 msgid "Normal"
 msgstr "정상"
 
-#: src/teikr/globals.py:558
+#: src/teikr/globals.py:568
 msgid "Karras"
 msgstr "Karras"
 
-#: src/teikr/globals.py:559
+#: src/teikr/globals.py:569
 msgid "Simple"
 msgstr "단순한"
 
-#: src/teikr/globals.py:560
+#: src/teikr/globals.py:570
 msgid "Exponential"
 msgstr "지수적"
 
-#: src/teikr/globals.py:561
+#: src/teikr/globals.py:571
 msgid "SGM Uniform"
 msgstr "SGM 유니폼"
 
-#: src/teikr/globals.py:562
+#: src/teikr/globals.py:572
 msgid "DDIM Uniform"
 msgstr "DDIM 유니폼"
 
-#: src/teikr/globals.py:685
+#: src/teikr/globals.py:703
 msgid "SD 1.5"
 msgstr "SD 1.5"
 
-#: src/teikr/globals.py:686
+#: src/teikr/globals.py:704
 msgid "SDXL"
 msgstr "SDXL"
 
-#: src/teikr/globals.py:687
+#: src/teikr/globals.py:705
 msgid "Illustrious"
 msgstr "Illustrious"
 
-#: src/teikr/globals.py:689
+#: src/teikr/globals.py:707
 msgid "Flux"
 msgstr "Flux"
 
-#: src/teikr/globals.py:690
+#: src/teikr/globals.py:708
 msgid "Flux.2 Klein 9B"
 msgstr "Flux.2 Klein 9B"
 
-#: src/teikr/globals.py:691
+#: src/teikr/globals.py:709
 msgid "Flux.2 Klein 4B"
 msgstr "Flux.2 Klein 4B"
 
-#: src/teikr/globals.py:692
+#: src/teikr/globals.py:710
 msgid "Flux.3"
 msgstr "Flux.3"
 
-#: src/teikr/globals.py:693
+#: src/teikr/globals.py:711
 msgid "Krea 2"
 msgstr "Krea 2"
 
-#: src/teikr/globals.py:694
+#: src/teikr/globals.py:712
 msgid "MiniMax H3"
 msgstr "MiniMax H3"
 
-#: src/teikr/globals.py:695
+#: src/teikr/globals.py:713
 msgid "Chroma"
 msgstr "Chroma"
 
-#: src/teikr/globals.py:696
+#: src/teikr/globals.py:714
 msgid "ZImageTurbo"
 msgstr "ZImageTurbo"
 
-#: src/teikr/globals.py:697
+#: src/teikr/globals.py:715
 msgid "Qwen"
 msgstr "Qwen"
 
-#: src/teikr/globals.py:698 src/teikr/ui/models/models_window.py:633
+#: src/teikr/globals.py:716 src/teikr/ui/models/models_window.py:633
 msgid "Unknown"
 msgstr "알 수 없음"
 
-#: src/teikr/globals.py:724
+#: src/teikr/globals.py:742
 msgid "1536"
 msgstr "1536"
 
-#: src/teikr/globals.py:725
+#: src/teikr/globals.py:743
 msgid "1328"
 msgstr "1328"
 
-#: src/teikr/globals.py:726
+#: src/teikr/globals.py:744
 msgid "1024"
 msgstr "1024"
 
-#: src/teikr/globals.py:727
+#: src/teikr/globals.py:745
 msgid "768"
 msgstr "768"
 
-#: src/teikr/globals.py:728
+#: src/teikr/globals.py:746
 msgid "512"
 msgstr "512"
 
-#: src/teikr/globals.py:768
+#: src/teikr/globals.py:786
 msgid "Open Application"
 msgstr "소프트웨어 애플리케이션 열기"
 
-#: src/teikr/globals.py:769
+#: src/teikr/globals.py:787
 msgid "NSFW/NSFL Prompt Modes"
 msgstr "NSFW/NSFL 프롬프트 모드"
 
-#: src/teikr/globals.py:770
+#: src/teikr/globals.py:788
 msgid "Take Prompt Mode (unfiltered image prompts)"
 msgstr "Take Prompt 모드 (필터링되지 않은 이미지 프롬프트)"
 
-#: src/teikr/globals.py:771
+#: src/teikr/globals.py:789
 msgid "Edit Blacklist"
 msgstr "블랙리스트 편집"
 
-#: src/teikr/globals.py:772
+#: src/teikr/globals.py:790
 msgid "Reveal Blacklist Concepts"
 msgstr "블랙리스트 개념 공개"
 
-#: src/teikr/globals.py:773
+#: src/teikr/globals.py:791
 msgid "Edit Schedules"
 msgstr "일정 편집"
 
-#: src/teikr/globals.py:774
+#: src/teikr/globals.py:792
 msgid "Edit Timed Schedules"
 msgstr "시간별 일정 편집"
 
-#: src/teikr/globals.py:775
+#: src/teikr/globals.py:793
 msgid "Edit Expansions"
 msgstr "확장 프로그램 편집"
 
-#: src/teikr/globals.py:776
+#: src/teikr/globals.py:794
 msgid "Edit Presets"
 msgstr "사전 설정 편집"
 
-#: src/teikr/globals.py:777 src/teikr/ui/app_window/sidebar_panel.py:462
+#: src/teikr/globals.py:795 src/teikr/ui/app_window/sidebar_panel.py:462
 msgid "Edit Concepts"
 msgstr "개념 편집"
 
-#: src/teikr/globals.py:778
+#: src/teikr/globals.py:796
 msgid "Access Password Administration"
 msgstr "액세스 비밀번호 관리"
 
@@ -567,6 +741,35 @@ msgstr "[[~...]] 이번 실행에서는 선택 집합이 무작위로 결정됩�
 msgid ""
 "Skipped redo of {0}: no prompt text found to check against the blacklist"
 msgstr "{0}의 재실행이 건너뛰어졌습니다: 블랙리스트와 대조할 프롬프트 텍스트가 발견되지 않았습니다"
+
+#: src/teikr/generators/cloud_api_key.py:48
+msgid "There is no API key for {0}. Enter it in the Config window."
+msgstr "{0}에 대한 API 키가 없습니다. 설정 창에서 입력하세요."
+
+#: src/teikr/generators/cloud_api_key.py:104
+msgid ""
+"The stored API key '{0}' needs OQS, which this version of the application "
+"lacks"
+msgstr "저장된 API 키 '{0}'에는 OQS가 필요하지만 이 버전의 애플리케이션에서는 지원되지 않습니다"
+
+#: src/teikr/generators/cloud_api_key.py:109
+msgid ""
+"The stored API key '{0}' is unreadable; enter it again in the Config window"
+msgstr "저장된 API 키 '{0}'을 읽을 수 없습니다. 설정 창에서 다시 입력하세요"
+
+#: src/teikr/generators/cloud_api_key.py:135
+msgid "Could not update '{0}' in encrypted storage. {1}"
+msgstr "암호화된 저장소에서 '{0}' 항목을 업데이트할 수 없습니다. {1}"
+
+#: src/teikr/generators/cloud_api_key.py:145
+msgid ""
+"API keys are in encrypted storage but could not be removed from config.json "
+"({0}): {1}"
+msgstr "API 키가 암호화된 저장소에 있지만 config.json에서 제거할 수 없습니다({0}): {1}"
+
+#: src/teikr/generators/cloud_api_key.py:163
+msgid "Moved API keys from config.json to encrypted storage: {0}"
+msgstr "API 키를 config.json에서 암호화 저장소로 이동했습니다: {0}"
 
 #: src/teikr/image_to_prompt/providers/captioner_provider.py:61
 msgid ""
@@ -582,7 +785,7 @@ msgid ""
 "dependencies are installed."
 msgstr "BLIP 캡션러 백엔드 초기화에 실패했습니다. 선택적 캡션러 종속성이 설치되어 있는지 확인하십시오."
 
-#: src/teikr/image_to_prompt/providers/llava_transformers.py:136
+#: src/teikr/image_to_prompt/providers/llava_transformers.py:95
 msgid ""
 "VLM backend requires torch + transformers. Install optional deps (e.g. `pip "
 "install -r requirements-optional.txt`). The VLM model class needs "
@@ -591,13 +794,76 @@ msgstr ""
 "VLM 백엔드에는 torch와 transformers가 필요합니다. 선택적 종속성을 설치하세요(예: `pip install -r "
 "requirements-optional.txt`). VLM 모델 클래스는 transformers 4.36 이상이 필요합니다."
 
-#: src/teikr/image_to_prompt/providers/llava_transformers.py:224
+#: src/teikr/image_to_prompt/providers/llava_transformers.py:183
 msgid ""
 "vlm_load_in_4bit is set but bitsandbytes and accelerate are not both "
 "installed. Install them, or turn the setting off to load at full precision."
 msgstr ""
 "vlm_load_in_4bit가 설정되어 있지만 bitsandbytes와 accelerate가 모두 설치되지 않았습니다. 두 패키지를 "
 "설치하거나 설정을 끄고 전체 정밀도로 로드하세요."
+
+#: src/teikr/image_to_prompt/providers/llm_provider.py:38
+msgid ""
+"{0}\n"
+"\n"
+"The model may not be able to read images. The LLM settings have a separate field for an image model."
+msgstr ""
+"{0}\n"
+"\n"
+"모델이 이미지를 읽을 수 없을 수도 있습니다. LLM 설정에는 이미지 모델용 별도 필드가 있습니다."
+
+#: src/teikr/llm/api_key.py:50
+msgid "The stored LLM API key could not be read: {0}"
+msgstr "저장된 LLM API 키를 읽을 수 없습니다: {0}"
+
+#: src/teikr/llm/api_key.py:54
+msgid ""
+"The stored LLM API key needs OQS, which this version of the application "
+"lacks"
+msgstr "저장된 LLM API 키에는 OQS가 필요하지만 이 버전의 애플리케이션에는 없습니다"
+
+#: src/teikr/llm/api_key.py:62
+msgid ""
+"The stored LLM API key is unreadable; enter it again in the LLM settings"
+msgstr "저장된 LLM API 키를 읽을 수 없습니다. LLM 설정에서 다시 입력하세요"
+
+#: src/teikr/llm/api_key.py:104
+msgid "Could not update the stored LLM API key: {0}"
+msgstr "저장된 LLM API 키를 업데이트할 수 없습니다: {0}"
+
+#: src/teikr/llm/request.py:31
+msgid "LLM request ({0}): model {1}, {2:.1f} s, finish reason {3}"
+msgstr "LLM 요청 ({0}): 모델 {1}, {2:.1f}초, 종료 이유 {3}"
+
+#: src/teikr/llm/request.py:43
+msgid "The model declined: {0}"
+msgstr "모델이 거절했습니다: {0}"
+
+#: src/teikr/llm/request.py:46
+msgid ""
+"The model's answer was cut off ({0}). Try again, or raise the limits in the "
+"LLM settings."
+msgstr "모델의 응답이 잘렸습니다({0}). 다시 시도하거나 LLM 설정에서 제한을 늘리세요."
+
+#: src/teikr/llm/request.py:50
+msgid ""
+"The model gave no answer. A model that reasons first may need a longer "
+"timeout or a larger thinking budget."
+msgstr "모델이 답변을 반환하지 않았습니다. 먼저 추론하는 모델은 더 긴 시간 제한이나 더 큰 사고 예산이 필요할 수 있습니다."
+
+#: src/teikr/llm/settings.py:54
+msgid "The LLM configuration is invalid: {0}"
+msgstr "LLM 구성이 잘못되었습니다: {0}"
+
+#: src/teikr/llm/settings.py:131
+msgid "The LLM is switched off in the LLM settings"
+msgstr "LLM 설정에서 LLM이 꺼져 있습니다"
+
+#: src/teikr/llm/settings.py:134
+msgid ""
+"A server on another machine needs a model name; enter one in the LLM "
+"settings"
+msgstr "다른 컴퓨터의 서버에는 모델 이름이 필요합니다. LLM 설정에서 하나를 입력하세요"
 
 #: src/teikr/models/model.py:718
 msgid ""
@@ -735,19 +1001,25 @@ msgstr "Torch CLIP 백엔드를 {0}에서 로드할 수 없습니다: {1}. 유�
 msgid "{0} -> blacklisted"
 msgstr "{0} -> 블랙리스트에 추가됨"
 
-#: src/teikr/prompts/prompter.py:557
+#: src/teikr/prompts/prompt_improver.py:159
+msgid ""
+"Nothing was sent: the blacklist blocks part of the text, and the LLM server "
+"is on another machine."
+msgstr "아무것도 보내지 않았습니다: 블랙리스트가 텍스트의 일부를 차단하고 있으며, LLM 서버가 다른 컴퓨터에 있습니다."
+
+#: src/teikr/prompts/prompter.py:564
 msgid "Blacklist validation failed on extracted image prompt"
 msgstr "추출된 이미지 프롬프트에 대한 블랙리스트 검증에 실패했습니다"
 
-#: src/teikr/prompts/prompter.py:565
+#: src/teikr/prompts/prompter.py:572
 msgid "Replaced blacklisted words in extracted prompt: {0}"
 msgstr "추출된 프롬프트에서 블랙리스트에 등재된 단어를 다음과 같이 대체했습니다: {0}"
 
-#: src/teikr/prompts/prompter.py:567
+#: src/teikr/prompts/prompter.py:574
 msgid "Removed blacklisted tags from extracted prompt: {0}"
 msgstr "추출된 프롬프트에서 블랙리스트에 등재된 태그를 제거했습니다: {0}"
 
-#: src/teikr/prompts/prompter.py:578
+#: src/teikr/prompts/prompter.py:585
 msgid "Extracted prompt too similar to blocked concept \"{0}\" ({1:.0%})"
 msgstr "추출된 프롬프트가 차단된 개념 \"{0}\"와 너무 유사합니다 ({1:.0%})"
 
@@ -875,7 +1147,7 @@ msgstr "경고: Renoiser 워크플로우에서 여러 해상도를 사용하면 
 
 #: src/teikr/runs/run_controller.py:289 src/teikr/runs/run_controller.py:297
 #: src/teikr/runs/run_controller.py:301
-#: src/teikr/ui/app_window/sidebar_panel.py:857
+#: src/teikr/ui/app_window/sidebar_panel.py:861
 msgid "Invalid Prompt Tags"
 msgstr "잘못된 프롬프트 태그"
 
@@ -887,9 +1159,21 @@ msgstr "블랙리스트 검증에 실패했습니다."
 msgid "Blacklist validation failed!"
 msgstr "블랙리스트 유효성 검사에 실패했습니다!"
 
+#: src/teikr/prompts/prompt_improver.py:171
 #: src/teikr/runs/run_controller.py:311
 msgid "Prompt too similar to blocked concept \"{0}\" ({1:.0%})"
 msgstr "이 프롬프트는 차단된 개념 \"{0}\"과 너무 유사합니다 ({1:.0%})"
+
+#: src/teikr/prompts/prompt_improver.py:200
+msgid ""
+"The suggestion lost or repeated variables, weights or other fixed parts of "
+"the prompt, so it was discarded. Try again or use another model."
+msgstr ""
+"제안에서 프롬프트의 변수, 가중치 또는 기타 고정 부분이 누락되거나 반복되어 폐기되었습니다. 다시 시도하거나 다른 모델을 사용하세요."
+
+#: src/teikr/prompts/prompt_improver.py:207
+msgid "The blacklist blocked essential parts of the suggestion. Try again."
+msgstr "블랙리스트로 인해 제안의 필수 부분이 차단되었습니다. 다시 시도해 주십시오."
 
 #: src/teikr/runs/run_controller.py:315
 msgid "Similarity Check Failed"
@@ -1016,274 +1300,286 @@ msgid "{0}s"
 msgstr "{0}초"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:439
-#: src/teikr/ui/config_window.py:33
+#: src/teikr/ui/config_window.py:39
 msgid "Config"
 msgstr "구성"
 
-#: src/teikr/ui/config_window.py:63
+#: src/teikr/ui/config_window.py:67
+msgid "General"
+msgstr "일반"
+
+#: src/teikr/ui/config_window.py:69
+msgid "LLM"
+msgstr "LLM"
+
+#: src/teikr/ui/config_window.py:71
+msgid "Cloud Backends"
+msgstr "클라우드 백엔드"
+
+#: src/teikr/ui/config_window.py:75
 msgid "Backend URLs"
 msgstr "백엔드 URL"
 
-#: src/teikr/ui/config_window.py:65
+#: src/teikr/ui/config_window.py:77
 msgid "ComfyUI URL"
 msgstr "ComfyUI URL"
 
-#: src/teikr/ui/config_window.py:68
+#: src/teikr/ui/config_window.py:80
 msgid "SD WebUI URL"
 msgstr "SD WebUI URL"
 
-#: src/teikr/ui/config_window.py:71
+#: src/teikr/ui/config_window.py:83
 msgid "Forge URL"
 msgstr "Forge URL"
 
-#: src/teikr/ui/config_window.py:74
+#: src/teikr/ui/config_window.py:86
 msgid "SDNext URL"
 msgstr "SDNext URL"
 
-#: src/teikr/ui/config_window.py:77
+#: src/teikr/ui/config_window.py:89
 msgid "SwarmUI URL"
 msgstr "SwarmUI URL"
 
-#: src/teikr/ui/config_window.py:80
+#: src/teikr/ui/config_window.py:92
 msgid "InvokeAI URL"
 msgstr "InvokeAI URL"
 
-#: src/teikr/ui/config_window.py:83
+#: src/teikr/ui/config_window.py:95
 msgid "Fooocus URL"
 msgstr "Fooocus URL"
 
-#: src/teikr/ui/config_window.py:100
+#: src/teikr/ui/config_window.py:112
 msgid "Save Paths"
 msgstr "저장 경로"
 
-#: src/teikr/ui/config_window.py:102
+#: src/teikr/ui/config_window.py:114
 msgid "SD WebUI Save Path"
 msgstr "SD WebUI 저장 경로"
 
-#: src/teikr/ui/config_window.py:105
+#: src/teikr/ui/config_window.py:117
 msgid "Forge Save Path"
 msgstr "Forge 저장 경로"
 
-#: src/teikr/ui/config_window.py:108
+#: src/teikr/ui/config_window.py:120
 msgid "SDNext Save Path"
 msgstr "SDNext 저장 경로"
 
-#: src/teikr/ui/config_window.py:111
+#: src/teikr/ui/config_window.py:123
 msgid "SwarmUI Save Path"
 msgstr "SwarmUI 저장 경로"
 
-#: src/teikr/ui/config_window.py:114
+#: src/teikr/ui/config_window.py:126
 msgid "InvokeAI Save Path"
 msgstr "InvokeAI저장 경로"
 
-#: src/teikr/ui/config_window.py:117
+#: src/teikr/ui/config_window.py:129
 msgid "Fooocus Save Path"
 msgstr "Fooocus저장 경로"
 
-#: src/teikr/ui/config_window.py:121
+#: src/teikr/ui/config_window.py:133
 msgid "Directories"
 msgstr "디렉터리"
 
-#: src/teikr/ui/config_window.py:123
+#: src/teikr/ui/config_window.py:135
 msgid "Models Directory"
 msgstr "모델 디렉토리"
 
-#: src/teikr/ui/config_window.py:126
+#: src/teikr/ui/config_window.py:138
 msgid "Image Output Directory"
 msgstr "이미지 출력 디렉터리"
 
-#: src/teikr/ui/config_window.py:129
+#: src/teikr/ui/config_window.py:141
 msgid "Image Temps Directory"
 msgstr "이미지 임시 디렉터리"
 
-#: src/teikr/ui/config_window.py:132
+#: src/teikr/ui/config_window.py:144
 msgid "IPAdapter Directory"
 msgstr "IPAdapter 디렉터리"
 
-#: src/teikr/ui/config_window.py:135
+#: src/teikr/ui/config_window.py:147
 msgid "ComfyUI Location"
 msgstr "ComfyUI 위치"
 
-#: src/teikr/ui/config_window.py:138
+#: src/teikr/ui/config_window.py:150
 msgid "SD WebUI Location"
 msgstr "SD WebUI 위치"
 
-#: src/teikr/ui/config_window.py:141
+#: src/teikr/ui/config_window.py:153
 msgid "SD Prompt Reader Location"
 msgstr "SD Prompt Reader 위치"
 
-#: src/teikr/ui/config_window.py:144
+#: src/teikr/ui/config_window.py:156
 msgid "Image Searcher Directory 2"
 msgstr "이미지 검색기 디렉토리 2"
 
-#: src/teikr/ui/config_window.py:148
+#: src/teikr/ui/config_window.py:160
 msgid "Start Commands"
 msgstr "시작 명령"
 
-#: src/teikr/ui/config_window.py:150
+#: src/teikr/ui/config_window.py:162
 msgid ""
 "Blank leaves that software unstarted. The command runs in its location "
 "folder."
 msgstr "빈 페이지가 소프트웨어 시작을 방해합니다. 명령은 해당 위치 폴더에서 실행됩니다."
 
-#: src/teikr/ui/config_window.py:159
+#: src/teikr/ui/config_window.py:171
 msgid "ComfyUI Start Command"
 msgstr "ComfyUI 시작 명령"
 
-#: src/teikr/ui/config_window.py:160
+#: src/teikr/ui/config_window.py:172
 msgid "SD WebUI Start Command"
 msgstr "SD WebUI 시작 명령"
 
-#: src/teikr/ui/config_window.py:161
+#: src/teikr/ui/config_window.py:173
 msgid "Forge Start Command"
 msgstr "Forge 시작 명령"
 
-#: src/teikr/ui/config_window.py:162
+#: src/teikr/ui/config_window.py:174
 msgid "SDNext Start Command"
 msgstr "SDNext 시작 명령"
 
-#: src/teikr/ui/config_window.py:163
+#: src/teikr/ui/config_window.py:175
 msgid "SwarmUI Start Command"
 msgstr "SwarmUI 시작 명령"
 
-#: src/teikr/ui/config_window.py:164
+#: src/teikr/ui/config_window.py:176
 msgid "InvokeAI Start Command"
 msgstr "InvokeAI 시작 명령"
 
-#: src/teikr/ui/config_window.py:165
+#: src/teikr/ui/config_window.py:177
 msgid "Fooocus Start Command"
 msgstr "Fooocus 시작 명령"
 
-#: src/teikr/ui/config_window.py:176
+#: src/teikr/ui/config_window.py:188
 msgid "UI"
 msgstr "UI"
 
-#: src/teikr/ui/config_window.py:178
+#: src/teikr/ui/config_window.py:190
 msgid "Foreground Color"
 msgstr "전경색"
 
-#: src/teikr/ui/config_window.py:181
+#: src/teikr/ui/config_window.py:193
 msgid "Background Color"
 msgstr "배경색"
 
-#: src/teikr/ui/config_window.py:184
+#: src/teikr/ui/config_window.py:196
 msgid "UI Scale Factor"
 msgstr "UI 배율"
 
-#: src/teikr/ui/config_window.py:187
+#: src/teikr/ui/config_window.py:199
 msgid "Locale"
 msgstr "지역 설정"
 
-#: src/teikr/ui/config_window.py:191
+#: src/teikr/ui/config_window.py:203
 msgid "Behavior"
 msgstr "행동"
 
-#: src/teikr/ui/config_window.py:193
+#: src/teikr/ui/config_window.py:205
 msgid "Blacklist Prevents Execution"
 msgstr "블랙리스트로 인해 실행이 차단됨"
 
-#: src/teikr/ui/config_window.py:196
+#: src/teikr/ui/config_window.py:208
 msgid "Purge Blacklisted Prompts from History"
 msgstr "기록에서 블랙리스트에 오른 프롬프트 삭제"
 
-#: src/teikr/ui/config_window.py:199
+#: src/teikr/ui/config_window.py:211
 msgid "Save Last Prompt"
 msgstr "마지막 입력 내용 저장"
 
-#: src/teikr/ui/config_window.py:202
+#: src/teikr/ui/config_window.py:214
 msgid "Delay After Single Run"
 msgstr "단일 실행 후 지연"
 
-#: src/teikr/ui/config_window.py:205
+#: src/teikr/ui/config_window.py:217
 msgid "Force Delay"
 msgstr "지연 강제"
 
-#: src/teikr/ui/config_window.py:208
+#: src/teikr/ui/config_window.py:220
 msgid "Debug Mode"
 msgstr "디버그 모드"
 
-#: src/teikr/ui/config_window.py:211
+#: src/teikr/ui/config_window.py:223
 msgid "Encrypt Log File"
 msgstr "로그 파일 암호화"
 
-#: src/teikr/ui/config_window.py:214
+#: src/teikr/ui/config_window.py:226
 msgid "Print Settings on Start"
 msgstr "시작 시 인쇄 설정"
 
-#: src/teikr/ui/config_window.py:217
+#: src/teikr/ui/config_window.py:229
 msgid "Max Executor Threads"
 msgstr "최대 실행자 스레드 수"
 
-#: src/teikr/ui/config_window.py:220
+#: src/teikr/ui/config_window.py:232
 msgid "Pause Queue After Failures in a Row (0 = never)"
 msgstr "연속 실패 후 대기열 일시 중지 (0 = 사용 안 함)"
 
-#: src/teikr/ui/config_window.py:225
+#: src/teikr/ui/config_window.py:237
 msgid "Server"
 msgstr "서버"
 
-#: src/teikr/ui/config_window.py:227
+#: src/teikr/ui/config_window.py:239
 msgid "Server Host"
 msgstr "서버 호스트"
 
-#: src/teikr/ui/config_window.py:230
+#: src/teikr/ui/config_window.py:242
 msgid "Server Port"
 msgstr "서버 포트"
 
-#: src/teikr/ui/config_window.py:233
+#: src/teikr/ui/config_window.py:245
 msgid "Server Password"
 msgstr "서버 비밀번호"
 
-#: src/teikr/ui/config_window.py:237
+#: src/teikr/ui/config_window.py:249
 msgid "Dictionary Override"
 msgstr "사전 재정의"
 
-#: src/teikr/ui/config_window.py:239
+#: src/teikr/ui/config_window.py:251
 msgid "Override Dictionary Path"
 msgstr "사전 경로 재정의"
 
-#: src/teikr/ui/config_window.py:242
+#: src/teikr/ui/config_window.py:254
 msgid "Append to Default Dictionary"
 msgstr "기본 사전에 추가하기"
 
-#: src/teikr/ui/config_window.py:245
+#: src/teikr/ui/config_window.py:257
 msgid "Use Urban Dictionary Corpus in NSFW Modes"
 msgstr "NSFW 모드에서 Urban Dictionary 코퍼스를 사용"
 
-#: src/teikr/ui/config_window.py:249
+#: src/teikr/ui/config_window.py:261
 #: src/teikr/ui/prompts/blacklist_window.py:184
 msgid "Similarity Check"
 msgstr "유사도 확인"
 
-#: src/teikr/ui/config_window.py:251
+#: src/teikr/ui/config_window.py:263
 msgid "CLIP Model Path"
 msgstr "CLIP 모델 경로"
 
-#: src/teikr/ui/config_window.py:256
+#: src/teikr/ui/config_window.py:268
 msgid "Reference Image Similarity"
 msgstr "참조 이미지 유사도"
 
-#: src/teikr/ui/config_window.py:258
+#: src/teikr/ui/config_window.py:270
 msgid "Image-Text Model (Hugging Face ID, Folder or .pt File)"
 msgstr "이미지-텍스트 모델 (Hugging Face ID, 폴더 또는 .pt 파일)"
 
-#: src/teikr/ui/config_window.py:262
+#: src/teikr/ui/config_window.py:274
 msgid "Option Template ({0} is the Option)"
 msgstr "옵션 템플릿 ({0}은 옵션입니다)"
 
-#: src/teikr/ui/config_window.py:266
+#: src/teikr/ui/config_window.py:278
 msgid "Device (cpu, cuda or auto)"
 msgstr "장치 (CPU, CUDA 또는 자동)"
 
-#: src/teikr/ui/config_window.py:285
+#: src/teikr/ui/config_window.py:297
 msgid "Save Config"
 msgstr "설정 저장"
 
-#: src/teikr/ui/config_window.py:407
+#: src/teikr/ui/config_window.py:432
 msgid "Save Failed"
 msgstr "저장 실패"
 
-#: src/teikr/ui/config_window.py:408
+#: src/teikr/ui/config_window.py:433
 msgid ""
 "Could not write config file:\n"
 "\n"
@@ -1291,11 +1587,12 @@ msgstr ""
 "구성 파일을 작성할 수 없습니다:\n"
 "\n"
 
-#: src/teikr/ui/config_window.py:388 src/teikr/ui/config_window.py:415
+#: src/teikr/ui/config_window.py:403 src/teikr/ui/config_window.py:416
+#: src/teikr/ui/config_window.py:440
 msgid "Config Validation Error"
 msgstr "구성 유효성 검사 오류"
 
-#: src/teikr/ui/config_window.py:416
+#: src/teikr/ui/config_window.py:441
 msgid ""
 "Fix these fields before saving:\n"
 "\n"
@@ -1303,11 +1600,17 @@ msgstr ""
 "저장하기 전에 다음 필드를 수정해 주세요:\n"
 "\n"
 
-#: src/teikr/ui/config_window.py:431
+#: src/teikr/ui/config_window.py:463 src/teikr/ui/config_window.py:470
 msgid "Config Saved"
 msgstr "설정이 저장되었습니다"
 
-#: src/teikr/ui/config_window.py:432
+#: src/teikr/ui/config_window.py:464
+msgid ""
+"The settings were saved, but a stored API key could not be changed. See the "
+"log for details."
+msgstr "설정이 저장되었지만 저장된 API 키를 변경할 수 없습니다. 자세한 내용은 로그를 확인하십시오."
+
+#: src/teikr/ui/config_window.py:471
 msgid ""
 "Settings saved successfully.\n"
 "\n"
@@ -1549,12 +1852,12 @@ msgid "Prompt Config"
 msgstr "프롬프트 컨피그"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:419
-#: src/teikr/ui/prompts/prompt_generator_window.py:54
+#: src/teikr/ui/prompts/prompt_generator_window.py:63
 msgid "Prompt Generator"
 msgstr "프롬프트 제너레이터"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:430
-#: src/teikr/ui/prompts/image_to_prompt_window.py:56
+#: src/teikr/ui/prompts/image_to_prompt_window.py:67
 msgid "Image to Prompt"
 msgstr "이미지에서 프롬프트로"
 
@@ -1633,11 +1936,15 @@ msgid ""
 " from the prompt"
 msgstr "실행별 정규식 필터: 이 패턴과 일치하는 생성된 모든 개념이 프롬프트에서 제거됩니다"
 
-#: src/teikr/ui/app_window/sidebar_panel.py:756
+#: src/teikr/ui/app_window/sidebar_panel.py:580
+msgid "Preset carried an unrecognised prompt mode: {0}"
+msgstr "사전 설정에 인식할 수 없는 프롬프트 모드가 있습니다: {0}"
+
+#: src/teikr/ui/app_window/sidebar_panel.py:760
 msgid "Password Cancelled"
 msgstr "비밀번호 취소"
 
-#: src/teikr/ui/app_window/sidebar_panel.py:757
+#: src/teikr/ui/app_window/sidebar_panel.py:761
 msgid "Password cancelled or incorrect, revert to previous mode"
 msgstr "비밀번호가 취소되었거나 잘못된 경우 이전 모드로 되돌리기"
 
@@ -1666,7 +1973,7 @@ msgid "Expansions Window Error"
 msgstr "확장창 오류"
 
 #: src/teikr/ui/app_window/window_launcher.py:123
-#: tests/ui/test_window_launcher.py:219
+#: tests/ui/test_window_launcher.py:221
 msgid "Prompt Config Window Error"
 msgstr "프롬프트 설정 창 오류"
 
@@ -1683,39 +1990,40 @@ msgid "Image to Prompt Window Error"
 msgstr "이미지에서 프롬프트 창 오류"
 
 #: src/teikr/ui/app_window/window_launcher.py:153
+#: src/teikr/ui/app_window/window_launcher.py:160
 msgid "Config Window Error"
 msgstr "설정 창 오류"
 
-#: src/teikr/ui/app_window/window_launcher.py:162
+#: src/teikr/ui/app_window/window_launcher.py:169
 msgid "Models Window Error"
 msgstr "모델 창 오류"
 
-#: src/teikr/ui/app_window/window_launcher.py:168
+#: src/teikr/ui/app_window/window_launcher.py:175
 msgid "Model Presets Window Error"
 msgstr "모델 사전 설정 창 오류"
 
-#: src/teikr/ui/app_window/window_launcher.py:174
+#: src/teikr/ui/app_window/window_launcher.py:181
 msgid "LoRA Models Window Error"
 msgstr "LoRA 모델 창 오류"
 
-#: src/teikr/ui/app_window/window_launcher.py:180
+#: src/teikr/ui/app_window/window_launcher.py:187
 msgid "ControlNet Adapters Window Error"
 msgstr "ControlNet 어댑터 창 오류"
 
-#: src/teikr/ui/app_window/window_launcher.py:186
+#: src/teikr/ui/app_window/window_launcher.py:193
 msgid "IPAdapter Adapters Window Error"
 msgstr "IPAdapter 어댑터 창 오류"
 
-#: src/teikr/ui/app_window/window_launcher.py:192
+#: src/teikr/ui/app_window/window_launcher.py:199
 msgid "Source Prompt Adapters Window Error"
 msgstr "소스 프롬프트 어댑터 창 오류"
 
-#: src/teikr/ui/app_window/window_launcher.py:201
+#: src/teikr/ui/app_window/window_launcher.py:208
 msgid "Runs Window Error"
 msgstr "런즈 창 오류"
 
-#: src/teikr/ui/app_window/window_launcher.py:218
-#: tests/ui/test_window_launcher.py:236
+#: src/teikr/ui/app_window/window_launcher.py:225
+#: tests/ui/test_window_launcher.py:238
 msgid "Password Admin Window Error"
 msgstr "비밀번호 관리자 창 오류"
 
@@ -2005,6 +2313,22 @@ msgid ""
 msgstr ""
 "비밀번호는 양자 안전(OQS) 암호화로 저장되지만 이 빌드에는 포함되지 않아 보호된 작업을 사용할 수 없습니다. OQS 지원 빌드를 "
 "사용하세요."
+
+#: src/teikr/ui/llm/llm_settings_tab.py:56
+msgid "Ollama"
+msgstr "Ollama"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:57
+msgid "OpenAI-compatible (Basalt, llama.cpp, LM Studio, vLLM)"
+msgstr "OpenAI 호환 (Basalt, llama.cpp, LM Studio, vLLM)"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:58
+msgid "Anthropic (Claude, paid)"
+msgstr "Anthropic(Claude, 유료)"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:109
+msgid "Use an LLM"
+msgstr "LLM 사용"
 
 #: src/teikr/ui/models/model_presets_window.py:83
 msgid "New Model Preset"
@@ -4010,92 +4334,106 @@ msgstr "태그 추가"
 msgid "Enter tag text:"
 msgstr "태그 텍스트 입력:"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:81
+#: src/teikr/ui/prompts/image_to_prompt_window.py:93
 msgid ""
 "Generate prompt text from an image using selectable backends. This does not "
 "start image generation."
 msgstr "선택 가능한 백엔드를 사용하여 이미지에서 프롬프트 텍스트를 생성합니다. 이 작업은 이미지 생성을 시작하지 않습니다."
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:90
+#: src/teikr/ui/prompts/image_to_prompt_window.py:102
 msgid "Image"
 msgstr "이미지"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:93
+#: src/teikr/ui/prompts/image_to_prompt_window.py:105
 msgid "Browse"
 msgstr "참조하다"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:100
+#: src/teikr/ui/llm/llm_settings_tab.py:115
+#: src/teikr/ui/prompts/image_to_prompt_window.py:112
 msgid "Backend"
 msgstr "백엔드"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:102
+#: src/teikr/ui/llm/llm_settings_tab.py:118
+msgid "Server URL (blank = default)"
+msgstr "서버 URL (비워 두면 기본값)"
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:114
 msgid "Captioner (BLIP)"
 msgstr "자막 제작자 (BLIP)"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:103
+#: src/teikr/ui/prompts/image_to_prompt_window.py:115
 msgid "Fast Tagger"
 msgstr "고정 태그"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:104
+#: src/teikr/ui/prompts/image_to_prompt_window.py:116
 msgid "VLM"
 msgstr "VLM"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:109
+#: src/teikr/ui/prompts/image_to_prompt_window.py:117
+msgid "LLM (server)"
+msgstr "LLM (서버)"
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:122
 msgid "Include Negative Prompt"
 msgstr "부정적인 프롬프트 포함"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:121
+#: src/teikr/ui/prompts/image_to_prompt_window.py:134
 msgid "VLM Model"
 msgstr "VLM 모델"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:126
+#: src/teikr/ui/prompts/image_to_prompt_window.py:139
 msgid "Unload Model"
 msgstr "모델 언로드"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:128
+#: src/teikr/ui/prompts/image_to_prompt_window.py:141
 msgid ""
 "Free the VLM's video memory for image generation. It reloads on next use."
 msgstr "이미지 생성을 위해 VLM의 비디오 메모리를 확보합니다. 다음 사용 시 다시 로드됩니다."
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:136
+#: src/teikr/ui/prompts/image_to_prompt_window.py:153
 msgid "Prompt Hint (optional)"
 msgstr "프롬프트 힌트 (선택 사항)"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:143
+#: src/teikr/ui/prompts/image_to_prompt_window.py:160
 msgid "Generate Prompt from Image"
 msgstr "이미지에서 프롬프트 생성"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:147
-#: src/teikr/ui/prompts/prompt_generator_window.py:90
+#: src/teikr/ui/prompts/image_to_prompt_window.py:163
+#: src/teikr/ui/prompts/prompt_generator_window.py:133
+msgid "Stop"
+msgstr "정지"
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:167
+#: src/teikr/ui/prompts/prompt_generator_window.py:105
 msgid "Copy Positive"
 msgstr "긍정적인 복사"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:151
-#: src/teikr/ui/prompts/prompt_generator_window.py:94
+#: src/teikr/ui/prompts/image_to_prompt_window.py:171
+#: src/teikr/ui/prompts/prompt_generator_window.py:109
 msgid "Copy Negative"
 msgstr "부모 필름"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:155
+#: src/teikr/ui/prompts/image_to_prompt_window.py:175
 msgid "Apply Positive to Main UI"
 msgstr "메인 UI에 긍정적 적용"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:163
+#: src/teikr/ui/prompts/image_to_prompt_window.py:186
 msgid "Positive Prompt"
 msgstr "긍정적인 프롬프트"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:168
+#: src/teikr/ui/prompts/image_to_prompt_window.py:191
 msgid "Negative Prompt"
 msgstr "부정적인 프롬프트"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:173
+#: src/teikr/ui/prompts/image_to_prompt_window.py:196
 msgid "No output yet."
 msgstr "아직 출력이 없습니다."
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:195
+#: src/teikr/ui/prompts/image_to_prompt_window.py:221
 msgid "Select Image"
 msgstr "이미지 선택"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:197
+#: src/teikr/ui/prompts/image_to_prompt_window.py:223
 msgid ""
 "Images (*.png *.jpg *.jpeg *.webp *.bmp *.avif *.heic *.heif *.jxl);;All "
 "files (*.*)"
@@ -4103,65 +4441,98 @@ msgstr ""
 "이미지 (*.png *.jpg *.jpeg *.webp *.bmp *.avif *.heic *.heif *.jxl);;모든 파일 "
 "(*.*)"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:228
+#: src/teikr/ui/prompts/image_to_prompt_window.py:254
+#: src/teikr/ui/prompts/image_to_prompt_window.py:435
+#: src/teikr/ui/prompts/prompt_generator_window.py:244
+msgid "The LLM is switched off. Switch it on in the LLM settings."
+msgstr "LLM이 꺼져 있습니다. LLM 설정에서 켜세요."
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:259
+msgid "LLM unavailable: {0}"
+msgstr "LLM을 사용할 수 없습니다: {0}"
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:261
+msgid "Server: {0} · Model: {1}"
+msgstr "서버: {0} · 모델: {1}"
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:262
+msgid "server default"
+msgstr "서버 기본값"
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:264
+msgid ""
+"The image is sent to this server on another machine, without its metadata."
+msgstr "이미지는 메타데이터 없이 다른 컴퓨터의 이 서버로 보내집니다."
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:287
 msgid "VLM model unloaded."
 msgstr "VLM 모델이 언로드되었습니다."
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:310
+#: src/teikr/ui/prompts/image_to_prompt_window.py:369
 msgid "Select an image first."
 msgstr "먼저 이미지를 선택해 주세요."
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:329
+#: src/teikr/ui/prompts/image_to_prompt_window.py:396
 msgid "updated"
 msgstr "업데이트됨"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:329
+#: src/teikr/ui/prompts/image_to_prompt_window.py:396
 msgid "unchanged"
 msgstr "변경되지 않다"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:333
+#: src/teikr/ui/prompts/image_to_prompt_window.py:400
 msgid "Generated ({0}: {1}) using backend: {2} [{3}]"
 msgstr "백엔드: {2} [{3}]을 사용하여 ({0}: {1}) 생성됨"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:348
+#: src/teikr/ui/prompts/image_to_prompt_window.py:415
 msgid "Fast tagger returned no tags; try a lower threshold."
 msgstr "빠른 태그 지정 도구가 태그를 하나도 반환하지 않았습니다. 임계값을 낮춰 보세요."
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:352
+#: src/teikr/ui/prompts/image_to_prompt_window.py:421
 msgid "Backend Not Configured"
 msgstr "백엔드가 구성되지 않았습니다"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:360
+#: src/teikr/ui/prompts/image_to_prompt_window.py:421
 msgid "Image to Prompt Error"
 msgstr "이미지를 프롬프트로 변환하는 과정에서 오류가 발생했습니다"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:374
+#: src/teikr/ui/prompts/image_to_prompt_window.py:450
+#: src/teikr/ui/prompts/prompt_generator_window.py:256
+msgid "Waiting for the model…"
+msgstr "모델을 기다리는 중…"
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:467
+#: src/teikr/ui/prompts/prompt_generator_window.py:303
+msgid "Stopped."
+msgstr "정지되었습니다."
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:477
 msgid "Failed using backend: {0} [{1}]"
 msgstr "백엔드 사용 실패: {0} [{1}]"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:394
+#: src/teikr/ui/prompts/image_to_prompt_window.py:497
 msgid "Generating with backend: {0}…"
 msgstr "백엔드에서 생성 중: {0}…"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:416
+#: src/teikr/ui/prompts/image_to_prompt_window.py:519
 msgid "Image to prompt generation did not complete."
 msgstr "이미지에서 프롬프트로 변환이 완료되지 않았습니다."
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:424
+#: src/teikr/ui/prompts/image_to_prompt_window.py:527
 msgid "Nothing to copy."
 msgstr "복사할 내용이 없습니다."
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:429
-#: src/teikr/ui/prompts/prompt_generator_window.py:178
-#: tests/ui/test_prompt_generator_window.py:92
+#: src/teikr/ui/prompts/image_to_prompt_window.py:532
+#: src/teikr/ui/prompts/prompt_generator_window.py:317
+#: tests/ui/test_prompt_generator_window.py:110
 msgid "Copied to clipboard"
 msgstr "클립보드에 복사되었습니다"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:434
+#: src/teikr/ui/prompts/image_to_prompt_window.py:537
 msgid "No positive prompt to apply."
 msgstr "적용할 긍정적 프롬프트가 없습니다."
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:437
+#: src/teikr/ui/prompts/image_to_prompt_window.py:540
 msgid "Applied positive prompt to main UI"
 msgstr "긍정적인 안내문구를 주요 UI에 적용했습니다"
 
@@ -4381,7 +4752,7 @@ msgstr "높음"
 msgid "{percent}%"
 msgstr "{percent}%"
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:77
+#: src/teikr/ui/prompts/prompt_generator_window.py:92
 msgid ""
 "Generate one prompt at a time using current UI settings. This does not run "
 "image generation and does not modify prompt history unless you click \"Save "
@@ -4390,47 +4761,94 @@ msgstr ""
 "현재 UI 설정을 사용하여 한 번에 하나의 프롬프트를 생성합니다. “프롬프트 기록에 저장”을 클릭하지 않는 한, 이미지 생성이 실행되지 "
 "않으며 프롬프트 기록도 수정되지 않습니다."
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:86
+#: src/teikr/ui/prompts/prompt_generator_window.py:101
 msgid "Generate One Prompt"
 msgstr "하나의 프롬프트 생성"
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:98
+#: src/teikr/ui/prompts/prompt_generator_window.py:113
 msgid "Save to Prompt History"
 msgstr "프롬프트 기록에 저장"
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:105
+#: src/teikr/ui/prompts/prompt_generator_window.py:124
+msgid "Improve with LLM"
+msgstr "LLM으로 개선"
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:126
+msgid ""
+"Suggest a better positive prompt. Nothing changes until you apply the "
+"suggestion."
+msgstr "더 나은 긍정적 프롬프트를 제안합니다. 제안 사항을 적용하기 전까지는 변경되지 않습니다."
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:131
+msgid "What to change (optional), e.g. more mood, fewer details"
+msgstr "변경할 내용 (선택), 예: 분위기 더 살리기, 세부 정보 줄이기"
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:140
 msgid "Generated Positive Prompt"
 msgstr "생성된 긍정적인 프롬프트"
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:110
+#: src/teikr/ui/prompts/prompt_generator_window.py:149
+msgid "Suggestion"
+msgstr "제안"
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:154
+msgid "Apply Suggestion"
+msgstr "제안 적용"
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:157
+msgid "Discard"
+msgstr "폐기"
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:166
 msgid "Generated Negative Prompt"
 msgstr "생성된 부정적 프롬프트"
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:115
+#: src/teikr/ui/prompts/prompt_generator_window.py:171
 msgid "No prompt generated yet."
 msgstr "아직 프롬프트가 생성되지 않았습니다."
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:167
+#: src/teikr/ui/prompts/prompt_generator_window.py:230
 msgid "Generated a new prompt."
 msgstr "새로운 프롬프트를 생성했어요."
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:169
+#: src/teikr/ui/prompts/prompt_generator_window.py:232
 msgid "Prompt Generation Error"
 msgstr "프롬프트 제너레이션 에러"
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:173
+#: src/teikr/ui/prompts/prompt_generator_window.py:312
 msgid "Nothing to copy. Generate a prompt first."
 msgstr "복사할 내용이 없습니다. 먼저 프롬프트를 생성해 주세요."
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:182
+#: src/teikr/ui/prompts/prompt_generator_window.py:241
+#: src/teikr/ui/prompts/prompt_generator_window.py:321
 msgid "Generate a prompt first."
 msgstr "먼저 프롬프트를 생성하세요."
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:190
+#: src/teikr/ui/prompts/prompt_generator_window.py:275
+msgid "No suggestion."
+msgstr "제안 없음."
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:276
+msgid "LLM Error"
+msgstr "LLM 오류"
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:279
+msgid "The suggestion is ready. Apply or discard it, or ask again."
+msgstr "제안 사항이 준비되었습니다. 적용하거나 폐기하거나, 다시 요청하세요."
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:293
+msgid "Applied the suggestion."
+msgstr "제안을 적용했습니다."
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:297
+msgid "Discarded the suggestion."
+msgstr "제안을 폐기했습니다."
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:329
 msgid "Nothing to save."
 msgstr "저장할 것이 없습니다."
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:193
+#: src/teikr/ui/prompts/prompt_generator_window.py:332
 msgid "Saved generated prompt to prompt history"
 msgstr "저장된 생성 프롬프트를 프롬프트 역사에 저장되었습니다"
 
@@ -4450,10 +4868,168 @@ msgstr "저장된 실행"
 msgid "Status: Idle"
 msgstr "상태: 유휴"
 
+#: src/teikr/ui/llm/llm_settings_tab.py:122
 #: src/teikr/ui/runs/runs_window.py:157 src/teikr/ui/runs/runs_window.py:166
 #: src/teikr/ui/runs/runs_window.py:442
 msgid "Model"
 msgstr "모델"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:126
+msgid "blank = the model above"
+msgstr "비워 두면 위의 모델"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:127
+msgid "Has to be a model that can read images."
+msgstr "이미지를 읽을 수 있는 모델이어야 합니다."
+
+#: src/teikr/ui/llm/llm_settings_tab.py:128
+msgid "Model for images"
+msgstr "이미지용 모델"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:132
+msgid "API key"
+msgstr "API 키"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:138
+msgid " s"
+msgstr " 초"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:139
+msgid "Models that reason before answering get at least 300 seconds."
+msgstr "답변 전에 추론하는 모델에는 최소 300초가 주어집니다."
+
+#: src/teikr/ui/llm/llm_settings_tab.py:140
+msgid "Timeout"
+msgstr "제한 시간"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:145
+msgid "Model default"
+msgstr "모델 기본값"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:146
+msgid "Context size in tokens. Raise it if responses are cut off."
+msgstr "토큰 단위의 컨텍스트 크기입니다. 응답이 잘리면 값을 늘리세요."
+
+#: src/teikr/ui/llm/llm_settings_tab.py:147
+msgid "Context size (Ollama)"
+msgstr "컨텍스트 크기 (Ollama)"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:150
+msgid "e.g. 10m, or -1 to keep the model loaded"
+msgstr "예: 10m, 또는 -1(모델을 불러온 상태로 유지)"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:152
+msgid ""
+"0 frees the video memory for image generation after every request; the model"
+" is then loaded again for each one."
+msgstr "0 은 이미지 생성용 비디오 메모리를 모든 요청 후에 해제합니다. 그런 다음 각 요청 시 모델이 다시 로드됩니다."
+
+#: src/teikr/ui/llm/llm_settings_tab.py:155
+msgid "Keep model loaded (Ollama)"
+msgstr "모델을 불러온 상태로 유지 (Ollama)"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:159
+msgid "No limit"
+msgstr "무제한"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:160
+msgid "Applies to servers on other machines only."
+msgstr "다른 컴퓨터의 서버에만 적용됩니다."
+
+#: src/teikr/ui/llm/llm_settings_tab.py:161
+msgid "Requests per day"
+msgstr "일일 요청 수"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:165
+msgid ""
+"This server is on another machine: prompt texts and images are sent there."
+msgstr "이 서버는 다른 컴퓨터에 있으며 프롬프트 텍스트와 이미지가 그곳으로 보내집니다."
+
+#: src/teikr/ui/llm/llm_settings_tab.py:170
+msgid "Test Connection"
+msgstr "연결 테스트"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:176
+msgid "Restore LLM Defaults"
+msgstr "LLM 기본값 복원"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:244
+msgid "required for this server"
+msgstr "이 서버에 필요"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:246
+msgid "blank = first model the server lists"
+msgstr "비워 두면 서버가 나열하는 첫 번째 모델"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:252
+msgid "stored for this server; blank keeps it"
+msgstr "이 서버용으로 저장됨. 비워 두면 유지됩니다"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:254
+msgid "none stored for this server"
+msgstr "이 서버용으로 저장된 키가 없습니다"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:273
+msgid "Testing {0}..."
+msgstr "{0} 테스트 중..."
+
+#: src/teikr/ui/llm/llm_settings_tab.py:290
+msgid "Test failed: {0}"
+msgstr "테스트 실패: {0}"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:296
+#: tests/ui/test_llm_settings_tab.py:219
+msgid "Not reachable: {0}"
+msgstr "도달할 수 없음: {0}"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:298
+msgid "Reachable."
+msgstr "연결할 수 있습니다."
+
+#: src/teikr/ui/llm/llm_settings_tab.py:298
+msgid "Reachable, but not ready: {0}"
+msgstr "연결할 수 있지만 준비되지 않았습니다: {0}"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:301
+msgid "Could not list models: {0}"
+msgstr "모델을 나열할 수 없습니다: {0}"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:303
+msgid "The server lists no models."
+msgstr "서버 목록에 모델이 없습니다."
+
+#: src/teikr/ui/llm/llm_settings_tab.py:310
+msgid "Models: {0}"
+msgstr "모델: {0}"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:313
+#: tests/ui/test_llm_settings_tab.py:214 tests/ui/test_llm_settings_tab.py:215
+msgid "The model \"{0}\" is not among them."
+msgstr "모델 \"{0}\"이(가) 그중에 없습니다."
+
+#: src/teikr/ui/llm/llm_settings_tab.py:333
+msgid ""
+"A server on another machine needs a model name. Test Connection lists its "
+"models."
+msgstr "다른 컴퓨터에 있는 서버에는 모델 이름이 필요합니다. 연결 테스트에서 모델 목록을 확인할 수 있습니다."
+
+#: src/teikr/ui/llm/llm_settings_tab.py:348
+#: src/teikr/ui/prompts/image_to_prompt_window.py:180
+#: src/teikr/ui/prompts/prompt_generator_window.py:118
+msgid "LLM Settings"
+msgstr "언어 모델 설정"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:349
+msgid ""
+"{0} is on another machine. Prompt texts and images are sent there, and the "
+"provider may charge for each request. Use this server?"
+msgstr ""
+"{0}은(는) 다른 컴퓨터에 있습니다. 프롬프트 텍스트와 이미지가 그곳으로 보내지며, 공급자가 요청마다 요금을 청구할 수 있습니다. 이 "
+"서버를 사용하시겠습니까?"
+
+#: src/teikr/ui/llm/llm_worker.py:61
+msgid "LLM request failed: {0}"
+msgstr "LLM 요청 실패: {0}"
 
 #: src/teikr/ui/runs/runs_window.py:157 src/teikr/ui/runs/runs_window.py:166
 #: src/teikr/ui/runs/runs_window.py:442
@@ -4670,44 +5246,68 @@ msgstr "{0}을(를) 완전히 제거할 수 없습니다. 다음 시작 시 다�
 msgid "Removed old build folder {0}"
 msgstr "이전 빌드 폴더 {0}을(를) 제거했습니다"
 
+#: src/teikr/ui/cloud_keys_tab.py:23
+msgid "API keys of the cloud backends. They are stored encrypted."
+msgstr "클라우드 백엔드의 API 키입니다. 암호화되어 저장됩니다."
+
+#: src/teikr/ui/cloud_keys_tab.py:30 src/teikr/ui/llm/llm_settings_tab.py:133
+msgid "Delete the stored API key"
+msgstr "저장된 API 키 삭제"
+
+#: src/teikr/ui/cloud_keys_tab.py:47
+msgid "stored; blank keeps it"
+msgstr "저장됨; 비워 두면 유지됩니다"
+
+#: src/teikr/ui/cloud_keys_tab.py:47
+msgid "none stored"
+msgstr "저장된 항목이 없습니다"
+
 #: src/teikr/app_paths.py:30
 msgid "The environment variable {0} is no longer read; rename it to {1}."
 msgstr "환경 변수 {0}은(는) 더 이상 읽지 않습니다. 이름을 {1}(으)로 변경하세요."
 
-#: src/teikr/config.py:470
+#: src/teikr/config.py:489
+msgid ""
+"llm_track_prompts_and_responses is on: LLM prompts and responses are written"
+" to the cache folder unencrypted"
+msgstr ""
+"llm_track_prompts_and_responses가 켜져 있습니다: LLM 프롬프트와 응답이 암호화되지 않은 채 캐시 폴더에 "
+"기록됩니다"
+
+#: src/teikr/config.py:527
 msgid ""
 "Setting {0} pointed into the former app data folder; changed {1} to {2}"
 msgstr "설정 {0}이(가) 이전 앱 데이터 폴더를 가리키고 있어 {1}을(를) {2}(으)로 변경했습니다"
 
-#: src/teikr/config.py:476
+#: src/teikr/config.py:533
 msgid ""
 "Could not save the relocated paths to {0}; they are relocated again at the "
 "next start: {1}"
 msgstr "이동한 경로를 {0}에 저장할 수 없습니다. 다음 시작 시 다시 이동됩니다: {1}"
 
-#: src/teikr/config.py:549
+#: src/teikr/config.py:606
 msgid "path_variables must map names to paths, not {0!r}"
 msgstr "path_variables는 이름을 경로에 매핑해야 합니다({0!r}이(가) 아님)"
 
-#: src/teikr/config.py:553
+#: src/teikr/config.py:610
 msgid ""
 "Path variable {0!r}: a name is letters, digits and underscores, and does not"
 " start with a digit"
 msgstr "경로 변수 {0!r}: 이름은 문자, 숫자, 밑줄로 이루어지며 숫자로 시작할 수 없습니다"
 
-#: src/teikr/config.py:556
+#: src/teikr/config.py:613
 msgid "Path variable {0}: the name is built in"
 msgstr "경로 변수 {0}: 기본 제공 이름입니다"
 
-#: src/teikr/config.py:558
+#: src/teikr/config.py:615
 msgid "Path variable {0}: its value is not a path"
 msgstr "경로 변수 {0}: 값이 경로가 아닙니다"
 
-#: src/teikr/config.py:567
+#: src/teikr/config.py:624
 msgid "Ignoring an entry of path_variables: {0}"
 msgstr "path_variables의 항목을 무시합니다: {0}"
 
-#: src/teikr/config.py:584
+#: src/teikr/config.py:641
 msgid ""
 "{0} in the configured path {1} is not a defined path variable; add it to "
 "path_variables"
@@ -4750,11 +5350,11 @@ msgid ""
 "random."
 msgstr "{0}개의 활성 사전 설정이 편집 접미사 “{1}”을(를) 공유합니다: {2}. 무작위로 “{3}”을(를) 선택했습니다."
 
-#: src/teikr/ui/config_window.py:87
+#: src/teikr/ui/config_window.py:99
 msgid "Path Variables"
 msgstr "경로 변수"
 
-#: src/teikr/ui/config_window.py:89
+#: src/teikr/ui/config_window.py:101
 msgid ""
 "A path below can start with {NAME}, e.g. {EXTERNAL_DRIVE}\\models, to use "
 "the value of the path variable NAME. To move every such path to another "
@@ -4764,15 +5364,15 @@ msgstr ""
 "{EXTERNAL_DRIVE}\\models). 이러한 경로를 모두 다른 드라이브로 이동하려면 변수 값을 변경하십시오. 비워 두면 변수가"
 " 제거됩니다."
 
-#: src/teikr/ui/config_window.py:96
+#: src/teikr/ui/config_window.py:108
 msgid "New Variable Name"
 msgstr "새 변수 이름"
 
-#: src/teikr/ui/config_window.py:97
+#: src/teikr/ui/config_window.py:109
 msgid "New Variable Value"
 msgstr "새 변수 값"
 
-#: src/teikr/ui/config_window.py:389
+#: src/teikr/ui/config_window.py:404
 msgid "A new path variable needs both a name and a value."
 msgstr "새 경로 변수에는 이름과 값이 모두 필요합니다."
 

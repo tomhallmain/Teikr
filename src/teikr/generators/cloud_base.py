@@ -6,8 +6,8 @@ implements the whole ``BaseImageGenerator`` workflow interface -- simple image
 generation routed to the subclass's ``queue_prompt``, every other workflow
 raising ``NotImplementedError`` -- and adds three shared capabilities:
 
-1. **API-key retrieval** — ``_api_key()`` reads the key for this backend from
-   ``config.cloud_backends`` and raises with a clear message when it is absent.
+1. **API-key retrieval** — ``_api_key()`` returns the key stored for this
+   backend and raises with a clear message when it is absent.
 
 2. **HTTP POST with retry** — ``_post_with_retry()`` handles transient 429 and 503
    responses using exponential back-off without duplicating that logic in every
@@ -23,6 +23,7 @@ from typing import Any, Callable, Optional, Tuple
 from urllib import error as urllib_error, request as urllib_request
 
 from teikr.generators.base import BaseImageGenerator
+from teikr.generators.cloud_api_key import require_cloud_api_key
 from teikr.globals import WorkflowType
 from teikr.runs.gen_config import GenConfig
 from teikr.config import config
@@ -154,7 +155,7 @@ class CloudGenBase(BaseImageGenerator, ABC):
             raise ValueError(
                 f"{type(self).__name__} must define BACKEND_NAME to use _api_key()."
             )
-        return config.require_api_key(self.BACKEND_NAME)
+        return require_cloud_api_key(self.BACKEND_NAME)
 
     # ------------------------------------------------------------------
     # Image saving helpers

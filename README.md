@@ -157,6 +157,8 @@ Inline variable values support the full choice-set syntax (`[[...]]`), so `$$MyV
 - **Google Imagen** — Vertex-style `predict` endpoint; aspect-ratio sizing; base64 response
 - **Ideogram** — `api.ideogram.ai/generate`; named aspect-ratio mapping; V2/V2 Turbo/V3
 
+Cloud backends need an API key. Enter it in the **Cloud Backends** tab of the Config window; it is stored encrypted.
+
 ### Model Architectures
 The following model architectures are supported. Resolution tags automatically scale to match each architecture's expected output dimensions:
 
@@ -395,7 +397,21 @@ Requests carrying their own parameters are served as usual, from whatever the la
 
 ## Image to Prompt
 
-The PySide6 UI includes an **Image to Prompt** window that can generate prompt text from an image without starting image generation. Current backends include captioner and fast-tagger support (with automatic model download), with VLM left as a scaffolded backend for future work.
+The **Image to Prompt** window generates prompt text from an image without starting image generation. Backends:
+
+- **Captioner (BLIP)** and **Fast Tagger** — small local models, downloaded on first use
+- **VLM** — LLaVA, run locally; about 14 GB on disk and 7 GB of video memory
+- **LLM (server)** — a model that reads images on an [LLM](#llm) server
+
+## LLM
+
+An optional LLM can describe images (**Image to Prompt**) and suggest better prompts (**Prompt Generator**, **Improve with LLM**). Set it up in the **LLM** tab of the Config window. Supported are Ollama, OpenAI-compatible servers (Basalt, llama.cpp, LM Studio, vLLM) and Anthropic.
+
+- Suggestions replace a prompt only when you apply them. Variables, choice sets and weights are kept, and the blacklist applies.
+- A server on another machine receives your prompts and images and may charge for them. Images are sent without metadata.
+- The API key is stored encrypted.
+- If the LLM shares a graphics card with image generation, set **Keep model loaded (Ollama)** to `0` to free its memory after each request.
+- `llm_track_prompts_and_responses` in `config.json` logs requests and answers unencrypted to the cache folder, for troubleshooting.
 
 ## Notes
 

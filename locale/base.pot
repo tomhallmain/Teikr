@@ -1,14 +1,14 @@
 # Translations template for APPLICATION.
-# Copyright (C) 2026 AUTHOR NAME <author@example.com>
+# Copyright (C) 2026 THOMAS HALL <tomhall.main@gmail.com>
 # This file is distributed under the same license as the APPLICATION project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: APPLICATION 1.0\n"
-"Report-Msgid-Bugs-To: Translator Name <translator@example.com>\n"
-"POT-Creation-Date: 2026-12-30 16:11-0500\n"
-"PO-Revision-Date: 2026-12-30 16:11-0500\n"
+"Report-Msgid-Bugs-To: Thomas Hall <tomhall.main@gmail.com>\n"
+"POT-Creation-Date: 2026-12-31 20:58-0500\n"
+"PO-Revision-Date: 2026-12-31 20:58-0500\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -26,6 +26,174 @@ msgstr ""
 
 #: app_gui.py:272
 msgid "Failed to create main window:"
+msgstr ""
+
+#: extensions/llm/client.py:217
+msgid "LLM failure count increased to {0} for \"{1}\""
+msgstr ""
+
+#: extensions/llm/client.py:267
+msgid "The LLM server at {0} lists no models"
+msgstr ""
+
+#: extensions/llm/client.py:282
+msgid "The configured LLM does not accept images"
+msgstr ""
+
+#: extensions/llm/client.py:284
+msgid "The configured LLM does not accept video"
+msgstr ""
+
+#: extensions/llm/client.py:286
+msgid "The configured LLM does not accept documents"
+msgstr ""
+
+#: extensions/llm/client.py:288
+msgid "The configured LLM does not accept audio"
+msgstr ""
+
+#: extensions/llm/client.py:327
+msgid "The LLM server at {0} failed {1} times in a row; requests resume after a pause"
+msgstr ""
+
+#: extensions/llm/client.py:360
+msgid "The {0} server at {1} does not know the model \"{2}\": {3}"
+msgstr ""
+
+#: extensions/llm/client.py:373
+msgid "LLM generation failed: {0}"
+msgstr ""
+
+#: extensions/llm/client.py:420
+msgid "The LLM did not finish within {0} seconds"
+msgstr ""
+
+#: extensions/llm/client.py:490
+msgid "Could not write the LLM prompt/response history: {0}"
+msgstr ""
+
+#: extensions/llm/json_extract.py:63
+msgid "The LLM response contains no JSON object"
+msgstr ""
+
+#: extensions/llm/json_extract.py:67
+msgid "The LLM response has no JSON key \"{0}\""
+msgstr ""
+
+#: extensions/llm/media.py:107
+msgid "Cannot read the image {0}: {1}"
+msgstr ""
+
+#: extensions/llm/media.py:150
+msgid "{0} is not a video type the LLM can read"
+msgstr ""
+
+#: extensions/llm/media.py:154
+msgid "Cannot read the video {0}: {1}"
+msgstr ""
+
+#: extensions/llm/media.py:157
+msgid "The video {0} is larger than {1} MB"
+msgstr ""
+
+#: extensions/llm/transport.py:99 extensions/llm/transport.py:106
+msgid "The LLM server at {0} did not respond within {1} seconds"
+msgstr ""
+
+#: extensions/llm/transport.py:102 extensions/llm/transport.py:109
+msgid "Cannot reach the LLM server at {0}: {1}"
+msgstr ""
+
+#: extensions/llm/transport.py:129
+msgid "The LLM server at {0} answered HTTP {1}: {2}"
+msgstr ""
+
+#: extensions/llm/transport.py:140
+msgid "The LLM server at {0} sent a response that is not JSON: {1}"
+msgstr ""
+
+#: extensions/llm/transport.py:154
+msgid "The LLM server stopped sending for {0} seconds"
+msgstr ""
+
+#: extensions/llm/transport.py:159
+msgid "The LLM response stream broke off: {0}"
+msgstr ""
+
+#: extensions/llm/usage.py:93
+msgid "The daily limit of {0} LLM requests to {1} is reached"
+msgstr ""
+
+#: extensions/llm/backends/__init__.py:35
+msgid "The LLM backend \"{0}\" is not available yet"
+msgstr ""
+
+#: extensions/llm/backends/anthropic.py:77
+msgid "This LLM backend does not accept {0}"
+msgstr ""
+
+#: extensions/llm/backends/anthropic.py:162
+msgid "The model {0} rejected adaptive thinking; sending requests without it"
+msgstr ""
+
+#: extensions/llm/backends/anthropic.py:206 extensions/llm/backends/openai_compat.py:281
+msgid "The LLM server sent a stream event that is not JSON: {0}"
+msgstr ""
+
+#: extensions/llm/backends/anthropic.py:213 extensions/llm/backends/openai_compat.py:287
+msgid "The LLM server reported an error: {0}"
+msgstr ""
+
+#: extensions/llm/backends/ollama.py:57
+msgid "Ollama accepts images only, not video or documents"
+msgstr ""
+
+#: extensions/llm/backends/ollama.py:181
+msgid "Ollama at {0} rejected the reasoning setting; sending requests without it"
+msgstr ""
+
+#: extensions/llm/backends/ollama.py:185
+msgid "Ollama at {0} rejected token probabilities; sending requests without them"
+msgstr ""
+
+#: extensions/llm/backends/ollama.py:218
+msgid "Ollama reported an error: {0}"
+msgstr ""
+
+#: extensions/llm/backends/ollama.py:230
+msgid "Ollama sent a stream line that is not JSON: {0}"
+msgstr ""
+
+#: extensions/llm/backends/openai_compat.py:101
+msgid "This LLM backend does not accept documents"
+msgstr ""
+
+#: extensions/llm/backends/openai_compat.py:103
+msgid "This LLM backend does not accept audio"
+msgstr ""
+
+#: extensions/llm/backends/openai_compat.py:231
+msgid "The LLM server at {0} rejected some request fields; adjusted: {1}"
+msgstr ""
+
+#: extensions/llm/backends/openai_compat.py:260
+msgid "The LLM response contains no choices"
+msgstr ""
+
+#: extensions/llm/backends/systemone.py:62
+msgid "The audio service needs a question"
+msgstr ""
+
+#: extensions/llm/backends/systemone.py:67
+msgid "The audio service accepts audio only"
+msgstr ""
+
+#: extensions/llm/backends/systemone.py:70
+msgid "The audio service needs an audio file"
+msgstr ""
+
+#: extensions/llm/backends/systemone.py:104
+msgid "The audio service sent no probability: {0}"
 msgstr ""
 
 #: lib/custom_title_bar.py:158
@@ -139,35 +307,39 @@ msgstr ""
 msgid "The environment variable {0} is no longer read; rename it to {1}."
 msgstr ""
 
-#: src/teikr/config.py:470
+#: src/teikr/config.py:489
+msgid "llm_track_prompts_and_responses is on: LLM prompts and responses are written to the cache folder unencrypted"
+msgstr ""
+
+#: src/teikr/config.py:527
 msgid "Setting {0} pointed into the former app data folder; changed {1} to {2}"
 msgstr ""
 
-#: src/teikr/config.py:476
+#: src/teikr/config.py:533
 msgid "Could not save the relocated paths to {0}; they are relocated again at the next start: {1}"
 msgstr ""
 
-#: src/teikr/config.py:549
+#: src/teikr/config.py:606
 msgid "path_variables must map names to paths, not {0!r}"
 msgstr ""
 
-#: src/teikr/config.py:553
+#: src/teikr/config.py:610
 msgid "Path variable {0!r}: a name is letters, digits and underscores, and does not start with a digit"
 msgstr ""
 
-#: src/teikr/config.py:556
+#: src/teikr/config.py:613
 msgid "Path variable {0}: the name is built in"
 msgstr ""
 
-#: src/teikr/config.py:558
+#: src/teikr/config.py:615
 msgid "Path variable {0}: its value is not a path"
 msgstr ""
 
-#: src/teikr/config.py:567
+#: src/teikr/config.py:624
 msgid "Ignoring an entry of path_variables: {0}"
 msgstr ""
 
-#: src/teikr/config.py:584
+#: src/teikr/config.py:641
 msgid "{0} in the configured path {1} is not a defined path variable; add it to path_variables"
 msgstr ""
 
@@ -223,371 +395,371 @@ msgstr ""
 msgid "Improve"
 msgstr ""
 
-#: src/teikr/globals.py:73
+#: src/teikr/globals.py:83
 msgid "Remove word/phrase (only the blacklisted part)"
 msgstr ""
 
-#: src/teikr/globals.py:74
+#: src/teikr/globals.py:84
 msgid "Remove entire tag (if any part matches)"
 msgstr ""
 
-#: src/teikr/globals.py:75
+#: src/teikr/globals.py:85
 msgid "Replace word/phrase (with a random allowed word)"
 msgstr ""
 
-#: src/teikr/globals.py:76
+#: src/teikr/globals.py:86
 msgid "Fail prompt (block generation)"
 msgstr ""
 
-#: src/teikr/globals.py:77
+#: src/teikr/globals.py:87
 msgid "Log only (do not remove, just log)"
 msgstr ""
 
-#: src/teikr/globals.py:109 src/teikr/globals.py:134
+#: src/teikr/globals.py:119 src/teikr/globals.py:144
 msgid "Disallow"
 msgstr ""
 
-#: src/teikr/globals.py:110 src/teikr/globals.py:135
+#: src/teikr/globals.py:120 src/teikr/globals.py:145
 msgid "Allow in NSFW"
 msgstr ""
 
-#: src/teikr/globals.py:170
+#: src/teikr/globals.py:180
 msgid "All visual media"
 msgstr ""
 
-#: src/teikr/globals.py:171
+#: src/teikr/globals.py:181
 msgid "Text to Image"
 msgstr ""
 
-#: src/teikr/globals.py:172 src/teikr/globals.py:373
+#: src/teikr/globals.py:182 src/teikr/globals.py:383
 msgid "Image to Image"
 msgstr ""
 
-#: src/teikr/globals.py:173
+#: src/teikr/globals.py:183
 msgid "Image to Text"
 msgstr ""
 
-#: src/teikr/globals.py:174
+#: src/teikr/globals.py:184
 msgid "Image Classification"
 msgstr ""
 
-#: src/teikr/globals.py:175
+#: src/teikr/globals.py:185
 msgid "Zero-shot Image Classification"
 msgstr ""
 
-#: src/teikr/globals.py:176
+#: src/teikr/globals.py:186
 msgid "Object Detection"
 msgstr ""
 
-#: src/teikr/globals.py:177
+#: src/teikr/globals.py:187
 msgid "Image Segmentation"
 msgstr ""
 
-#: src/teikr/globals.py:178
+#: src/teikr/globals.py:188
 msgid "Depth Estimation"
 msgstr ""
 
-#: src/teikr/globals.py:179
+#: src/teikr/globals.py:189
 msgid "Visual Question Answering"
 msgstr ""
 
-#: src/teikr/globals.py:180
+#: src/teikr/globals.py:190
 msgid "Video Classification"
 msgstr ""
 
-#: src/teikr/globals.py:181
+#: src/teikr/globals.py:191
 msgid "Text to Video"
 msgstr ""
 
-#: src/teikr/globals.py:182
+#: src/teikr/globals.py:192
 msgid "Image Feature Extraction"
 msgstr ""
 
-#: src/teikr/globals.py:213 src/teikr/ui/models/models_window.py:257
+#: src/teikr/globals.py:223 src/teikr/ui/models/models_window.py:257
 msgid "Downloads"
 msgstr ""
 
-#: src/teikr/globals.py:214 src/teikr/ui/models/models_window.py:257
+#: src/teikr/globals.py:224 src/teikr/ui/models/models_window.py:257
 msgid "Likes"
 msgstr ""
 
-#: src/teikr/globals.py:215
+#: src/teikr/globals.py:225
 msgid "Last Modified"
 msgstr ""
 
-#: src/teikr/globals.py:216
+#: src/teikr/globals.py:226
 msgid "Created At"
 msgstr ""
 
-#: src/teikr/globals.py:217
+#: src/teikr/globals.py:227
 msgid "Trending Score"
 msgstr ""
 
-#: src/teikr/globals.py:241
+#: src/teikr/globals.py:251
 msgid "Descending"
 msgstr ""
 
-#: src/teikr/globals.py:242
+#: src/teikr/globals.py:252
 msgid "Ascending"
 msgstr ""
 
-#: src/teikr/globals.py:367
+#: src/teikr/globals.py:377
 msgid "Simple Image Gen"
 msgstr ""
 
-#: src/teikr/globals.py:368
+#: src/teikr/globals.py:378
 msgid "Simple Image Gen Lora"
 msgstr ""
 
-#: src/teikr/globals.py:369
+#: src/teikr/globals.py:379
 msgid "Simple Image Gen Tiled Upscale"
 msgstr ""
 
-#: src/teikr/globals.py:370
+#: src/teikr/globals.py:380
 msgid "Ella"
 msgstr ""
 
-#: src/teikr/globals.py:371
+#: src/teikr/globals.py:381
 msgid "Instant Lora"
 msgstr ""
 
-#: src/teikr/globals.py:372 src/teikr/ui/models/recent_adapters_window.py:283
+#: src/teikr/globals.py:382 src/teikr/ui/models/recent_adapters_window.py:283
 msgid "IP Adapter"
 msgstr ""
 
-#: src/teikr/globals.py:374
+#: src/teikr/globals.py:384
 msgid "Image Edit"
 msgstr ""
 
-#: src/teikr/globals.py:375 src/teikr/ui/models/recent_adapters_window.py:282
+#: src/teikr/globals.py:385 src/teikr/ui/models/recent_adapters_window.py:282
 msgid "ControlNet"
 msgstr ""
 
-#: src/teikr/globals.py:376
+#: src/teikr/globals.py:386
 msgid "Inpaint ClipSeg"
 msgstr ""
 
-#: src/teikr/globals.py:377
+#: src/teikr/globals.py:387
 msgid "Animate Diff"
 msgstr ""
 
-#: src/teikr/globals.py:378
+#: src/teikr/globals.py:388
 msgid "Renoiser"
 msgstr ""
 
-#: src/teikr/globals.py:379 src/teikr/globals.py:688
+#: src/teikr/globals.py:389 src/teikr/globals.py:706
 msgid "Turbo"
 msgstr ""
 
-#: src/teikr/globals.py:380
+#: src/teikr/globals.py:390
 msgid "Upscale Simple"
 msgstr ""
 
-#: src/teikr/globals.py:381
+#: src/teikr/globals.py:391
 msgid "Upscale Better"
 msgstr ""
 
-#: src/teikr/globals.py:382
+#: src/teikr/globals.py:392
 msgid "Redo Prompt"
 msgstr ""
 
-#: src/teikr/globals.py:495 src/teikr/globals.py:556
+#: src/teikr/globals.py:505 src/teikr/globals.py:566
 msgid "Any"
 msgstr ""
 
-#: src/teikr/globals.py:496
+#: src/teikr/globals.py:506
 msgid "Euler"
 msgstr ""
 
-#: src/teikr/globals.py:497
+#: src/teikr/globals.py:507
 msgid "Euler Ancestral"
 msgstr ""
 
-#: src/teikr/globals.py:498
+#: src/teikr/globals.py:508
 msgid "DPM 2"
 msgstr ""
 
-#: src/teikr/globals.py:499
+#: src/teikr/globals.py:509
 msgid "DPM 2 Ancestral"
 msgstr ""
 
-#: src/teikr/globals.py:500
+#: src/teikr/globals.py:510
 msgid "DPM++ SDE"
 msgstr ""
 
-#: src/teikr/globals.py:501
+#: src/teikr/globals.py:511
 msgid "DPM++ SDE GPU"
 msgstr ""
 
-#: src/teikr/globals.py:502
+#: src/teikr/globals.py:512
 msgid "DPM++ 2M"
 msgstr ""
 
-#: src/teikr/globals.py:503
+#: src/teikr/globals.py:513
 msgid "DPM++ 2M SDE"
 msgstr ""
 
-#: src/teikr/globals.py:504
+#: src/teikr/globals.py:514
 msgid "DPM++ 2M SDE GPU"
 msgstr ""
 
-#: src/teikr/globals.py:505
+#: src/teikr/globals.py:515
 msgid "DPM++ 3M SDE"
 msgstr ""
 
-#: src/teikr/globals.py:506
+#: src/teikr/globals.py:516
 msgid "DPM++ 3M SDE GPU"
 msgstr ""
 
-#: src/teikr/globals.py:507
+#: src/teikr/globals.py:517
 msgid "DDIM"
 msgstr ""
 
-#: src/teikr/globals.py:508
+#: src/teikr/globals.py:518
 msgid "DDPM"
 msgstr ""
 
-#: src/teikr/globals.py:509
+#: src/teikr/globals.py:519
 msgid "LCM"
 msgstr ""
 
-#: src/teikr/globals.py:557
+#: src/teikr/globals.py:567
 msgid "Normal"
 msgstr ""
 
-#: src/teikr/globals.py:558
+#: src/teikr/globals.py:568
 msgid "Karras"
 msgstr ""
 
-#: src/teikr/globals.py:559
+#: src/teikr/globals.py:569
 msgid "Simple"
 msgstr ""
 
-#: src/teikr/globals.py:560
+#: src/teikr/globals.py:570
 msgid "Exponential"
 msgstr ""
 
-#: src/teikr/globals.py:561
+#: src/teikr/globals.py:571
 msgid "SGM Uniform"
 msgstr ""
 
-#: src/teikr/globals.py:562
+#: src/teikr/globals.py:572
 msgid "DDIM Uniform"
 msgstr ""
 
-#: src/teikr/globals.py:685
+#: src/teikr/globals.py:703
 msgid "SD 1.5"
 msgstr ""
 
-#: src/teikr/globals.py:686
+#: src/teikr/globals.py:704
 msgid "SDXL"
 msgstr ""
 
-#: src/teikr/globals.py:687
+#: src/teikr/globals.py:705
 msgid "Illustrious"
 msgstr ""
 
-#: src/teikr/globals.py:689
+#: src/teikr/globals.py:707
 msgid "Flux"
 msgstr ""
 
-#: src/teikr/globals.py:690
+#: src/teikr/globals.py:708
 msgid "Flux.2 Klein 9B"
 msgstr ""
 
-#: src/teikr/globals.py:691
+#: src/teikr/globals.py:709
 msgid "Flux.2 Klein 4B"
 msgstr ""
 
-#: src/teikr/globals.py:692
+#: src/teikr/globals.py:710
 msgid "Flux.3"
 msgstr ""
 
-#: src/teikr/globals.py:693
+#: src/teikr/globals.py:711
 msgid "Krea 2"
 msgstr ""
 
-#: src/teikr/globals.py:694
+#: src/teikr/globals.py:712
 msgid "MiniMax H3"
 msgstr ""
 
-#: src/teikr/globals.py:695
+#: src/teikr/globals.py:713
 msgid "Chroma"
 msgstr ""
 
-#: src/teikr/globals.py:696
+#: src/teikr/globals.py:714
 msgid "ZImageTurbo"
 msgstr ""
 
-#: src/teikr/globals.py:697
+#: src/teikr/globals.py:715
 msgid "Qwen"
 msgstr ""
 
-#: src/teikr/globals.py:698 src/teikr/ui/models/models_window.py:633
+#: src/teikr/globals.py:716 src/teikr/ui/models/models_window.py:633
 msgid "Unknown"
 msgstr ""
 
-#: src/teikr/globals.py:724
+#: src/teikr/globals.py:742
 msgid "1536"
 msgstr ""
 
-#: src/teikr/globals.py:725
+#: src/teikr/globals.py:743
 msgid "1328"
 msgstr ""
 
-#: src/teikr/globals.py:726
+#: src/teikr/globals.py:744
 msgid "1024"
 msgstr ""
 
-#: src/teikr/globals.py:727
+#: src/teikr/globals.py:745
 msgid "768"
 msgstr ""
 
-#: src/teikr/globals.py:728
+#: src/teikr/globals.py:746
 msgid "512"
 msgstr ""
 
-#: src/teikr/globals.py:768
+#: src/teikr/globals.py:786
 msgid "Open Application"
 msgstr ""
 
-#: src/teikr/globals.py:769
+#: src/teikr/globals.py:787
 msgid "NSFW/NSFL Prompt Modes"
 msgstr ""
 
-#: src/teikr/globals.py:770
+#: src/teikr/globals.py:788
 msgid "Take Prompt Mode (unfiltered image prompts)"
 msgstr ""
 
-#: src/teikr/globals.py:771
+#: src/teikr/globals.py:789
 msgid "Edit Blacklist"
 msgstr ""
 
-#: src/teikr/globals.py:772
+#: src/teikr/globals.py:790
 msgid "Reveal Blacklist Concepts"
 msgstr ""
 
-#: src/teikr/globals.py:773
+#: src/teikr/globals.py:791
 msgid "Edit Schedules"
 msgstr ""
 
-#: src/teikr/globals.py:774
+#: src/teikr/globals.py:792
 msgid "Edit Timed Schedules"
 msgstr ""
 
-#: src/teikr/globals.py:775
+#: src/teikr/globals.py:793
 msgid "Edit Expansions"
 msgstr ""
 
-#: src/teikr/globals.py:776
+#: src/teikr/globals.py:794
 msgid "Edit Presets"
 msgstr ""
 
-#: src/teikr/globals.py:777 src/teikr/ui/app_window/sidebar_panel.py:462
+#: src/teikr/globals.py:795 src/teikr/ui/app_window/sidebar_panel.py:462
 msgid "Edit Concepts"
 msgstr ""
 
-#: src/teikr/globals.py:778
+#: src/teikr/globals.py:796
 msgid "Access Password Administration"
 msgstr ""
 
@@ -597,6 +769,30 @@ msgstr ""
 
 #: src/teikr/generators/base.py:821
 msgid "Skipped redo of {0}: no prompt text found to check against the blacklist"
+msgstr ""
+
+#: src/teikr/generators/cloud_api_key.py:48
+msgid "There is no API key for {0}. Enter it in the Config window."
+msgstr ""
+
+#: src/teikr/generators/cloud_api_key.py:104
+msgid "The stored API key '{0}' needs OQS, which this version of the application lacks"
+msgstr ""
+
+#: src/teikr/generators/cloud_api_key.py:109
+msgid "The stored API key '{0}' is unreadable; enter it again in the Config window"
+msgstr ""
+
+#: src/teikr/generators/cloud_api_key.py:135
+msgid "Could not update '{0}' in encrypted storage. {1}"
+msgstr ""
+
+#: src/teikr/generators/cloud_api_key.py:145
+msgid "API keys are in encrypted storage but could not be removed from config.json ({0}): {1}"
+msgstr ""
+
+#: src/teikr/generators/cloud_api_key.py:163
+msgid "Moved API keys from config.json to encrypted storage: {0}"
 msgstr ""
 
 #: src/teikr/image_to_prompt/providers/captioner_provider.py:61
@@ -609,16 +805,67 @@ msgstr ""
 msgid "Failed to initialize BLIP captioner backend. Ensure optional captioner dependencies are installed."
 msgstr ""
 
-#: src/teikr/image_to_prompt/providers/llava_transformers.py:136
+#: src/teikr/image_to_prompt/providers/llava_transformers.py:95
 msgid ""
 "VLM backend requires torch + transformers. Install optional deps (e.g. `pip install -r requirements-optional.txt`). "
 "The VLM model class needs transformers 4.36 or newer."
 msgstr ""
 
-#: src/teikr/image_to_prompt/providers/llava_transformers.py:224
+#: src/teikr/image_to_prompt/providers/llava_transformers.py:183
 msgid ""
 "vlm_load_in_4bit is set but bitsandbytes and accelerate are not both installed. Install them, or turn the setting off"
 " to load at full precision."
+msgstr ""
+
+#: src/teikr/image_to_prompt/providers/llm_provider.py:38
+msgid ""
+"{0}\n"
+"\n"
+"The model may not be able to read images. The LLM settings have a separate field for an image model."
+msgstr ""
+
+#: src/teikr/llm/api_key.py:50
+msgid "The stored LLM API key could not be read: {0}"
+msgstr ""
+
+#: src/teikr/llm/api_key.py:54
+msgid "The stored LLM API key needs OQS, which this version of the application lacks"
+msgstr ""
+
+#: src/teikr/llm/api_key.py:62
+msgid "The stored LLM API key is unreadable; enter it again in the LLM settings"
+msgstr ""
+
+#: src/teikr/llm/api_key.py:104
+msgid "Could not update the stored LLM API key: {0}"
+msgstr ""
+
+#: src/teikr/llm/request.py:31
+msgid "LLM request ({0}): model {1}, {2:.1f} s, finish reason {3}"
+msgstr ""
+
+#: src/teikr/llm/request.py:43
+msgid "The model declined: {0}"
+msgstr ""
+
+#: src/teikr/llm/request.py:46
+msgid "The model's answer was cut off ({0}). Try again, or raise the limits in the LLM settings."
+msgstr ""
+
+#: src/teikr/llm/request.py:50
+msgid "The model gave no answer. A model that reasons first may need a longer timeout or a larger thinking budget."
+msgstr ""
+
+#: src/teikr/llm/settings.py:54
+msgid "The LLM configuration is invalid: {0}"
+msgstr ""
+
+#: src/teikr/llm/settings.py:131
+msgid "The LLM is switched off in the LLM settings"
+msgstr ""
+
+#: src/teikr/llm/settings.py:134
+msgid "A server on another machine needs a model name; enter one in the LLM settings"
 msgstr ""
 
 #: src/teikr/models/model.py:718
@@ -762,19 +1009,37 @@ msgstr ""
 msgid "{0} -> blacklisted"
 msgstr ""
 
-#: src/teikr/prompts/prompter.py:557
+#: src/teikr/prompts/prompt_improver.py:159
+msgid "Nothing was sent: the blacklist blocks part of the text, and the LLM server is on another machine."
+msgstr ""
+
+#: src/teikr/prompts/prompt_improver.py:171 src/teikr/runs/run_controller.py:311
+msgid "Prompt too similar to blocked concept \"{0}\" ({1:.0%})"
+msgstr ""
+
+#: src/teikr/prompts/prompt_improver.py:200
+msgid ""
+"The suggestion lost or repeated variables, weights or other fixed parts of the prompt, so it was discarded. Try again"
+" or use another model."
+msgstr ""
+
+#: src/teikr/prompts/prompt_improver.py:207
+msgid "The blacklist blocked essential parts of the suggestion. Try again."
+msgstr ""
+
+#: src/teikr/prompts/prompter.py:564
 msgid "Blacklist validation failed on extracted image prompt"
 msgstr ""
 
-#: src/teikr/prompts/prompter.py:565
+#: src/teikr/prompts/prompter.py:572
 msgid "Replaced blacklisted words in extracted prompt: {0}"
 msgstr ""
 
-#: src/teikr/prompts/prompter.py:567
+#: src/teikr/prompts/prompter.py:574
 msgid "Removed blacklisted tags from extracted prompt: {0}"
 msgstr ""
 
-#: src/teikr/prompts/prompter.py:578
+#: src/teikr/prompts/prompter.py:585
 msgid "Extracted prompt too similar to blocked concept \"{0}\" ({1:.0%})"
 msgstr ""
 
@@ -894,7 +1159,7 @@ msgid "WARNING: Multiple resolutions in renoiser workflow will produce nearly id
 msgstr ""
 
 #: src/teikr/runs/run_controller.py:289 src/teikr/runs/run_controller.py:297 src/teikr/runs/run_controller.py:301
-#: src/teikr/ui/app_window/sidebar_panel.py:857
+#: src/teikr/ui/app_window/sidebar_panel.py:861
 msgid "Invalid Prompt Tags"
 msgstr ""
 
@@ -904,10 +1169,6 @@ msgstr ""
 
 #: src/teikr/runs/run_controller.py:301
 msgid "Blacklist validation failed!"
-msgstr ""
-
-#: src/teikr/runs/run_controller.py:311
-msgid "Prompt too similar to blocked concept \"{0}\" ({1:.0%})"
 msgstr ""
 
 #: src/teikr/runs/run_controller.py:315
@@ -1056,313 +1317,345 @@ msgstr ""
 msgid "Removed old build folder {0}"
 msgstr ""
 
-#: src/teikr/ui/app_window/sidebar_panel.py:439 src/teikr/ui/config_window.py:33
+#: src/teikr/ui/cloud_keys_tab.py:23
+msgid "API keys of the cloud backends. They are stored encrypted."
+msgstr ""
+
+#: src/teikr/ui/cloud_keys_tab.py:30 src/teikr/ui/llm/llm_settings_tab.py:133
+msgid "Delete the stored API key"
+msgstr ""
+
+#: src/teikr/ui/cloud_keys_tab.py:47
+msgid "stored; blank keeps it"
+msgstr ""
+
+#: src/teikr/ui/cloud_keys_tab.py:47
+msgid "none stored"
+msgstr ""
+
+#: src/teikr/ui/app_window/sidebar_panel.py:439 src/teikr/ui/config_window.py:39
 msgid "Config"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:63
-msgid "Backend URLs"
+#: src/teikr/ui/config_window.py:67
+msgid "General"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:65
-msgid "ComfyUI URL"
-msgstr ""
-
-#: src/teikr/ui/config_window.py:68
-msgid "SD WebUI URL"
+#: src/teikr/ui/config_window.py:69
+msgid "LLM"
 msgstr ""
 
 #: src/teikr/ui/config_window.py:71
-msgid "Forge URL"
+msgid "Cloud Backends"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:74
-msgid "SDNext URL"
+#: src/teikr/ui/config_window.py:75
+msgid "Backend URLs"
 msgstr ""
 
 #: src/teikr/ui/config_window.py:77
-msgid "SwarmUI URL"
+msgid "ComfyUI URL"
 msgstr ""
 
 #: src/teikr/ui/config_window.py:80
-msgid "InvokeAI URL"
+msgid "SD WebUI URL"
 msgstr ""
 
 #: src/teikr/ui/config_window.py:83
-msgid "Fooocus URL"
+msgid "Forge URL"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:87
-msgid "Path Variables"
+#: src/teikr/ui/config_window.py:86
+msgid "SDNext URL"
 msgstr ""
 
 #: src/teikr/ui/config_window.py:89
+msgid "SwarmUI URL"
+msgstr ""
+
+#: src/teikr/ui/config_window.py:92
+msgid "InvokeAI URL"
+msgstr ""
+
+#: src/teikr/ui/config_window.py:95
+msgid "Fooocus URL"
+msgstr ""
+
+#: src/teikr/ui/config_window.py:99
+msgid "Path Variables"
+msgstr ""
+
+#: src/teikr/ui/config_window.py:101
 msgid ""
 "A path below can start with {NAME}, e.g. {EXTERNAL_DRIVE}\\models, to use the value of the path variable NAME. To "
 "move every such path to another drive, change the variable. Blank removes it."
 msgstr ""
 
-#: src/teikr/ui/config_window.py:96
+#: src/teikr/ui/config_window.py:108
 msgid "New Variable Name"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:97
+#: src/teikr/ui/config_window.py:109
 msgid "New Variable Value"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:100
+#: src/teikr/ui/config_window.py:112
 msgid "Save Paths"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:102
+#: src/teikr/ui/config_window.py:114
 msgid "SD WebUI Save Path"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:105
+#: src/teikr/ui/config_window.py:117
 msgid "Forge Save Path"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:108
+#: src/teikr/ui/config_window.py:120
 msgid "SDNext Save Path"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:111
+#: src/teikr/ui/config_window.py:123
 msgid "SwarmUI Save Path"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:114
+#: src/teikr/ui/config_window.py:126
 msgid "InvokeAI Save Path"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:117
+#: src/teikr/ui/config_window.py:129
 msgid "Fooocus Save Path"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:121
+#: src/teikr/ui/config_window.py:133
 msgid "Directories"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:123
+#: src/teikr/ui/config_window.py:135
 msgid "Models Directory"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:126
+#: src/teikr/ui/config_window.py:138
 msgid "Image Output Directory"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:129
+#: src/teikr/ui/config_window.py:141
 msgid "Image Temps Directory"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:132
+#: src/teikr/ui/config_window.py:144
 msgid "IPAdapter Directory"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:135
+#: src/teikr/ui/config_window.py:147
 msgid "ComfyUI Location"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:138
+#: src/teikr/ui/config_window.py:150
 msgid "SD WebUI Location"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:141
+#: src/teikr/ui/config_window.py:153
 msgid "SD Prompt Reader Location"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:144
+#: src/teikr/ui/config_window.py:156
 msgid "Image Searcher Directory 2"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:148
+#: src/teikr/ui/config_window.py:160
 msgid "Start Commands"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:150
+#: src/teikr/ui/config_window.py:162
 msgid "Blank leaves that software unstarted. The command runs in its location folder."
 msgstr ""
 
-#: src/teikr/ui/config_window.py:159
+#: src/teikr/ui/config_window.py:171
 msgid "ComfyUI Start Command"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:160
+#: src/teikr/ui/config_window.py:172
 msgid "SD WebUI Start Command"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:161
+#: src/teikr/ui/config_window.py:173
 msgid "Forge Start Command"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:162
+#: src/teikr/ui/config_window.py:174
 msgid "SDNext Start Command"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:163
+#: src/teikr/ui/config_window.py:175
 msgid "SwarmUI Start Command"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:164
+#: src/teikr/ui/config_window.py:176
 msgid "InvokeAI Start Command"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:165
+#: src/teikr/ui/config_window.py:177
 msgid "Fooocus Start Command"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:176
+#: src/teikr/ui/config_window.py:188
 msgid "UI"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:178
+#: src/teikr/ui/config_window.py:190
 msgid "Foreground Color"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:181
+#: src/teikr/ui/config_window.py:193
 msgid "Background Color"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:184
+#: src/teikr/ui/config_window.py:196
 msgid "UI Scale Factor"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:187
+#: src/teikr/ui/config_window.py:199
 msgid "Locale"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:191
+#: src/teikr/ui/config_window.py:203
 msgid "Behavior"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:193
+#: src/teikr/ui/config_window.py:205
 msgid "Blacklist Prevents Execution"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:196
+#: src/teikr/ui/config_window.py:208
 msgid "Purge Blacklisted Prompts from History"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:199
+#: src/teikr/ui/config_window.py:211
 msgid "Save Last Prompt"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:202
+#: src/teikr/ui/config_window.py:214
 msgid "Delay After Single Run"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:205
+#: src/teikr/ui/config_window.py:217
 msgid "Force Delay"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:208
+#: src/teikr/ui/config_window.py:220
 msgid "Debug Mode"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:211
+#: src/teikr/ui/config_window.py:223
 msgid "Encrypt Log File"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:214
+#: src/teikr/ui/config_window.py:226
 msgid "Print Settings on Start"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:217
+#: src/teikr/ui/config_window.py:229
 msgid "Max Executor Threads"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:220
+#: src/teikr/ui/config_window.py:232
 msgid "Pause Queue After Failures in a Row (0 = never)"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:225
+#: src/teikr/ui/config_window.py:237
 msgid "Server"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:227
+#: src/teikr/ui/config_window.py:239
 msgid "Server Host"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:230
+#: src/teikr/ui/config_window.py:242
 msgid "Server Port"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:233
+#: src/teikr/ui/config_window.py:245
 msgid "Server Password"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:237
+#: src/teikr/ui/config_window.py:249
 msgid "Dictionary Override"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:239
+#: src/teikr/ui/config_window.py:251
 msgid "Override Dictionary Path"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:242
+#: src/teikr/ui/config_window.py:254
 msgid "Append to Default Dictionary"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:245
+#: src/teikr/ui/config_window.py:257
 msgid "Use Urban Dictionary Corpus in NSFW Modes"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:249 src/teikr/ui/prompts/blacklist_window.py:184
+#: src/teikr/ui/config_window.py:261 src/teikr/ui/prompts/blacklist_window.py:184
 msgid "Similarity Check"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:251
+#: src/teikr/ui/config_window.py:263
 msgid "CLIP Model Path"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:256
+#: src/teikr/ui/config_window.py:268
 msgid "Reference Image Similarity"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:258
+#: src/teikr/ui/config_window.py:270
 msgid "Image-Text Model (Hugging Face ID, Folder or .pt File)"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:262
+#: src/teikr/ui/config_window.py:274
 msgid "Option Template ({0} is the Option)"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:266
+#: src/teikr/ui/config_window.py:278
 msgid "Device (cpu, cuda or auto)"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:285
+#: src/teikr/ui/config_window.py:297
 msgid "Save Config"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:388 src/teikr/ui/config_window.py:415
+#: src/teikr/ui/config_window.py:403 src/teikr/ui/config_window.py:416 src/teikr/ui/config_window.py:440
 msgid "Config Validation Error"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:389
+#: src/teikr/ui/config_window.py:404
 msgid "A new path variable needs both a name and a value."
 msgstr ""
 
-#: src/teikr/ui/config_window.py:407
+#: src/teikr/ui/config_window.py:432
 msgid "Save Failed"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:408
+#: src/teikr/ui/config_window.py:433
 msgid ""
 "Could not write config file:\n"
 "\n"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:416
+#: src/teikr/ui/config_window.py:441
 msgid ""
 "Fix these fields before saving:\n"
 "\n"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:431
+#: src/teikr/ui/config_window.py:463 src/teikr/ui/config_window.py:470
 msgid "Config Saved"
 msgstr ""
 
-#: src/teikr/ui/config_window.py:432
+#: src/teikr/ui/config_window.py:464
+msgid "The settings were saved, but a stored API key could not be changed. See the log for details."
+msgstr ""
+
+#: src/teikr/ui/config_window.py:471
 msgid ""
 "Settings saved successfully.\n"
 "\n"
@@ -1579,11 +1872,11 @@ msgstr ""
 msgid "Prompt Config"
 msgstr ""
 
-#: src/teikr/ui/app_window/sidebar_panel.py:419 src/teikr/ui/prompts/prompt_generator_window.py:54
+#: src/teikr/ui/app_window/sidebar_panel.py:419 src/teikr/ui/prompts/prompt_generator_window.py:63
 msgid "Prompt Generator"
 msgstr ""
 
-#: src/teikr/ui/app_window/sidebar_panel.py:430 src/teikr/ui/prompts/image_to_prompt_window.py:56
+#: src/teikr/ui/app_window/sidebar_panel.py:430 src/teikr/ui/prompts/image_to_prompt_window.py:67
 msgid "Image to Prompt"
 msgstr ""
 
@@ -1653,11 +1946,15 @@ msgstr ""
 msgid "Per-run regex filter: any generated concept matching this pattern is removed from the prompt"
 msgstr ""
 
-#: src/teikr/ui/app_window/sidebar_panel.py:756
+#: src/teikr/ui/app_window/sidebar_panel.py:580
+msgid "Preset carried an unrecognised prompt mode: {0}"
+msgstr ""
+
+#: src/teikr/ui/app_window/sidebar_panel.py:760
 msgid "Password Cancelled"
 msgstr ""
 
-#: src/teikr/ui/app_window/sidebar_panel.py:757
+#: src/teikr/ui/app_window/sidebar_panel.py:761
 msgid "Password cancelled or incorrect, revert to previous mode"
 msgstr ""
 
@@ -1685,7 +1982,7 @@ msgstr ""
 msgid "Expansions Window Error"
 msgstr ""
 
-#: src/teikr/ui/app_window/window_launcher.py:123 tests/ui/test_window_launcher.py:219
+#: src/teikr/ui/app_window/window_launcher.py:123 tests/ui/test_window_launcher.py:221
 msgid "Prompt Config Window Error"
 msgstr ""
 
@@ -1701,39 +1998,39 @@ msgstr ""
 msgid "Image to Prompt Window Error"
 msgstr ""
 
-#: src/teikr/ui/app_window/window_launcher.py:153
+#: src/teikr/ui/app_window/window_launcher.py:153 src/teikr/ui/app_window/window_launcher.py:160
 msgid "Config Window Error"
 msgstr ""
 
-#: src/teikr/ui/app_window/window_launcher.py:162
+#: src/teikr/ui/app_window/window_launcher.py:169
 msgid "Models Window Error"
 msgstr ""
 
-#: src/teikr/ui/app_window/window_launcher.py:168
+#: src/teikr/ui/app_window/window_launcher.py:175
 msgid "Model Presets Window Error"
 msgstr ""
 
-#: src/teikr/ui/app_window/window_launcher.py:174
+#: src/teikr/ui/app_window/window_launcher.py:181
 msgid "LoRA Models Window Error"
 msgstr ""
 
-#: src/teikr/ui/app_window/window_launcher.py:180
+#: src/teikr/ui/app_window/window_launcher.py:187
 msgid "ControlNet Adapters Window Error"
 msgstr ""
 
-#: src/teikr/ui/app_window/window_launcher.py:186
+#: src/teikr/ui/app_window/window_launcher.py:193
 msgid "IPAdapter Adapters Window Error"
 msgstr ""
 
-#: src/teikr/ui/app_window/window_launcher.py:192
+#: src/teikr/ui/app_window/window_launcher.py:199
 msgid "Source Prompt Adapters Window Error"
 msgstr ""
 
-#: src/teikr/ui/app_window/window_launcher.py:201
+#: src/teikr/ui/app_window/window_launcher.py:208
 msgid "Runs Window Error"
 msgstr ""
 
-#: src/teikr/ui/app_window/window_launcher.py:218 tests/ui/test_window_launcher.py:236
+#: src/teikr/ui/app_window/window_launcher.py:225 tests/ui/test_window_launcher.py:238
 msgid "Password Admin Window Error"
 msgstr ""
 
@@ -1995,6 +2292,182 @@ msgstr ""
 msgid ""
 "The password is stored with quantum-safe (OQS) encryption, which this build does not include, so protected actions "
 "are unavailable. Use a build made with OQS support."
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:56
+msgid "Ollama"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:57
+msgid "OpenAI-compatible (Basalt, llama.cpp, LM Studio, vLLM)"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:58
+msgid "Anthropic (Claude, paid)"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:109
+msgid "Use an LLM"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:115 src/teikr/ui/prompts/image_to_prompt_window.py:112
+msgid "Backend"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:118
+msgid "Server URL (blank = default)"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:122 src/teikr/ui/runs/runs_window.py:157 src/teikr/ui/runs/runs_window.py:166
+#: src/teikr/ui/runs/runs_window.py:442
+msgid "Model"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:126
+msgid "blank = the model above"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:127
+msgid "Has to be a model that can read images."
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:128
+msgid "Model for images"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:132
+msgid "API key"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:138
+msgid " s"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:139
+msgid "Models that reason before answering get at least 300 seconds."
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:140
+msgid "Timeout"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:145
+msgid "Model default"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:146
+msgid "Context size in tokens. Raise it if responses are cut off."
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:147
+msgid "Context size (Ollama)"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:150
+msgid "e.g. 10m, or -1 to keep the model loaded"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:152
+msgid "0 frees the video memory for image generation after every request; the model is then loaded again for each one."
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:155
+msgid "Keep model loaded (Ollama)"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:159
+msgid "No limit"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:160
+msgid "Applies to servers on other machines only."
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:161
+msgid "Requests per day"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:165
+msgid "This server is on another machine: prompt texts and images are sent there."
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:170
+msgid "Test Connection"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:176
+msgid "Restore LLM Defaults"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:244
+msgid "required for this server"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:246
+msgid "blank = first model the server lists"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:252
+msgid "stored for this server; blank keeps it"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:254
+msgid "none stored for this server"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:273
+msgid "Testing {0}..."
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:290
+msgid "Test failed: {0}"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:296 tests/ui/test_llm_settings_tab.py:219
+msgid "Not reachable: {0}"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:298
+msgid "Reachable."
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:298
+msgid "Reachable, but not ready: {0}"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:301
+msgid "Could not list models: {0}"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:303
+msgid "The server lists no models."
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:310
+msgid "Models: {0}"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:313 tests/ui/test_llm_settings_tab.py:214 tests/ui/test_llm_settings_tab.py:215
+msgid "The model \"{0}\" is not among them."
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:333
+msgid "A server on another machine needs a model name. Test Connection lists its models."
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:348 src/teikr/ui/prompts/image_to_prompt_window.py:180
+#: src/teikr/ui/prompts/prompt_generator_window.py:118
+msgid "LLM Settings"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_settings_tab.py:349
+msgid ""
+"{0} is on another machine. Prompt texts and images are sent there, and the provider may charge for each request. Use "
+"this server?"
+msgstr ""
+
+#: src/teikr/ui/llm/llm_worker.py:61
+msgid "LLM request failed: {0}"
 msgstr ""
 
 #: src/teikr/ui/models/model_presets_window.py:83
@@ -3846,148 +4319,181 @@ msgstr ""
 msgid "Enter tag text:"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:81
+#: src/teikr/ui/prompts/image_to_prompt_window.py:93
 msgid "Generate prompt text from an image using selectable backends. This does not start image generation."
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:90
+#: src/teikr/ui/prompts/image_to_prompt_window.py:102
 msgid "Image"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:93
+#: src/teikr/ui/prompts/image_to_prompt_window.py:105
 msgid "Browse"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:100
-msgid "Backend"
-msgstr ""
-
-#: src/teikr/ui/prompts/image_to_prompt_window.py:102
+#: src/teikr/ui/prompts/image_to_prompt_window.py:114
 msgid "Captioner (BLIP)"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:103
+#: src/teikr/ui/prompts/image_to_prompt_window.py:115
 msgid "Fast Tagger"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:104
+#: src/teikr/ui/prompts/image_to_prompt_window.py:116
 msgid "VLM"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:109
+#: src/teikr/ui/prompts/image_to_prompt_window.py:117
+msgid "LLM (server)"
+msgstr ""
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:122
 msgid "Include Negative Prompt"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:121
+#: src/teikr/ui/prompts/image_to_prompt_window.py:134
 msgid "VLM Model"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:126
+#: src/teikr/ui/prompts/image_to_prompt_window.py:139
 msgid "Unload Model"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:128
+#: src/teikr/ui/prompts/image_to_prompt_window.py:141
 msgid "Free the VLM's video memory for image generation. It reloads on next use."
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:136
+#: src/teikr/ui/prompts/image_to_prompt_window.py:153
 msgid "Prompt Hint (optional)"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:143
+#: src/teikr/ui/prompts/image_to_prompt_window.py:160
 msgid "Generate Prompt from Image"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:147 src/teikr/ui/prompts/prompt_generator_window.py:90
+#: src/teikr/ui/prompts/image_to_prompt_window.py:163 src/teikr/ui/prompts/prompt_generator_window.py:133
+msgid "Stop"
+msgstr ""
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:167 src/teikr/ui/prompts/prompt_generator_window.py:105
 msgid "Copy Positive"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:151 src/teikr/ui/prompts/prompt_generator_window.py:94
+#: src/teikr/ui/prompts/image_to_prompt_window.py:171 src/teikr/ui/prompts/prompt_generator_window.py:109
 msgid "Copy Negative"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:155
+#: src/teikr/ui/prompts/image_to_prompt_window.py:175
 msgid "Apply Positive to Main UI"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:163
+#: src/teikr/ui/prompts/image_to_prompt_window.py:186
 msgid "Positive Prompt"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:168
+#: src/teikr/ui/prompts/image_to_prompt_window.py:191
 msgid "Negative Prompt"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:173
+#: src/teikr/ui/prompts/image_to_prompt_window.py:196
 msgid "No output yet."
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:195
+#: src/teikr/ui/prompts/image_to_prompt_window.py:221
 msgid "Select Image"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:197
+#: src/teikr/ui/prompts/image_to_prompt_window.py:223
 msgid "Images (*.png *.jpg *.jpeg *.webp *.bmp *.avif *.heic *.heif *.jxl);;All files (*.*)"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:228
+#: src/teikr/ui/prompts/image_to_prompt_window.py:254 src/teikr/ui/prompts/image_to_prompt_window.py:435
+#: src/teikr/ui/prompts/prompt_generator_window.py:244
+msgid "The LLM is switched off. Switch it on in the LLM settings."
+msgstr ""
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:259
+msgid "LLM unavailable: {0}"
+msgstr ""
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:261
+msgid "Server: {0} · Model: {1}"
+msgstr ""
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:262
+msgid "server default"
+msgstr ""
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:264
+msgid "The image is sent to this server on another machine, without its metadata."
+msgstr ""
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:287
 msgid "VLM model unloaded."
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:310
+#: src/teikr/ui/prompts/image_to_prompt_window.py:369
 msgid "Select an image first."
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:329
+#: src/teikr/ui/prompts/image_to_prompt_window.py:396
 msgid "updated"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:329
+#: src/teikr/ui/prompts/image_to_prompt_window.py:396
 msgid "unchanged"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:333
+#: src/teikr/ui/prompts/image_to_prompt_window.py:400
 msgid "Generated ({0}: {1}) using backend: {2} [{3}]"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:348
+#: src/teikr/ui/prompts/image_to_prompt_window.py:415
 msgid "Fast tagger returned no tags; try a lower threshold."
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:352
+#: src/teikr/ui/prompts/image_to_prompt_window.py:421
 msgid "Backend Not Configured"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:360
+#: src/teikr/ui/prompts/image_to_prompt_window.py:421
 msgid "Image to Prompt Error"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:374
+#: src/teikr/ui/prompts/image_to_prompt_window.py:450 src/teikr/ui/prompts/prompt_generator_window.py:256
+msgid "Waiting for the model…"
+msgstr ""
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:467 src/teikr/ui/prompts/prompt_generator_window.py:303
+msgid "Stopped."
+msgstr ""
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:477
 msgid "Failed using backend: {0} [{1}]"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:394
+#: src/teikr/ui/prompts/image_to_prompt_window.py:497
 msgid "Generating with backend: {0}…"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:416
+#: src/teikr/ui/prompts/image_to_prompt_window.py:519
 msgid "Image to prompt generation did not complete."
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:424
+#: src/teikr/ui/prompts/image_to_prompt_window.py:527
 msgid "Nothing to copy."
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:429 src/teikr/ui/prompts/prompt_generator_window.py:178
-#: tests/ui/test_prompt_generator_window.py:92
+#: src/teikr/ui/prompts/image_to_prompt_window.py:532 src/teikr/ui/prompts/prompt_generator_window.py:317
+#: tests/ui/test_prompt_generator_window.py:110
 msgid "Copied to clipboard"
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:434
+#: src/teikr/ui/prompts/image_to_prompt_window.py:537
 msgid "No positive prompt to apply."
 msgstr ""
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:437
+#: src/teikr/ui/prompts/image_to_prompt_window.py:540
 msgid "Applied positive prompt to main UI"
 msgstr ""
 
@@ -4204,53 +4710,97 @@ msgstr ""
 msgid "{percent}%"
 msgstr ""
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:77
+#: src/teikr/ui/prompts/prompt_generator_window.py:92
 msgid ""
 "Generate one prompt at a time using current UI settings. This does not run image generation and does not modify "
 "prompt history unless you click \"Save to Prompt History\"."
 msgstr ""
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:86
+#: src/teikr/ui/prompts/prompt_generator_window.py:101
 msgid "Generate One Prompt"
 msgstr ""
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:98
+#: src/teikr/ui/prompts/prompt_generator_window.py:113
 msgid "Save to Prompt History"
 msgstr ""
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:105
+#: src/teikr/ui/prompts/prompt_generator_window.py:124
+msgid "Improve with LLM"
+msgstr ""
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:126
+msgid "Suggest a better positive prompt. Nothing changes until you apply the suggestion."
+msgstr ""
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:131
+msgid "What to change (optional), e.g. more mood, fewer details"
+msgstr ""
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:140
 msgid "Generated Positive Prompt"
 msgstr ""
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:110
+#: src/teikr/ui/prompts/prompt_generator_window.py:149
+msgid "Suggestion"
+msgstr ""
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:154
+msgid "Apply Suggestion"
+msgstr ""
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:157
+msgid "Discard"
+msgstr ""
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:166
 msgid "Generated Negative Prompt"
 msgstr ""
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:115
+#: src/teikr/ui/prompts/prompt_generator_window.py:171
 msgid "No prompt generated yet."
 msgstr ""
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:167
+#: src/teikr/ui/prompts/prompt_generator_window.py:230
 msgid "Generated a new prompt."
 msgstr ""
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:169
+#: src/teikr/ui/prompts/prompt_generator_window.py:232
 msgid "Prompt Generation Error"
 msgstr ""
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:173
-msgid "Nothing to copy. Generate a prompt first."
-msgstr ""
-
-#: src/teikr/ui/prompts/prompt_generator_window.py:182
+#: src/teikr/ui/prompts/prompt_generator_window.py:241 src/teikr/ui/prompts/prompt_generator_window.py:321
 msgid "Generate a prompt first."
 msgstr ""
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:190
+#: src/teikr/ui/prompts/prompt_generator_window.py:275
+msgid "No suggestion."
+msgstr ""
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:276
+msgid "LLM Error"
+msgstr ""
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:279
+msgid "The suggestion is ready. Apply or discard it, or ask again."
+msgstr ""
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:293
+msgid "Applied the suggestion."
+msgstr ""
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:297
+msgid "Discarded the suggestion."
+msgstr ""
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:312
+msgid "Nothing to copy. Generate a prompt first."
+msgstr ""
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:329
 msgid "Nothing to save."
 msgstr ""
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:193
+#: src/teikr/ui/prompts/prompt_generator_window.py:332
 msgid "Saved generated prompt to prompt history"
 msgstr ""
 
@@ -4268,10 +4818,6 @@ msgstr ""
 
 #: src/teikr/ui/runs/runs_window.py:152 src/teikr/ui/runs/runs_window.py:272
 msgid "Status: Idle"
-msgstr ""
-
-#: src/teikr/ui/runs/runs_window.py:157 src/teikr/ui/runs/runs_window.py:166 src/teikr/ui/runs/runs_window.py:442
-msgid "Model"
 msgstr ""
 
 #: src/teikr/ui/runs/runs_window.py:157 src/teikr/ui/runs/runs_window.py:166 src/teikr/ui/runs/runs_window.py:442

@@ -152,6 +152,13 @@ class WindowLauncher:
             return ConfigWindow
         self._focus_or_open(load, _("Config Window Error"))
 
+    def open_llm_settings(self) -> None:
+        """Open the Config window on its LLM tab."""
+        def load():
+            from teikr.ui.config_window import ConfigWindow
+            return ConfigWindow
+        self._focus_or_open(load, _("Config Window Error"), tab=1)
+
     # ------------------------------------------------------------------
     # Models / Adapters
     # ------------------------------------------------------------------

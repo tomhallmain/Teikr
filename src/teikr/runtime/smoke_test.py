@@ -201,6 +201,15 @@ class SmokeTest:
                 raise ValueError(f"German text scored {scores}")
             return f"de {scores[0][1]:.2f}"
 
+        def llm_clients():
+            # Constructing a client opens no connection.
+            from extensions.llm import LLMClient
+            from teikr.llm.settings import PURPOSE_PROMPT, TEXT_BACKENDS, llm_settings_from_config
+
+            for name in TEXT_BACKENDS:
+                LLMClient(llm_settings_from_config(PURPOSE_PROMPT, backend=name, api_key=""))
+            return ", ".join(TEXT_BACKENDS)
+
         self.check_call("websocket-client", websocket)
         self.check_call("torch", torch)
         self.check_call("transformers", transformers)
@@ -208,6 +217,7 @@ class SmokeTest:
         self.check_call("huggingface_hub", huggingface_hub)
         self.check_call("mcp", mcp)
         self.check_call("lingua", lingua)
+        self.check_call("LLM clients", llm_clients)
 
     def result(self) -> int:
         """Exit code: 0 if every check passed."""

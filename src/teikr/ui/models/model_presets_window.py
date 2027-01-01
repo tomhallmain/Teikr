@@ -140,7 +140,7 @@ class PresetModifyWindow(SmartDialog):
         tab_ctrl_row = QHBoxLayout()
         self._mode_combo = QComboBox()
         self._mode_combo.addItem(_WILDCARD_LABEL, _WILDCARD_KEY)
-        for mode in PromptMode:
+        for mode in PromptMode.selectable():
             self._mode_combo.addItem(mode.value, mode.value)
         tab_ctrl_row.addWidget(self._mode_combo)
         add_tab_btn = QPushButton(_("Add mode tab"))

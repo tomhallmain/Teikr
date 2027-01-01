@@ -143,6 +143,8 @@ ROUTES = [
      None, "Image to Prompt Window Error", None),
     ("open_config_window", "teikr.ui.config_window", "ConfigWindow",
      None, "Config Window Error", None),
+    ("open_llm_settings", "teikr.ui.config_window", "ConfigWindow",
+     1, "Config Window Error", None),
     ("open_models_window", "teikr.ui.models.models_window", "ModelsWindow",
      None, "Models Window Error", None),
     ("open_model_presets_window", "teikr.ui.models.model_presets_window", "ModelPresetsWindow",

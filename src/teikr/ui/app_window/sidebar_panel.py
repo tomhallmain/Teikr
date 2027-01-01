@@ -452,7 +452,7 @@ class SidebarPanel(QWidget):
         mode_row.addWidget(QLabel(_("Prompt Mode")))
         self.prompt_mode_combo = QComboBox()
         self.prompt_mode_combo.addItems(PromptMode.display_values())
-        starting_mode = runner_cfg.prompter_config.prompt_mode.display()
+        starting_mode = runner_cfg.prompter_config.prompt_mode.for_selection().display()
         idx = self.prompt_mode_combo.findText(starting_mode)
         if idx >= 0:
             self.prompt_mode_combo.setCurrentIndex(idx)
@@ -573,7 +573,11 @@ class SidebarPanel(QWidget):
 
     def set_widgets_from_preset(self, preset, manual: bool = True) -> None:
         """Apply a preset to the UI widgets."""
-        self.prompt_mode_combo.setCurrentText(preset.prompt_mode)
+        # A preset holds the mode's name; the combo lists display texts.
+        try:
+            self.prompt_mode_combo.setCurrentText(PromptMode.get(preset.prompt_mode).for_selection().display())
+        except Exception:
+            logger.warning(_("Preset carried an unrecognised prompt mode: {0}").format(preset.prompt_mode))
         self.positive_tags_box.setPlainText(preset.positive_tags)
         self.negative_tags_box.setPlainText(preset.negative_tags)
         self.edit_suffix_entry.setText(getattr(preset, 'edit_suffix', ''))

@@ -11,6 +11,7 @@ class ImageToPromptBackend(str, Enum):
     FAST_TAGGER = "fast_tagger"
     CAPTIONER = "captioner"
     VLM = "vlm"
+    LLM = "llm"
 
 
 @dataclass(slots=True)

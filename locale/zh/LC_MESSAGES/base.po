@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-12-12 23:13-0500\n"
-"PO-Revision-Date: 2026-12-30 16:16-0500\n"
+"PO-Revision-Date: 2026-12-31 21:05-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: zh Team <<EMAIL>>\n"
 "Language: zh\n"
@@ -23,6 +23,180 @@ msgstr "启动错误"
 #: app_gui.py:272
 msgid "Failed to create main window:"
 msgstr "无法创建主窗口:"
+
+#: extensions/llm/client.py:217
+msgid "LLM failure count increased to {0} for \"{1}\""
+msgstr "\"{1}\" 的 LLM 失败次数增加到 {0}"
+
+#: extensions/llm/client.py:267
+msgid "The LLM server at {0} lists no models"
+msgstr "{0} 处的 LLM 服务器未列出任何模型"
+
+#: extensions/llm/client.py:282
+msgid "The configured LLM does not accept images"
+msgstr "配置的 LLM 不接受图像"
+
+#: extensions/llm/client.py:284
+msgid "The configured LLM does not accept video"
+msgstr "配置的 LLM 不接受视频"
+
+#: extensions/llm/client.py:286
+msgid "The configured LLM does not accept documents"
+msgstr "配置的 LLM 不接受文档"
+
+#: extensions/llm/client.py:288
+msgid "The configured LLM does not accept audio"
+msgstr "配置的 LLM 不接受音频"
+
+#: extensions/llm/client.py:327
+msgid ""
+"The LLM server at {0} failed {1} times in a row; requests resume after a "
+"pause"
+msgstr "{0} 处的 LLM 服务器已连续失败 {1} 次；暂停后请求将恢复"
+
+#: extensions/llm/client.py:360
+msgid "The {0} server at {1} does not know the model \"{2}\": {3}"
+msgstr "{1} 上的 {0} 服务器不认识模型 \"{2}\"：{3}"
+
+#: extensions/llm/client.py:373
+msgid "LLM generation failed: {0}"
+msgstr "LLM 生成失败：{0}"
+
+#: extensions/llm/client.py:420
+msgid "The LLM did not finish within {0} seconds"
+msgstr "LLM 未在 {0} 秒内完成"
+
+#: extensions/llm/client.py:490
+msgid "Could not write the LLM prompt/response history: {0}"
+msgstr "无法写入 LLM 提示词/响应历史记录: {0}"
+
+#: extensions/llm/json_extract.py:63
+msgid "The LLM response contains no JSON object"
+msgstr "LLM 响应中不包含 JSON 对象"
+
+#: extensions/llm/json_extract.py:67
+msgid "The LLM response has no JSON key \"{0}\""
+msgstr "LLM 响应中没有 JSON 键 \"{0}\""
+
+#: extensions/llm/media.py:107
+msgid "Cannot read the image {0}: {1}"
+msgstr "无法读取图像 {0}：{1}"
+
+#: extensions/llm/media.py:150
+msgid "{0} is not a video type the LLM can read"
+msgstr "{0} 不是 LLM 可以读取的视频类型"
+
+#: extensions/llm/media.py:154
+msgid "Cannot read the video {0}: {1}"
+msgstr "无法读取视频 {0}：{1}"
+
+#: extensions/llm/media.py:157
+msgid "The video {0} is larger than {1} MB"
+msgstr "视频 {0} 大于 {1} MB"
+
+#: extensions/llm/transport.py:99 extensions/llm/transport.py:106
+msgid "The LLM server at {0} did not respond within {1} seconds"
+msgstr "{0} 上的 LLM 服务器在 {1} 秒内未响应"
+
+#: extensions/llm/transport.py:102 extensions/llm/transport.py:109
+msgid "Cannot reach the LLM server at {0}: {1}"
+msgstr "无法访问 {0} 上的 LLM 服务器: {1}"
+
+#: extensions/llm/transport.py:129
+msgid "The LLM server at {0} answered HTTP {1}: {2}"
+msgstr "{0} 上的 LLM 服务器返回 HTTP {1}：{2}"
+
+#: extensions/llm/transport.py:140
+msgid "The LLM server at {0} sent a response that is not JSON: {1}"
+msgstr "{0} 处的 LLM 服务器发送了非 JSON 响应：{1}"
+
+#: extensions/llm/transport.py:154
+msgid "The LLM server stopped sending for {0} seconds"
+msgstr "LLM 服务器已停止发送 {0} 秒"
+
+#: extensions/llm/transport.py:159
+msgid "The LLM response stream broke off: {0}"
+msgstr "LLM 响应流已中断: {0}"
+
+#: extensions/llm/usage.py:93
+msgid "The daily limit of {0} LLM requests to {1} is reached"
+msgstr "对 {1} 的每日 {0} 次 LLM 请求限制已达上限"
+
+#: extensions/llm/backends/__init__.py:35
+msgid "The LLM backend \"{0}\" is not available yet"
+msgstr "LLM 后端 \"{0}\" 尚不可用"
+
+#: extensions/llm/backends/anthropic.py:77
+msgid "This LLM backend does not accept {0}"
+msgstr "此 LLM 后端不接受 {0}"
+
+#: extensions/llm/backends/anthropic.py:162
+msgid "The model {0} rejected adaptive thinking; sending requests without it"
+msgstr "模型 {0} 拒绝了自适应思考；在不使用它的情况下发送请求"
+
+#: extensions/llm/backends/anthropic.py:206
+#: extensions/llm/backends/openai_compat.py:281
+msgid "The LLM server sent a stream event that is not JSON: {0}"
+msgstr "LLM 服务器发送了非 JSON 的流事件：{0}"
+
+#: extensions/llm/backends/anthropic.py:213
+#: extensions/llm/backends/openai_compat.py:287
+msgid "The LLM server reported an error: {0}"
+msgstr "LLM 服务器报告了一个错误：{0}"
+
+#: extensions/llm/backends/ollama.py:57
+msgid "Ollama accepts images only, not video or documents"
+msgstr "Ollama 仅接受图像，不接受视频或文档"
+
+#: extensions/llm/backends/ollama.py:181
+msgid ""
+"Ollama at {0} rejected the reasoning setting; sending requests without it"
+msgstr "{0} 上的 Ollama 拒绝了 reasoning 设置；将在不携带该设置的情况下发送请求"
+
+#: extensions/llm/backends/ollama.py:185
+msgid ""
+"Ollama at {0} rejected token probabilities; sending requests without them"
+msgstr "{0} 上的 Ollama 拒绝了 token 概率;发送请求时不带 token 概率"
+
+#: extensions/llm/backends/ollama.py:218
+msgid "Ollama reported an error: {0}"
+msgstr "Ollama 报告了错误：{0}"
+
+#: extensions/llm/backends/ollama.py:230
+msgid "Ollama sent a stream line that is not JSON: {0}"
+msgstr "Ollama 发送了非 JSON 的流数据行：{0}"
+
+#: extensions/llm/backends/openai_compat.py:101
+msgid "This LLM backend does not accept documents"
+msgstr "此 LLM 后端不接受文档"
+
+#: extensions/llm/backends/openai_compat.py:103
+msgid "This LLM backend does not accept audio"
+msgstr "此 LLM 后端不接受音频"
+
+#: extensions/llm/backends/openai_compat.py:231
+msgid "The LLM server at {0} rejected some request fields; adjusted: {1}"
+msgstr "{0} 的 LLM 服务器拒绝了部分请求字段；已调整：{1}"
+
+#: extensions/llm/backends/openai_compat.py:260
+msgid "The LLM response contains no choices"
+msgstr "LLM 响应不包含任何选项"
+
+#: extensions/llm/backends/systemone.py:62
+msgid "The audio service needs a question"
+msgstr "音频服务需要一个问题"
+
+#: extensions/llm/backends/systemone.py:67
+msgid "The audio service accepts audio only"
+msgstr "音频服务仅接受音频"
+
+#: extensions/llm/backends/systemone.py:70
+msgid "The audio service needs an audio file"
+msgstr "音频服务需要音频文件"
+
+#: extensions/llm/backends/systemone.py:104
+msgid "The audio service sent no probability: {0}"
+msgstr "音频服务未发送概率：{0}"
 
 #: lib/custom_title_bar.py:158
 msgid "Minimize"
@@ -191,371 +365,371 @@ msgstr "列表"
 msgid "Improve"
 msgstr "改进"
 
-#: src/teikr/globals.py:73
+#: src/teikr/globals.py:83
 msgid "Remove word/phrase (only the blacklisted part)"
 msgstr "删除单词/短语（只删除黑名单部分）"
 
-#: src/teikr/globals.py:74
+#: src/teikr/globals.py:84
 msgid "Remove entire tag (if any part matches)"
 msgstr "移除整个标签（如果有任何部分匹配）"
 
-#: src/teikr/globals.py:75
+#: src/teikr/globals.py:85
 msgid "Replace word/phrase (with a random allowed word)"
 msgstr "将单词/短语替换为（一个随机的允许词）"
 
-#: src/teikr/globals.py:76
+#: src/teikr/globals.py:86
 msgid "Fail prompt (block generation)"
 msgstr "失败提示（阻止所有生成）"
 
-#: src/teikr/globals.py:77
+#: src/teikr/globals.py:87
 msgid "Log only (do not remove, just log)"
 msgstr "仅记录（不删除，仅记录）"
 
-#: src/teikr/globals.py:109 src/teikr/globals.py:134
+#: src/teikr/globals.py:119 src/teikr/globals.py:144
 msgid "Disallow"
 msgstr "禁止"
 
-#: src/teikr/globals.py:110 src/teikr/globals.py:135
+#: src/teikr/globals.py:120 src/teikr/globals.py:145
 msgid "Allow in NSFW"
 msgstr "在不适合工作场所的模式下显示"
 
-#: src/teikr/globals.py:170
+#: src/teikr/globals.py:180
 msgid "All visual media"
 msgstr "所有视觉媒体"
 
-#: src/teikr/globals.py:171
+#: src/teikr/globals.py:181
 msgid "Text to Image"
 msgstr "文本到图像"
 
-#: src/teikr/globals.py:172 src/teikr/globals.py:373
+#: src/teikr/globals.py:182 src/teikr/globals.py:383
 msgid "Image to Image"
 msgstr "图像到图像"
 
-#: src/teikr/globals.py:173
+#: src/teikr/globals.py:183
 msgid "Image to Text"
 msgstr "图片到文字"
 
-#: src/teikr/globals.py:174
+#: src/teikr/globals.py:184
 msgid "Image Classification"
 msgstr "图像分类"
 
-#: src/teikr/globals.py:175
+#: src/teikr/globals.py:185
 msgid "Zero-shot Image Classification"
 msgstr "零样本图像分类"
 
-#: src/teikr/globals.py:176
+#: src/teikr/globals.py:186
 msgid "Object Detection"
 msgstr "目标检测"
 
-#: src/teikr/globals.py:177
+#: src/teikr/globals.py:187
 msgid "Image Segmentation"
 msgstr "图像分割"
 
-#: src/teikr/globals.py:178
+#: src/teikr/globals.py:188
 msgid "Depth Estimation"
 msgstr "深度估计"
 
-#: src/teikr/globals.py:179
+#: src/teikr/globals.py:189
 msgid "Visual Question Answering"
 msgstr "视觉问题问答"
 
-#: src/teikr/globals.py:180
+#: src/teikr/globals.py:190
 msgid "Video Classification"
 msgstr "视频分类"
 
-#: src/teikr/globals.py:181
+#: src/teikr/globals.py:191
 msgid "Text to Video"
 msgstr "文本到视频"
 
-#: src/teikr/globals.py:182
+#: src/teikr/globals.py:192
 msgid "Image Feature Extraction"
 msgstr "图像特征提取"
 
-#: src/teikr/globals.py:213 src/teikr/ui/models/models_window.py:257
+#: src/teikr/globals.py:223 src/teikr/ui/models/models_window.py:257
 msgid "Downloads"
 msgstr "总下载量"
 
-#: src/teikr/globals.py:214 src/teikr/ui/models/models_window.py:257
+#: src/teikr/globals.py:224 src/teikr/ui/models/models_window.py:257
 msgid "Likes"
 msgstr "点赞"
 
-#: src/teikr/globals.py:215
+#: src/teikr/globals.py:225
 msgid "Last Modified"
 msgstr "最后修改的日期"
 
-#: src/teikr/globals.py:216
+#: src/teikr/globals.py:226
 msgid "Created At"
 msgstr "创建时间"
 
-#: src/teikr/globals.py:217
+#: src/teikr/globals.py:227
 msgid "Trending Score"
 msgstr "趋势得分"
 
-#: src/teikr/globals.py:241
+#: src/teikr/globals.py:251
 msgid "Descending"
 msgstr "向下"
 
-#: src/teikr/globals.py:242
+#: src/teikr/globals.py:252
 msgid "Ascending"
 msgstr "升迁"
 
-#: src/teikr/globals.py:367
+#: src/teikr/globals.py:377
 msgid "Simple Image Gen"
 msgstr "简单生成图像"
 
-#: src/teikr/globals.py:368
+#: src/teikr/globals.py:378
 msgid "Simple Image Gen Lora"
 msgstr "LoRA 简单图像生成"
 
-#: src/teikr/globals.py:369
+#: src/teikr/globals.py:379
 msgid "Simple Image Gen Tiled Upscale"
 msgstr "简单生成拼接放大图像"
 
-#: src/teikr/globals.py:370
+#: src/teikr/globals.py:380
 msgid "Ella"
 msgstr "ELLA"
 
-#: src/teikr/globals.py:371
+#: src/teikr/globals.py:381
 msgid "Instant Lora"
 msgstr "即时LoRA"
 
-#: src/teikr/globals.py:372 src/teikr/ui/models/recent_adapters_window.py:283
+#: src/teikr/globals.py:382 src/teikr/ui/models/recent_adapters_window.py:283
 msgid "IP Adapter"
 msgstr "IP适配器"
 
-#: src/teikr/globals.py:374
+#: src/teikr/globals.py:384
 msgid "Image Edit"
 msgstr "图片编辑"
 
-#: src/teikr/globals.py:375 src/teikr/ui/models/recent_adapters_window.py:282
+#: src/teikr/globals.py:385 src/teikr/ui/models/recent_adapters_window.py:282
 msgid "ControlNet"
 msgstr "控制网"
 
-#: src/teikr/globals.py:376
+#: src/teikr/globals.py:386
 msgid "Inpaint ClipSeg"
 msgstr "重绘 ClipSeg"
 
-#: src/teikr/globals.py:377
+#: src/teikr/globals.py:387
 msgid "Animate Diff"
 msgstr "AnimateDiff"
 
-#: src/teikr/globals.py:378
+#: src/teikr/globals.py:388
 msgid "Renoiser"
 msgstr "雷诺伊瑟"
 
-#: src/teikr/globals.py:379 src/teikr/globals.py:688
+#: src/teikr/globals.py:389 src/teikr/globals.py:706
 msgid "Turbo"
 msgstr "涡轮"
 
-#: src/teikr/globals.py:380
+#: src/teikr/globals.py:390
 msgid "Upscale Simple"
 msgstr "提升图像质量 简单"
 
-#: src/teikr/globals.py:381
+#: src/teikr/globals.py:391
 msgid "Upscale Better"
 msgstr "提升图像质量 更佳版本"
 
-#: src/teikr/globals.py:382
+#: src/teikr/globals.py:392
 msgid "Redo Prompt"
 msgstr "重新提示"
 
-#: src/teikr/globals.py:495 src/teikr/globals.py:556
+#: src/teikr/globals.py:505 src/teikr/globals.py:566
 msgid "Any"
 msgstr "任何"
 
-#: src/teikr/globals.py:496
+#: src/teikr/globals.py:506
 msgid "Euler"
 msgstr "欧拉"
 
-#: src/teikr/globals.py:497
+#: src/teikr/globals.py:507
 msgid "Euler Ancestral"
 msgstr "Euler Ancestral"
 
-#: src/teikr/globals.py:498
+#: src/teikr/globals.py:508
 msgid "DPM 2"
 msgstr "DPM 2"
 
-#: src/teikr/globals.py:499
+#: src/teikr/globals.py:509
 msgid "DPM 2 Ancestral"
 msgstr "DPM 2 Ancestral"
 
-#: src/teikr/globals.py:500
+#: src/teikr/globals.py:510
 msgid "DPM++ SDE"
 msgstr "DPM++ SDE"
 
-#: src/teikr/globals.py:501
+#: src/teikr/globals.py:511
 msgid "DPM++ SDE GPU"
 msgstr "DPM++ SDE GPU"
 
-#: src/teikr/globals.py:502
+#: src/teikr/globals.py:512
 msgid "DPM++ 2M"
 msgstr "DPM++ 2M"
 
-#: src/teikr/globals.py:503
+#: src/teikr/globals.py:513
 msgid "DPM++ 2M SDE"
 msgstr "DPM++ 2M SDE"
 
-#: src/teikr/globals.py:504
+#: src/teikr/globals.py:514
 msgid "DPM++ 2M SDE GPU"
 msgstr "DPM++ 2M SDE GPU"
 
-#: src/teikr/globals.py:505
+#: src/teikr/globals.py:515
 msgid "DPM++ 3M SDE"
 msgstr "DPM++ 3M SDE"
 
-#: src/teikr/globals.py:506
+#: src/teikr/globals.py:516
 msgid "DPM++ 3M SDE GPU"
 msgstr "DPM++ 3M SDE GPU"
 
-#: src/teikr/globals.py:507
+#: src/teikr/globals.py:517
 msgid "DDIM"
 msgstr "DDIM"
 
-#: src/teikr/globals.py:508
+#: src/teikr/globals.py:518
 msgid "DDPM"
 msgstr "DDPM"
 
-#: src/teikr/globals.py:509
+#: src/teikr/globals.py:519
 msgid "LCM"
 msgstr "LCM"
 
-#: src/teikr/globals.py:557
+#: src/teikr/globals.py:567
 msgid "Normal"
 msgstr "正常"
 
-#: src/teikr/globals.py:558
+#: src/teikr/globals.py:568
 msgid "Karras"
 msgstr "Karras"
 
-#: src/teikr/globals.py:559
+#: src/teikr/globals.py:569
 msgid "Simple"
 msgstr "简单"
 
-#: src/teikr/globals.py:560
+#: src/teikr/globals.py:570
 msgid "Exponential"
 msgstr "指数级"
 
-#: src/teikr/globals.py:561
+#: src/teikr/globals.py:571
 msgid "SGM Uniform"
 msgstr "SGM制服"
 
-#: src/teikr/globals.py:562
+#: src/teikr/globals.py:572
 msgid "DDIM Uniform"
 msgstr "DDIM制服"
 
-#: src/teikr/globals.py:685
+#: src/teikr/globals.py:703
 msgid "SD 1.5"
 msgstr "SD 1.5"
 
-#: src/teikr/globals.py:686
+#: src/teikr/globals.py:704
 msgid "SDXL"
 msgstr "SDXL"
 
-#: src/teikr/globals.py:687
+#: src/teikr/globals.py:705
 msgid "Illustrious"
 msgstr "Illustrious"
 
-#: src/teikr/globals.py:689
+#: src/teikr/globals.py:707
 msgid "Flux"
 msgstr "Flux"
 
-#: src/teikr/globals.py:690
+#: src/teikr/globals.py:708
 msgid "Flux.2 Klein 9B"
 msgstr "Flux.2 Klein 9B"
 
-#: src/teikr/globals.py:691
+#: src/teikr/globals.py:709
 msgid "Flux.2 Klein 4B"
 msgstr "Flux.2 Klein 4B"
 
-#: src/teikr/globals.py:692
+#: src/teikr/globals.py:710
 msgid "Flux.3"
 msgstr "Flux.3"
 
-#: src/teikr/globals.py:693
+#: src/teikr/globals.py:711
 msgid "Krea 2"
 msgstr "Krea 2"
 
-#: src/teikr/globals.py:694
+#: src/teikr/globals.py:712
 msgid "MiniMax H3"
 msgstr "MiniMax H3"
 
-#: src/teikr/globals.py:695
+#: src/teikr/globals.py:713
 msgid "Chroma"
 msgstr "Chroma"
 
-#: src/teikr/globals.py:696
+#: src/teikr/globals.py:714
 msgid "ZImageTurbo"
 msgstr "ZImageTurbo"
 
-#: src/teikr/globals.py:697
+#: src/teikr/globals.py:715
 msgid "Qwen"
 msgstr "Qwen"
 
-#: src/teikr/globals.py:698 src/teikr/ui/models/models_window.py:633
+#: src/teikr/globals.py:716 src/teikr/ui/models/models_window.py:633
 msgid "Unknown"
 msgstr "未知"
 
-#: src/teikr/globals.py:724
+#: src/teikr/globals.py:742
 msgid "1536"
 msgstr "1536"
 
-#: src/teikr/globals.py:725
+#: src/teikr/globals.py:743
 msgid "1328"
 msgstr "1328"
 
-#: src/teikr/globals.py:726
+#: src/teikr/globals.py:744
 msgid "1024"
 msgstr "1024"
 
-#: src/teikr/globals.py:727
+#: src/teikr/globals.py:745
 msgid "768"
 msgstr "768"
 
-#: src/teikr/globals.py:728
+#: src/teikr/globals.py:746
 msgid "512"
 msgstr "512"
 
-#: src/teikr/globals.py:768
+#: src/teikr/globals.py:786
 msgid "Open Application"
 msgstr "打开软件应用程序"
 
-#: src/teikr/globals.py:769
+#: src/teikr/globals.py:787
 msgid "NSFW/NSFL Prompt Modes"
 msgstr "NSFW/NSFL 提示模式"
 
-#: src/teikr/globals.py:770
+#: src/teikr/globals.py:788
 msgid "Take Prompt Mode (unfiltered image prompts)"
 msgstr "Take Prompt 模式（未过滤的图片提示）"
 
-#: src/teikr/globals.py:771
+#: src/teikr/globals.py:789
 msgid "Edit Blacklist"
 msgstr "编辑黑名单"
 
-#: src/teikr/globals.py:772
+#: src/teikr/globals.py:790
 msgid "Reveal Blacklist Concepts"
 msgstr "揭示黑名单概念"
 
-#: src/teikr/globals.py:773
+#: src/teikr/globals.py:791
 msgid "Edit Schedules"
 msgstr "编辑时间表"
 
-#: src/teikr/globals.py:774
+#: src/teikr/globals.py:792
 msgid "Edit Timed Schedules"
 msgstr "编辑定时计划"
 
-#: src/teikr/globals.py:775
+#: src/teikr/globals.py:793
 msgid "Edit Expansions"
 msgstr "编辑扩展"
 
-#: src/teikr/globals.py:776
+#: src/teikr/globals.py:794
 msgid "Edit Presets"
 msgstr "编辑预置"
 
-#: src/teikr/globals.py:777 src/teikr/ui/app_window/sidebar_panel.py:462
+#: src/teikr/globals.py:795 src/teikr/ui/app_window/sidebar_panel.py:462
 msgid "Edit Concepts"
 msgstr "编辑概念"
 
-#: src/teikr/globals.py:778
+#: src/teikr/globals.py:796
 msgid "Access Password Administration"
 msgstr "访问密码管理"
 
@@ -567,6 +741,35 @@ msgstr "[[~...]] 本次运行中，选项集将随机确定：{0}"
 msgid ""
 "Skipped redo of {0}: no prompt text found to check against the blacklist"
 msgstr "跳过了对 {0} 的重做：未找到与黑名单进行比对的提示文本"
+
+#: src/teikr/generators/cloud_api_key.py:48
+msgid "There is no API key for {0}. Enter it in the Config window."
+msgstr "{0} 没有 API 密钥。请在配置窗口中输入。"
+
+#: src/teikr/generators/cloud_api_key.py:104
+msgid ""
+"The stored API key '{0}' needs OQS, which this version of the application "
+"lacks"
+msgstr "存储的 API 密钥“{0}”需要 OQS，而此版本的应用程序中缺少该支持"
+
+#: src/teikr/generators/cloud_api_key.py:109
+msgid ""
+"The stored API key '{0}' is unreadable; enter it again in the Config window"
+msgstr "存储的 API 密钥“{0}”无法读取；请在配置窗口中重新输入"
+
+#: src/teikr/generators/cloud_api_key.py:135
+msgid "Could not update '{0}' in encrypted storage. {1}"
+msgstr "无法更新加密存储中的“{0}”。{1}"
+
+#: src/teikr/generators/cloud_api_key.py:145
+msgid ""
+"API keys are in encrypted storage but could not be removed from config.json "
+"({0}): {1}"
+msgstr "API 密钥位于加密存储中，但无法从 config.json 中删除（{0}）：{1}"
+
+#: src/teikr/generators/cloud_api_key.py:163
+msgid "Moved API keys from config.json to encrypted storage: {0}"
+msgstr "API 密钥已从config.json移至加密存储：{0}"
 
 #: src/teikr/image_to_prompt/providers/captioner_provider.py:61
 msgid ""
@@ -582,7 +785,7 @@ msgid ""
 "dependencies are installed."
 msgstr "未能初始化 BLIP captioner 后端。请确保已安装可选的 captioner 依赖项。"
 
-#: src/teikr/image_to_prompt/providers/llava_transformers.py:136
+#: src/teikr/image_to_prompt/providers/llava_transformers.py:95
 msgid ""
 "VLM backend requires torch + transformers. Install optional deps (e.g. `pip "
 "install -r requirements-optional.txt`). The VLM model class needs "
@@ -591,12 +794,75 @@ msgstr ""
 "VLM 后端需要 torch + transformers。安装可选依赖项（例如 `pip install -r requirements-"
 "optional.txt`）。VLM 模型类需要 transformers 4.36 或更高版本。"
 
-#: src/teikr/image_to_prompt/providers/llava_transformers.py:224
+#: src/teikr/image_to_prompt/providers/llava_transformers.py:183
 msgid ""
 "vlm_load_in_4bit is set but bitsandbytes and accelerate are not both "
 "installed. Install them, or turn the setting off to load at full precision."
 msgstr ""
 "vlm_load_in_4bit 已开启，但 bitsandbytes 和 accelerate 未同时安装。请安装它们，或关闭此设置以全精度加载。"
+
+#: src/teikr/image_to_prompt/providers/llm_provider.py:38
+msgid ""
+"{0}\n"
+"\n"
+"The model may not be able to read images. The LLM settings have a separate field for an image model."
+msgstr ""
+"{0}\n"
+"\n"
+"模型可能无法读取图像。LLM 设置中有用于图像模型的单独字段。"
+
+#: src/teikr/llm/api_key.py:50
+msgid "The stored LLM API key could not be read: {0}"
+msgstr "无法读取已存储的 LLM API 密钥：{0}"
+
+#: src/teikr/llm/api_key.py:54
+msgid ""
+"The stored LLM API key needs OQS, which this version of the application "
+"lacks"
+msgstr "存储的 LLM API 密钥需要 OQS，而此版本的应用程序缺少它"
+
+#: src/teikr/llm/api_key.py:62
+msgid ""
+"The stored LLM API key is unreadable; enter it again in the LLM settings"
+msgstr "存储的 LLM API 密钥无法读取；请在 LLM 设置中重新输入"
+
+#: src/teikr/llm/api_key.py:104
+msgid "Could not update the stored LLM API key: {0}"
+msgstr "无法更新已存储的 LLM API 密钥：{0}"
+
+#: src/teikr/llm/request.py:31
+msgid "LLM request ({0}): model {1}, {2:.1f} s, finish reason {3}"
+msgstr "LLM 请求 ({0}): 模型 {1}、{2:.1f} 秒、结束原因 {3}"
+
+#: src/teikr/llm/request.py:43
+msgid "The model declined: {0}"
+msgstr "模型拒绝: {0}"
+
+#: src/teikr/llm/request.py:46
+msgid ""
+"The model's answer was cut off ({0}). Try again, or raise the limits in the "
+"LLM settings."
+msgstr "模型的回复被截断（{0}）。请再次尝试，或在 LLM 设置中提高上限。"
+
+#: src/teikr/llm/request.py:50
+msgid ""
+"The model gave no answer. A model that reasons first may need a longer "
+"timeout or a larger thinking budget."
+msgstr "模型没有给出回答。先进行推理的模型可能需要更长的超时时间或更大的思考预算。"
+
+#: src/teikr/llm/settings.py:54
+msgid "The LLM configuration is invalid: {0}"
+msgstr "LLM 配置无效：{0}"
+
+#: src/teikr/llm/settings.py:131
+msgid "The LLM is switched off in the LLM settings"
+msgstr "LLM 已在 LLM 设置中关闭"
+
+#: src/teikr/llm/settings.py:134
+msgid ""
+"A server on another machine needs a model name; enter one in the LLM "
+"settings"
+msgstr "另一台计算机上的服务器需要模型名称；请在 LLM 设置中输入一个"
 
 #: src/teikr/models/model.py:718
 msgid ""
@@ -733,19 +999,25 @@ msgstr "无法从 {0} 加载 Torch CLIP 后端：{1}。相似性检查仅比较�
 msgid "{0} -> blacklisted"
 msgstr "{0} -> 已列入黑名单"
 
-#: src/teikr/prompts/prompter.py:557
+#: src/teikr/prompts/prompt_improver.py:159
+msgid ""
+"Nothing was sent: the blacklist blocks part of the text, and the LLM server "
+"is on another machine."
+msgstr "未发送任何内容：黑名单阻止了部分文本，且 LLM 服务器位于另一台计算机上。"
+
+#: src/teikr/prompts/prompter.py:564
 msgid "Blacklist validation failed on extracted image prompt"
 msgstr "提取的图像提示的黑名单验证失败"
 
-#: src/teikr/prompts/prompter.py:565
+#: src/teikr/prompts/prompter.py:572
 msgid "Replaced blacklisted words in extracted prompt: {0}"
 msgstr "已替换提取的提示词中的黑名单词汇：{0}"
 
-#: src/teikr/prompts/prompter.py:567
+#: src/teikr/prompts/prompter.py:574
 msgid "Removed blacklisted tags from extracted prompt: {0}"
 msgstr "从提取的提示词中移除了黑名单中的标签：{0}"
 
-#: src/teikr/prompts/prompter.py:578
+#: src/teikr/prompts/prompter.py:585
 msgid "Extracted prompt too similar to blocked concept \"{0}\" ({1:.0%})"
 msgstr "提取的提示与已屏蔽概念“{0}”过于相似（{1:.0%}）"
 
@@ -873,7 +1145,7 @@ msgstr "警告：在Renoiser工作流程中使用多个分辨率将产生几乎�
 
 #: src/teikr/runs/run_controller.py:289 src/teikr/runs/run_controller.py:297
 #: src/teikr/runs/run_controller.py:301
-#: src/teikr/ui/app_window/sidebar_panel.py:857
+#: src/teikr/ui/app_window/sidebar_panel.py:861
 msgid "Invalid Prompt Tags"
 msgstr "无效提示标签"
 
@@ -885,9 +1157,20 @@ msgstr "黑名单验证失败。"
 msgid "Blacklist validation failed!"
 msgstr "黑名单验证失败！"
 
+#: src/teikr/prompts/prompt_improver.py:171
 #: src/teikr/runs/run_controller.py:311
 msgid "Prompt too similar to blocked concept \"{0}\" ({1:.0%})"
 msgstr "该提示与被屏蔽的概念“{0}”过于相似 ({1:.0%})"
+
+#: src/teikr/prompts/prompt_improver.py:200
+msgid ""
+"The suggestion lost or repeated variables, weights or other fixed parts of "
+"the prompt, so it was discarded. Try again or use another model."
+msgstr "建议中丢失或重复了提示的变量、权重或其他固定部分，因此已放弃。请再次尝试或使用另一个模型。"
+
+#: src/teikr/prompts/prompt_improver.py:207
+msgid "The blacklist blocked essential parts of the suggestion. Try again."
+msgstr "黑名单阻止了建议的重要部分。请再次尝试。"
 
 #: src/teikr/runs/run_controller.py:315
 msgid "Similarity Check Failed"
@@ -1014,274 +1297,286 @@ msgid "{0}s"
 msgstr "{0}秒"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:439
-#: src/teikr/ui/config_window.py:33
+#: src/teikr/ui/config_window.py:39
 msgid "Config"
 msgstr "配置"
 
-#: src/teikr/ui/config_window.py:63
+#: src/teikr/ui/config_window.py:67
+msgid "General"
+msgstr "常规"
+
+#: src/teikr/ui/config_window.py:69
+msgid "LLM"
+msgstr "LLM"
+
+#: src/teikr/ui/config_window.py:71
+msgid "Cloud Backends"
+msgstr "云后端"
+
+#: src/teikr/ui/config_window.py:75
 msgid "Backend URLs"
 msgstr "后端 URL"
 
-#: src/teikr/ui/config_window.py:65
+#: src/teikr/ui/config_window.py:77
 msgid "ComfyUI URL"
 msgstr "ComfyUI URL"
 
-#: src/teikr/ui/config_window.py:68
+#: src/teikr/ui/config_window.py:80
 msgid "SD WebUI URL"
 msgstr "SD WebUI URL"
 
-#: src/teikr/ui/config_window.py:71
+#: src/teikr/ui/config_window.py:83
 msgid "Forge URL"
 msgstr "Forge URL"
 
-#: src/teikr/ui/config_window.py:74
+#: src/teikr/ui/config_window.py:86
 msgid "SDNext URL"
 msgstr "SDNext URL"
 
-#: src/teikr/ui/config_window.py:77
+#: src/teikr/ui/config_window.py:89
 msgid "SwarmUI URL"
 msgstr "SwarmUI URL"
 
-#: src/teikr/ui/config_window.py:80
+#: src/teikr/ui/config_window.py:92
 msgid "InvokeAI URL"
 msgstr "InvokeAI URL"
 
-#: src/teikr/ui/config_window.py:83
+#: src/teikr/ui/config_window.py:95
 msgid "Fooocus URL"
 msgstr "Fooocus URL"
 
-#: src/teikr/ui/config_window.py:100
+#: src/teikr/ui/config_window.py:112
 msgid "Save Paths"
 msgstr "保存路径"
 
-#: src/teikr/ui/config_window.py:102
+#: src/teikr/ui/config_window.py:114
 msgid "SD WebUI Save Path"
 msgstr "SD WebUI 保存路径"
 
-#: src/teikr/ui/config_window.py:105
+#: src/teikr/ui/config_window.py:117
 msgid "Forge Save Path"
 msgstr "Forge 保存路径"
 
-#: src/teikr/ui/config_window.py:108
+#: src/teikr/ui/config_window.py:120
 msgid "SDNext Save Path"
 msgstr "SDNext 保存路径"
 
-#: src/teikr/ui/config_window.py:111
+#: src/teikr/ui/config_window.py:123
 msgid "SwarmUI Save Path"
 msgstr "SwarmUI 保存路径"
 
-#: src/teikr/ui/config_window.py:114
+#: src/teikr/ui/config_window.py:126
 msgid "InvokeAI Save Path"
 msgstr "InvokeAI 保存路径"
 
-#: src/teikr/ui/config_window.py:117
+#: src/teikr/ui/config_window.py:129
 msgid "Fooocus Save Path"
 msgstr "Fooocus 保存路径"
 
-#: src/teikr/ui/config_window.py:121
+#: src/teikr/ui/config_window.py:133
 msgid "Directories"
 msgstr "目录"
 
-#: src/teikr/ui/config_window.py:123
+#: src/teikr/ui/config_window.py:135
 msgid "Models Directory"
 msgstr "模型目录"
 
-#: src/teikr/ui/config_window.py:126
+#: src/teikr/ui/config_window.py:138
 msgid "Image Output Directory"
 msgstr "图像输出目录"
 
-#: src/teikr/ui/config_window.py:129
+#: src/teikr/ui/config_window.py:141
 msgid "Image Temps Directory"
 msgstr "图像临时目录"
 
-#: src/teikr/ui/config_window.py:132
+#: src/teikr/ui/config_window.py:144
 msgid "IPAdapter Directory"
 msgstr "IPAdapter 目录"
 
-#: src/teikr/ui/config_window.py:135
+#: src/teikr/ui/config_window.py:147
 msgid "ComfyUI Location"
 msgstr "ComfyUI 位置"
 
-#: src/teikr/ui/config_window.py:138
+#: src/teikr/ui/config_window.py:150
 msgid "SD WebUI Location"
 msgstr "SD WebUI 位置"
 
-#: src/teikr/ui/config_window.py:141
+#: src/teikr/ui/config_window.py:153
 msgid "SD Prompt Reader Location"
 msgstr "SD Prompt Reader 位置"
 
-#: src/teikr/ui/config_window.py:144
+#: src/teikr/ui/config_window.py:156
 msgid "Image Searcher Directory 2"
 msgstr "图片搜索器目录 2"
 
-#: src/teikr/ui/config_window.py:148
+#: src/teikr/ui/config_window.py:160
 msgid "Start Commands"
 msgstr "启动命令"
 
-#: src/teikr/ui/config_window.py:150
+#: src/teikr/ui/config_window.py:162
 msgid ""
 "Blank leaves that software unstarted. The command runs in its location "
 "folder."
 msgstr "空白页导致软件未启动。该命令在其所在文件夹中运行。"
 
-#: src/teikr/ui/config_window.py:159
+#: src/teikr/ui/config_window.py:171
 msgid "ComfyUI Start Command"
 msgstr "ComfyUI 启动命令"
 
-#: src/teikr/ui/config_window.py:160
+#: src/teikr/ui/config_window.py:172
 msgid "SD WebUI Start Command"
 msgstr "SD WebUI 启动命令"
 
-#: src/teikr/ui/config_window.py:161
+#: src/teikr/ui/config_window.py:173
 msgid "Forge Start Command"
 msgstr "Forge 启动命令"
 
-#: src/teikr/ui/config_window.py:162
+#: src/teikr/ui/config_window.py:174
 msgid "SDNext Start Command"
 msgstr "SDNext 启动命令"
 
-#: src/teikr/ui/config_window.py:163
+#: src/teikr/ui/config_window.py:175
 msgid "SwarmUI Start Command"
 msgstr "SwarmUI 启动命令"
 
-#: src/teikr/ui/config_window.py:164
+#: src/teikr/ui/config_window.py:176
 msgid "InvokeAI Start Command"
 msgstr "InvokeAI 启动命令"
 
-#: src/teikr/ui/config_window.py:165
+#: src/teikr/ui/config_window.py:177
 msgid "Fooocus Start Command"
 msgstr "Fooocus 启动指令"
 
-#: src/teikr/ui/config_window.py:176
+#: src/teikr/ui/config_window.py:188
 msgid "UI"
 msgstr "UI"
 
-#: src/teikr/ui/config_window.py:178
+#: src/teikr/ui/config_window.py:190
 msgid "Foreground Color"
 msgstr "前景色"
 
-#: src/teikr/ui/config_window.py:181
+#: src/teikr/ui/config_window.py:193
 msgid "Background Color"
 msgstr "背景颜色"
 
-#: src/teikr/ui/config_window.py:184
+#: src/teikr/ui/config_window.py:196
 msgid "UI Scale Factor"
 msgstr "UI 缩放因子"
 
-#: src/teikr/ui/config_window.py:187
+#: src/teikr/ui/config_window.py:199
 msgid "Locale"
 msgstr "区域设置"
 
-#: src/teikr/ui/config_window.py:191
+#: src/teikr/ui/config_window.py:203
 msgid "Behavior"
 msgstr "行为"
 
-#: src/teikr/ui/config_window.py:193
+#: src/teikr/ui/config_window.py:205
 msgid "Blacklist Prevents Execution"
 msgstr "黑名单阻止执行"
 
-#: src/teikr/ui/config_window.py:196
+#: src/teikr/ui/config_window.py:208
 msgid "Purge Blacklisted Prompts from History"
 msgstr "从历史记录中清除被列入黑名单的提示"
 
-#: src/teikr/ui/config_window.py:199
+#: src/teikr/ui/config_window.py:211
 msgid "Save Last Prompt"
 msgstr "保存最后一条提示"
 
-#: src/teikr/ui/config_window.py:202
+#: src/teikr/ui/config_window.py:214
 msgid "Delay After Single Run"
 msgstr "单次运行后的延迟"
 
-#: src/teikr/ui/config_window.py:205
+#: src/teikr/ui/config_window.py:217
 msgid "Force Delay"
 msgstr "强制延迟"
 
-#: src/teikr/ui/config_window.py:208
+#: src/teikr/ui/config_window.py:220
 msgid "Debug Mode"
 msgstr "调试模式"
 
-#: src/teikr/ui/config_window.py:211
+#: src/teikr/ui/config_window.py:223
 msgid "Encrypt Log File"
 msgstr "加密日志文件"
 
-#: src/teikr/ui/config_window.py:214
+#: src/teikr/ui/config_window.py:226
 msgid "Print Settings on Start"
 msgstr "“开始”菜单中的打印设置"
 
-#: src/teikr/ui/config_window.py:217
+#: src/teikr/ui/config_window.py:229
 msgid "Max Executor Threads"
 msgstr "最大执行线程数"
 
-#: src/teikr/ui/config_window.py:220
+#: src/teikr/ui/config_window.py:232
 msgid "Pause Queue After Failures in a Row (0 = never)"
 msgstr "连续失败后暂停队列（0 = 从不）"
 
-#: src/teikr/ui/config_window.py:225
+#: src/teikr/ui/config_window.py:237
 msgid "Server"
 msgstr "服务器"
 
-#: src/teikr/ui/config_window.py:227
+#: src/teikr/ui/config_window.py:239
 msgid "Server Host"
 msgstr "服务器主机"
 
-#: src/teikr/ui/config_window.py:230
+#: src/teikr/ui/config_window.py:242
 msgid "Server Port"
 msgstr "服务器端口"
 
-#: src/teikr/ui/config_window.py:233
+#: src/teikr/ui/config_window.py:245
 msgid "Server Password"
 msgstr "服务器密码"
 
-#: src/teikr/ui/config_window.py:237
+#: src/teikr/ui/config_window.py:249
 msgid "Dictionary Override"
 msgstr "字典覆盖"
 
-#: src/teikr/ui/config_window.py:239
+#: src/teikr/ui/config_window.py:251
 msgid "Override Dictionary Path"
 msgstr "覆盖词典路径"
 
-#: src/teikr/ui/config_window.py:242
+#: src/teikr/ui/config_window.py:254
 msgid "Append to Default Dictionary"
 msgstr "追加到默认词典中"
 
-#: src/teikr/ui/config_window.py:245
+#: src/teikr/ui/config_window.py:257
 msgid "Use Urban Dictionary Corpus in NSFW Modes"
 msgstr "在 NSFW 模式下使用 Urban Dictionary 语料库"
 
-#: src/teikr/ui/config_window.py:249
+#: src/teikr/ui/config_window.py:261
 #: src/teikr/ui/prompts/blacklist_window.py:184
 msgid "Similarity Check"
 msgstr "相似性检查"
 
-#: src/teikr/ui/config_window.py:251
+#: src/teikr/ui/config_window.py:263
 msgid "CLIP Model Path"
 msgstr "CLIP 模型路径"
 
-#: src/teikr/ui/config_window.py:256
+#: src/teikr/ui/config_window.py:268
 msgid "Reference Image Similarity"
 msgstr "参考图像相似度"
 
-#: src/teikr/ui/config_window.py:258
+#: src/teikr/ui/config_window.py:270
 msgid "Image-Text Model (Hugging Face ID, Folder or .pt File)"
 msgstr "图像-文本模型（Hugging Face ID、文件夹或 .pt 文件）"
 
-#: src/teikr/ui/config_window.py:262
+#: src/teikr/ui/config_window.py:274
 msgid "Option Template ({0} is the Option)"
 msgstr "选项模板（{0} 即为选项）"
 
-#: src/teikr/ui/config_window.py:266
+#: src/teikr/ui/config_window.py:278
 msgid "Device (cpu, cuda or auto)"
 msgstr "设备（CPU、CUDA 或自动）"
 
-#: src/teikr/ui/config_window.py:285
+#: src/teikr/ui/config_window.py:297
 msgid "Save Config"
 msgstr "保存配置"
 
-#: src/teikr/ui/config_window.py:407
+#: src/teikr/ui/config_window.py:432
 msgid "Save Failed"
 msgstr "保存失败"
 
-#: src/teikr/ui/config_window.py:408
+#: src/teikr/ui/config_window.py:433
 msgid ""
 "Could not write config file:\n"
 "\n"
@@ -1289,11 +1584,12 @@ msgstr ""
 "无法写入配置文件：\n"
 "\n"
 
-#: src/teikr/ui/config_window.py:388 src/teikr/ui/config_window.py:415
+#: src/teikr/ui/config_window.py:403 src/teikr/ui/config_window.py:416
+#: src/teikr/ui/config_window.py:440
 msgid "Config Validation Error"
 msgstr "配置验证错误"
 
-#: src/teikr/ui/config_window.py:416
+#: src/teikr/ui/config_window.py:441
 msgid ""
 "Fix these fields before saving:\n"
 "\n"
@@ -1301,11 +1597,17 @@ msgstr ""
 "保存前请修正以下字段：\n"
 "\n"
 
-#: src/teikr/ui/config_window.py:431
+#: src/teikr/ui/config_window.py:463 src/teikr/ui/config_window.py:470
 msgid "Config Saved"
 msgstr "配置已保存"
 
-#: src/teikr/ui/config_window.py:432
+#: src/teikr/ui/config_window.py:464
+msgid ""
+"The settings were saved, but a stored API key could not be changed. See the "
+"log for details."
+msgstr "设置已保存，但无法更改已存储的 API 密钥。请查看日志了解详细信息。"
+
+#: src/teikr/ui/config_window.py:471
 msgid ""
 "Settings saved successfully.\n"
 "\n"
@@ -1547,12 +1849,12 @@ msgid "Prompt Config"
 msgstr "提示配置"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:419
-#: src/teikr/ui/prompts/prompt_generator_window.py:54
+#: src/teikr/ui/prompts/prompt_generator_window.py:63
 msgid "Prompt Generator"
 msgstr "提示生成器"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:430
-#: src/teikr/ui/prompts/image_to_prompt_window.py:56
+#: src/teikr/ui/prompts/image_to_prompt_window.py:67
 msgid "Image to Prompt"
 msgstr "图像到提示"
 
@@ -1629,11 +1931,15 @@ msgid ""
 " from the prompt"
 msgstr "每次运行的正则表达式过滤器：与此模式匹配的任何生成概念都会从提示中删除"
 
-#: src/teikr/ui/app_window/sidebar_panel.py:756
+#: src/teikr/ui/app_window/sidebar_panel.py:580
+msgid "Preset carried an unrecognised prompt mode: {0}"
+msgstr "预设中包含无法识别的提示模式：{0}"
+
+#: src/teikr/ui/app_window/sidebar_panel.py:760
 msgid "Password Cancelled"
 msgstr "取消密码"
 
-#: src/teikr/ui/app_window/sidebar_panel.py:757
+#: src/teikr/ui/app_window/sidebar_panel.py:761
 msgid "Password cancelled or incorrect, revert to previous mode"
 msgstr "密码被取消或不正确，返回上一模式"
 
@@ -1662,7 +1968,7 @@ msgid "Expansions Window Error"
 msgstr "扩展窗口错误"
 
 #: src/teikr/ui/app_window/window_launcher.py:123
-#: tests/ui/test_window_launcher.py:219
+#: tests/ui/test_window_launcher.py:221
 msgid "Prompt Config Window Error"
 msgstr "Prompt 配置窗口错误"
 
@@ -1679,39 +1985,40 @@ msgid "Image to Prompt Window Error"
 msgstr "图像到提示窗口错误"
 
 #: src/teikr/ui/app_window/window_launcher.py:153
+#: src/teikr/ui/app_window/window_launcher.py:160
 msgid "Config Window Error"
 msgstr "配置窗口错误"
 
-#: src/teikr/ui/app_window/window_launcher.py:162
+#: src/teikr/ui/app_window/window_launcher.py:169
 msgid "Models Window Error"
 msgstr "模型窗口错误"
 
-#: src/teikr/ui/app_window/window_launcher.py:168
+#: src/teikr/ui/app_window/window_launcher.py:175
 msgid "Model Presets Window Error"
 msgstr "模型预设窗口错误"
 
-#: src/teikr/ui/app_window/window_launcher.py:174
+#: src/teikr/ui/app_window/window_launcher.py:181
 msgid "LoRA Models Window Error"
 msgstr "LoRA 模型窗口错误"
 
-#: src/teikr/ui/app_window/window_launcher.py:180
+#: src/teikr/ui/app_window/window_launcher.py:187
 msgid "ControlNet Adapters Window Error"
 msgstr "ControlNet 适配器窗口错误"
 
-#: src/teikr/ui/app_window/window_launcher.py:186
+#: src/teikr/ui/app_window/window_launcher.py:193
 msgid "IPAdapter Adapters Window Error"
 msgstr "IPAdapter 适配器窗口错误"
 
-#: src/teikr/ui/app_window/window_launcher.py:192
+#: src/teikr/ui/app_window/window_launcher.py:199
 msgid "Source Prompt Adapters Window Error"
 msgstr "源提示适配器窗口错误"
 
-#: src/teikr/ui/app_window/window_launcher.py:201
+#: src/teikr/ui/app_window/window_launcher.py:208
 msgid "Runs Window Error"
 msgstr "Runs 窗口错误"
 
-#: src/teikr/ui/app_window/window_launcher.py:218
-#: tests/ui/test_window_launcher.py:236
+#: src/teikr/ui/app_window/window_launcher.py:225
+#: tests/ui/test_window_launcher.py:238
 msgid "Password Admin Window Error"
 msgstr "密码管理员窗口错误"
 
@@ -1999,6 +2306,22 @@ msgid ""
 "does not include, so protected actions are unavailable. Use a build made "
 "with OQS support."
 msgstr "密码使用量子安全（OQS）加密存储，此构建未包含该功能，受保护的操作不可用。请使用带有 OQS 支持的构建。"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:56
+msgid "Ollama"
+msgstr "Ollama"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:57
+msgid "OpenAI-compatible (Basalt, llama.cpp, LM Studio, vLLM)"
+msgstr "兼容 OpenAI（Basalt、llama.cpp、LM Studio、vLLM）"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:58
+msgid "Anthropic (Claude, paid)"
+msgstr "Anthropic（Claude，付费）"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:109
+msgid "Use an LLM"
+msgstr "使用 LLM"
 
 #: src/teikr/ui/models/model_presets_window.py:83
 msgid "New Model Preset"
@@ -3993,157 +4316,204 @@ msgstr "添加标签"
 msgid "Enter tag text:"
 msgstr "输入标签文本:"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:81
+#: src/teikr/ui/prompts/image_to_prompt_window.py:93
 msgid ""
 "Generate prompt text from an image using selectable backends. This does not "
 "start image generation."
 msgstr "使用可选的后端从图像生成提示文本。此操作不会启动图像生成。"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:90
+#: src/teikr/ui/prompts/image_to_prompt_window.py:102
 msgid "Image"
 msgstr "图片"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:93
+#: src/teikr/ui/prompts/image_to_prompt_window.py:105
 msgid "Browse"
 msgstr "浏览"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:100
+#: src/teikr/ui/llm/llm_settings_tab.py:115
+#: src/teikr/ui/prompts/image_to_prompt_window.py:112
 msgid "Backend"
 msgstr "后端"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:102
+#: src/teikr/ui/llm/llm_settings_tab.py:118
+msgid "Server URL (blank = default)"
+msgstr "服务器 URL（留空 = 默认）"
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:114
 msgid "Captioner (BLIP)"
 msgstr "字幕员（BLIP）"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:103
+#: src/teikr/ui/prompts/image_to_prompt_window.py:115
 msgid "Fast Tagger"
 msgstr "固定标签"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:104
+#: src/teikr/ui/prompts/image_to_prompt_window.py:116
 msgid "VLM"
 msgstr "VLM"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:109
+#: src/teikr/ui/prompts/image_to_prompt_window.py:117
+msgid "LLM (server)"
+msgstr "LLM（服务器）"
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:122
 msgid "Include Negative Prompt"
 msgstr "包含负面提示"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:121
+#: src/teikr/ui/prompts/image_to_prompt_window.py:134
 msgid "VLM Model"
 msgstr "VLM模型"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:126
+#: src/teikr/ui/prompts/image_to_prompt_window.py:139
 msgid "Unload Model"
 msgstr "卸载模型"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:128
+#: src/teikr/ui/prompts/image_to_prompt_window.py:141
 msgid ""
 "Free the VLM's video memory for image generation. It reloads on next use."
 msgstr "释放 VLM 的视频内存以生成图像。下次使用时会重新加载。"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:136
+#: src/teikr/ui/prompts/image_to_prompt_window.py:153
 msgid "Prompt Hint (optional)"
 msgstr "提示词提示（可选）"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:143
+#: src/teikr/ui/prompts/image_to_prompt_window.py:160
 msgid "Generate Prompt from Image"
 msgstr "从图片生成提示词"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:147
-#: src/teikr/ui/prompts/prompt_generator_window.py:90
+#: src/teikr/ui/prompts/image_to_prompt_window.py:163
+#: src/teikr/ui/prompts/prompt_generator_window.py:133
+msgid "Stop"
+msgstr "停止"
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:167
+#: src/teikr/ui/prompts/prompt_generator_window.py:105
 msgid "Copy Positive"
 msgstr "复制积极"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:151
-#: src/teikr/ui/prompts/prompt_generator_window.py:94
+#: src/teikr/ui/prompts/image_to_prompt_window.py:171
+#: src/teikr/ui/prompts/prompt_generator_window.py:109
 msgid "Copy Negative"
 msgstr "复制底片"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:155
+#: src/teikr/ui/prompts/image_to_prompt_window.py:175
 msgid "Apply Positive to Main UI"
 msgstr "将正面应用于主用户界面"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:163
+#: src/teikr/ui/prompts/image_to_prompt_window.py:186
 msgid "Positive Prompt"
 msgstr "积极提示"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:168
+#: src/teikr/ui/prompts/image_to_prompt_window.py:191
 msgid "Negative Prompt"
 msgstr "负面提示"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:173
+#: src/teikr/ui/prompts/image_to_prompt_window.py:196
 msgid "No output yet."
 msgstr "目前没有输出。"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:195
+#: src/teikr/ui/prompts/image_to_prompt_window.py:221
 msgid "Select Image"
 msgstr "选择图片"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:197
+#: src/teikr/ui/prompts/image_to_prompt_window.py:223
 msgid ""
 "Images (*.png *.jpg *.jpeg *.webp *.bmp *.avif *.heic *.heif *.jxl);;All "
 "files (*.*)"
 msgstr ""
 "图片 (*.png *.jpg *.jpeg *.webp *.bmp *.avif *.heic *.heif *.jxl);;所有文件 (*.*)"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:228
+#: src/teikr/ui/prompts/image_to_prompt_window.py:254
+#: src/teikr/ui/prompts/image_to_prompt_window.py:435
+#: src/teikr/ui/prompts/prompt_generator_window.py:244
+msgid "The LLM is switched off. Switch it on in the LLM settings."
+msgstr "LLM 已关闭。请在 LLM 设置中开启。"
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:259
+msgid "LLM unavailable: {0}"
+msgstr "LLM 不可用：{0}"
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:261
+msgid "Server: {0} · Model: {1}"
+msgstr "服务器：{0} · 模型：{1}"
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:262
+msgid "server default"
+msgstr "服务器默认"
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:264
+msgid ""
+"The image is sent to this server on another machine, without its metadata."
+msgstr "图像将被发送到另一台计算机上的这个服务器，不带其元数据。"
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:287
 msgid "VLM model unloaded."
 msgstr "VLM模型已卸载。"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:310
+#: src/teikr/ui/prompts/image_to_prompt_window.py:369
 msgid "Select an image first."
 msgstr "请先选择一张图片。"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:329
+#: src/teikr/ui/prompts/image_to_prompt_window.py:396
 msgid "updated"
 msgstr "更新了"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:329
+#: src/teikr/ui/prompts/image_to_prompt_window.py:396
 msgid "unchanged"
 msgstr "未更改"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:333
+#: src/teikr/ui/prompts/image_to_prompt_window.py:400
 msgid "Generated ({0}: {1}) using backend: {2} [{3}]"
 msgstr "使用后端 {2} [{3}] 生成的 ({0}: {1})"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:348
+#: src/teikr/ui/prompts/image_to_prompt_window.py:415
 msgid "Fast tagger returned no tags; try a lower threshold."
 msgstr "快速标注器未返回任何标签；请尝试降低阈值。"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:352
+#: src/teikr/ui/prompts/image_to_prompt_window.py:421
 msgid "Backend Not Configured"
 msgstr "后端未配置"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:360
+#: src/teikr/ui/prompts/image_to_prompt_window.py:421
 msgid "Image to Prompt Error"
 msgstr "“图像转提示词”过程中出现错误"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:374
+#: src/teikr/ui/prompts/image_to_prompt_window.py:450
+#: src/teikr/ui/prompts/prompt_generator_window.py:256
+msgid "Waiting for the model…"
+msgstr "正在等待模型…"
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:467
+#: src/teikr/ui/prompts/prompt_generator_window.py:303
+msgid "Stopped."
+msgstr "已停止。"
+
+#: src/teikr/ui/prompts/image_to_prompt_window.py:477
 msgid "Failed using backend: {0} [{1}]"
 msgstr "使用后端失败：{0} [{1}]"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:394
+#: src/teikr/ui/prompts/image_to_prompt_window.py:497
 msgid "Generating with backend: {0}…"
 msgstr "正在使用后端生成：{0}…"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:416
+#: src/teikr/ui/prompts/image_to_prompt_window.py:519
 msgid "Image to prompt generation did not complete."
 msgstr "图像到提示的生成未完成。"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:424
+#: src/teikr/ui/prompts/image_to_prompt_window.py:527
 msgid "Nothing to copy."
 msgstr "没有要复制的内容。"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:429
-#: src/teikr/ui/prompts/prompt_generator_window.py:178
-#: tests/ui/test_prompt_generator_window.py:92
+#: src/teikr/ui/prompts/image_to_prompt_window.py:532
+#: src/teikr/ui/prompts/prompt_generator_window.py:317
+#: tests/ui/test_prompt_generator_window.py:110
 msgid "Copied to clipboard"
 msgstr "已复制到剪贴板"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:434
+#: src/teikr/ui/prompts/image_to_prompt_window.py:537
 msgid "No positive prompt to apply."
 msgstr "无可用的正向提示。"
 
-#: src/teikr/ui/prompts/image_to_prompt_window.py:437
+#: src/teikr/ui/prompts/image_to_prompt_window.py:540
 msgid "Applied positive prompt to main UI"
 msgstr "应用了积极提示到主界面"
 
@@ -4363,54 +4733,101 @@ msgstr "高"
 msgid "{percent}%"
 msgstr "{percent}%"
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:77
+#: src/teikr/ui/prompts/prompt_generator_window.py:92
 msgid ""
 "Generate one prompt at a time using current UI settings. This does not run "
 "image generation and does not modify prompt history unless you click \"Save "
 "to Prompt History\"."
 msgstr "根据当前界面设置，每次生成一条提示。此操作不会执行图像生成，也不会修改提示历史记录，除非您点击“保存到提示历史记录”。"
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:86
+#: src/teikr/ui/prompts/prompt_generator_window.py:101
 msgid "Generate One Prompt"
 msgstr "生成一个提示"
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:98
+#: src/teikr/ui/prompts/prompt_generator_window.py:113
 msgid "Save to Prompt History"
 msgstr "保存到提示历史记录"
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:105
+#: src/teikr/ui/prompts/prompt_generator_window.py:124
+msgid "Improve with LLM"
+msgstr "用 LLM 改进"
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:126
+msgid ""
+"Suggest a better positive prompt. Nothing changes until you apply the "
+"suggestion."
+msgstr "建议一个更好的正向提示。应用建议前不会有任何更改。"
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:131
+msgid "What to change (optional), e.g. more mood, fewer details"
+msgstr "要更改的内容 (可选), 例如 更多氛围、更少细节"
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:140
 msgid "Generated Positive Prompt"
 msgstr "生成的积极提示"
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:110
+#: src/teikr/ui/prompts/prompt_generator_window.py:149
+msgid "Suggestion"
+msgstr "建议"
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:154
+msgid "Apply Suggestion"
+msgstr "应用建议"
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:157
+msgid "Discard"
+msgstr "放弃"
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:166
 msgid "Generated Negative Prompt"
 msgstr "生成的否定提示"
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:115
+#: src/teikr/ui/prompts/prompt_generator_window.py:171
 msgid "No prompt generated yet."
 msgstr "尚未生成任何提示。"
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:167
+#: src/teikr/ui/prompts/prompt_generator_window.py:230
 msgid "Generated a new prompt."
 msgstr "生成了新的提示词。"
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:169
+#: src/teikr/ui/prompts/prompt_generator_window.py:232
 msgid "Prompt Generation Error"
 msgstr "提示生成错误"
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:173
+#: src/teikr/ui/prompts/prompt_generator_window.py:312
 msgid "Nothing to copy. Generate a prompt first."
 msgstr "无可复制。请先生成一个提示词。"
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:182
+#: src/teikr/ui/prompts/prompt_generator_window.py:241
+#: src/teikr/ui/prompts/prompt_generator_window.py:321
 msgid "Generate a prompt first."
 msgstr "首先生成一个提示。"
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:190
+#: src/teikr/ui/prompts/prompt_generator_window.py:275
+msgid "No suggestion."
+msgstr "无建议。"
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:276
+msgid "LLM Error"
+msgstr "LLM 错误"
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:279
+msgid "The suggestion is ready. Apply or discard it, or ask again."
+msgstr "建议已就绪。应用或放弃，或再次询问。"
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:293
+msgid "Applied the suggestion."
+msgstr "已应用该建议。"
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:297
+msgid "Discarded the suggestion."
+msgstr "已放弃该建议。"
+
+#: src/teikr/ui/prompts/prompt_generator_window.py:329
 msgid "Nothing to save."
 msgstr "无内容可保存。"
 
-#: src/teikr/ui/prompts/prompt_generator_window.py:193
+#: src/teikr/ui/prompts/prompt_generator_window.py:332
 msgid "Saved generated prompt to prompt history"
 msgstr "保存了生成的提示到提示历史"
 
@@ -4430,10 +4847,166 @@ msgstr "已保存的运行"
 msgid "Status: Idle"
 msgstr "状态：空闲"
 
+#: src/teikr/ui/llm/llm_settings_tab.py:122
 #: src/teikr/ui/runs/runs_window.py:157 src/teikr/ui/runs/runs_window.py:166
 #: src/teikr/ui/runs/runs_window.py:442
 msgid "Model"
 msgstr "型号"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:126
+msgid "blank = the model above"
+msgstr "留空 = 上方的模型"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:127
+msgid "Has to be a model that can read images."
+msgstr "必须是能够读取图像的模型。"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:128
+msgid "Model for images"
+msgstr "图像用模型"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:132
+msgid "API key"
+msgstr "API 密钥"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:138
+msgid " s"
+msgstr " 秒"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:139
+msgid "Models that reason before answering get at least 300 seconds."
+msgstr "回答前进行推理的模型至少有 300 秒时间。"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:140
+msgid "Timeout"
+msgstr "超时时间"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:145
+msgid "Model default"
+msgstr "模型默认值"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:146
+msgid "Context size in tokens. Raise it if responses are cut off."
+msgstr "以词元为单位的上下文大小。如果回复被截断，请增大该值。"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:147
+msgid "Context size (Ollama)"
+msgstr "上下文大小 (Ollama)"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:150
+msgid "e.g. 10m, or -1 to keep the model loaded"
+msgstr "例如 10m，或 -1 以保持模型已加载"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:152
+msgid ""
+"0 frees the video memory for image generation after every request; the model"
+" is then loaded again for each one."
+msgstr "0 会在每次请求后释放用于图像生成的视频内存；随后为每个请求重新加载模型。"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:155
+msgid "Keep model loaded (Ollama)"
+msgstr "保持模型已加载 (Ollama)"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:159
+msgid "No limit"
+msgstr "无限制"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:160
+msgid "Applies to servers on other machines only."
+msgstr "仅适用于其他计算机上的服务器。"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:161
+msgid "Requests per day"
+msgstr "每日请求数"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:165
+msgid ""
+"This server is on another machine: prompt texts and images are sent there."
+msgstr "此服务器位于另一台计算机上：提示文本和图像将发送到该处。"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:170
+msgid "Test Connection"
+msgstr "测试连接"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:176
+msgid "Restore LLM Defaults"
+msgstr "恢复 LLM 默认值"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:244
+msgid "required for this server"
+msgstr "此服务器所需"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:246
+msgid "blank = first model the server lists"
+msgstr "留空 = 服务器列出的第一个模型"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:252
+msgid "stored for this server; blank keeps it"
+msgstr "已为此服务器存储；留空则保留"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:254
+msgid "none stored for this server"
+msgstr "未为此服务器存储"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:273
+msgid "Testing {0}..."
+msgstr "正在测试 {0}..."
+
+#: src/teikr/ui/llm/llm_settings_tab.py:290
+msgid "Test failed: {0}"
+msgstr "测试失败: {0}"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:296
+#: tests/ui/test_llm_settings_tab.py:219
+msgid "Not reachable: {0}"
+msgstr "无法访问: {0}"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:298
+msgid "Reachable."
+msgstr "可以访问。"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:298
+msgid "Reachable, but not ready: {0}"
+msgstr "可以访问，但尚未就绪：{0}"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:301
+msgid "Could not list models: {0}"
+msgstr "无法列出模型：{0}"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:303
+msgid "The server lists no models."
+msgstr "服务器未列出任何模型。"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:310
+msgid "Models: {0}"
+msgstr "模型: {0}"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:313
+#: tests/ui/test_llm_settings_tab.py:214 tests/ui/test_llm_settings_tab.py:215
+msgid "The model \"{0}\" is not among them."
+msgstr "模型“{0}”不在其中。"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:333
+msgid ""
+"A server on another machine needs a model name. Test Connection lists its "
+"models."
+msgstr "另一台计算机上的服务器需要模型名称。测试连接会列出其模型。"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:348
+#: src/teikr/ui/prompts/image_to_prompt_window.py:180
+#: src/teikr/ui/prompts/prompt_generator_window.py:118
+msgid "LLM Settings"
+msgstr "大语言模型设置"
+
+#: src/teikr/ui/llm/llm_settings_tab.py:349
+msgid ""
+"{0} is on another machine. Prompt texts and images are sent there, and the "
+"provider may charge for each request. Use this server?"
+msgstr "{0} 位于另一台计算机上。提示文本和图像会发送到那里，提供商可能会按每次请求收费。使用此服务器？"
+
+#: src/teikr/ui/llm/llm_worker.py:61
+msgid "LLM request failed: {0}"
+msgstr "LLM 请求失败：{0}"
 
 #: src/teikr/ui/runs/runs_window.py:157 src/teikr/ui/runs/runs_window.py:166
 #: src/teikr/ui/runs/runs_window.py:442
@@ -4649,44 +5222,66 @@ msgstr "无法完全删除 {0}；将在下次启动时重试"
 msgid "Removed old build folder {0}"
 msgstr "已删除旧构建文件夹 {0}"
 
+#: src/teikr/ui/cloud_keys_tab.py:23
+msgid "API keys of the cloud backends. They are stored encrypted."
+msgstr "云端后端的 API 密钥。它们已加密存储。"
+
+#: src/teikr/ui/cloud_keys_tab.py:30 src/teikr/ui/llm/llm_settings_tab.py:133
+msgid "Delete the stored API key"
+msgstr "删除已存储的 API 密钥"
+
+#: src/teikr/ui/cloud_keys_tab.py:47
+msgid "stored; blank keeps it"
+msgstr "已存储；留空则保留"
+
+#: src/teikr/ui/cloud_keys_tab.py:47
+msgid "none stored"
+msgstr "未存储"
+
 #: src/teikr/app_paths.py:30
 msgid "The environment variable {0} is no longer read; rename it to {1}."
 msgstr "环境变量 {0} 已不再读取；请将其重命名为 {1}。"
 
-#: src/teikr/config.py:470
+#: src/teikr/config.py:489
+msgid ""
+"llm_track_prompts_and_responses is on: LLM prompts and responses are written"
+" to the cache folder unencrypted"
+msgstr "llm_track_prompts_and_responses 已开启: LLM 提示词和响应未加密写入缓存文件夹"
+
+#: src/teikr/config.py:527
 msgid ""
 "Setting {0} pointed into the former app data folder; changed {1} to {2}"
 msgstr "设置 {0} 指向旧的应用数据文件夹；已将 {1} 改为 {2}"
 
-#: src/teikr/config.py:476
+#: src/teikr/config.py:533
 msgid ""
 "Could not save the relocated paths to {0}; they are relocated again at the "
 "next start: {1}"
 msgstr "无法将重新定位的路径保存到 {0}；下次启动时将再次重新定位：{1}"
 
-#: src/teikr/config.py:549
+#: src/teikr/config.py:606
 msgid "path_variables must map names to paths, not {0!r}"
 msgstr "path_variables 必须将名称映射到路径，而不是 {0!r}"
 
-#: src/teikr/config.py:553
+#: src/teikr/config.py:610
 msgid ""
 "Path variable {0!r}: a name is letters, digits and underscores, and does not"
 " start with a digit"
 msgstr "路径变量 {0!r}: 名称由字母、数字和下划线组成，不能以数字开头"
 
-#: src/teikr/config.py:556
+#: src/teikr/config.py:613
 msgid "Path variable {0}: the name is built in"
 msgstr "路径变量 {0}：该名称为内置名称"
 
-#: src/teikr/config.py:558
+#: src/teikr/config.py:615
 msgid "Path variable {0}: its value is not a path"
 msgstr "路径变量 {0}：其值不是路径"
 
-#: src/teikr/config.py:567
+#: src/teikr/config.py:624
 msgid "Ignoring an entry of path_variables: {0}"
 msgstr "忽略 path_variables 中的一个条目：{0}"
 
-#: src/teikr/config.py:584
+#: src/teikr/config.py:641
 msgid ""
 "{0} in the configured path {1} is not a defined path variable; add it to "
 "path_variables"
@@ -4722,11 +5317,11 @@ msgid ""
 "random."
 msgstr "{0} 个活动预设共用编辑后缀“{1}”：{2}。已随机选择“{3}”。"
 
-#: src/teikr/ui/config_window.py:87
+#: src/teikr/ui/config_window.py:99
 msgid "Path Variables"
 msgstr "路径变量"
 
-#: src/teikr/ui/config_window.py:89
+#: src/teikr/ui/config_window.py:101
 msgid ""
 "A path below can start with {NAME}, e.g. {EXTERNAL_DRIVE}\\models, to use "
 "the value of the path variable NAME. To move every such path to another "
@@ -4735,15 +5330,15 @@ msgstr ""
 "下方的路径可以以 {NAME} 开头，例如 {EXTERNAL_DRIVE}\\models，以使用路径变量 NAME "
 "的值。若要将所有此类路径移动到另一个驱动器，请修改该变量。留空则将其删除。"
 
-#: src/teikr/ui/config_window.py:96
+#: src/teikr/ui/config_window.py:108
 msgid "New Variable Name"
 msgstr "新变量名称"
 
-#: src/teikr/ui/config_window.py:97
+#: src/teikr/ui/config_window.py:109
 msgid "New Variable Value"
 msgstr "新变量值"
 
-#: src/teikr/ui/config_window.py:389
+#: src/teikr/ui/config_window.py:404
 msgid "A new path variable needs both a name and a value."
 msgstr "新路径变量需要同时具有名称和值。"
 

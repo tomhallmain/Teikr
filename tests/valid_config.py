@@ -48,6 +48,9 @@ def write_valid_config(configs_dir, root) -> str:
             data[key] = None
     # A clip model name downloads its weights on first use.
     data["clip_model_path"] = None
+    # Off, and an address nothing listens on: no test reaches a real LLM server.
+    data["llm_enabled"] = False
+    data["llm_base_url"] = "http://127.0.0.1:1"
 
     os.makedirs(str(configs_dir), exist_ok=True)
     path = os.path.join(str(configs_dir), "config.json")

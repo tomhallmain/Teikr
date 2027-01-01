@@ -297,6 +297,22 @@ def _reset_class_state() -> None:
     except Exception:
         pass
 
+    # Module-level as well: failure counts, health, request gates and request
+    # counts of the LLM package are shared by every client in the process.
+    _llm_client = sys.modules.get("extensions.llm.client")
+    if _llm_client is not None:
+        _llm_client.reset_shared_state()
+        _llm_client.usage.reset_usage()
+    _llm_settings = sys.modules.get("teikr.llm.settings")
+    if _llm_settings is not None:
+        _llm_settings.clear_llm_client()
+    _llm_api_key = sys.modules.get("teikr.llm.api_key")
+    if _llm_api_key is not None:
+        _llm_api_key.forget_cached_api_key()
+    _cloud_api_key = sys.modules.get("teikr.generators.cloud_api_key")
+    if _cloud_api_key is not None:
+        _cloud_api_key.forget_cached_cloud_api_keys()
+
     # Module-level too, and installed by constructing a HeadlessApp: left set,
     # it would answer the password gate for every test after the one that built
     # one. Imported only if already loaded, so this stays out of unit tests.

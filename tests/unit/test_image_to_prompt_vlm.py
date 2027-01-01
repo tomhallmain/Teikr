@@ -9,10 +9,12 @@ none of this downloads or runs a 14 GB checkpoint.
 import pytest
 
 from teikr.image_to_prompt import ImageToPromptBackend, ImageToPromptService
-from teikr.image_to_prompt.providers.llava_transformers import (
-    LlavaTransformersImpl,
+from teikr.image_to_prompt.instruction import (
+    DEFAULT_INSTRUCTION,
+    instruction_for,
     strip_lead_in,
 )
+from teikr.image_to_prompt.providers.llava_transformers import LlavaTransformersImpl
 from teikr.image_to_prompt.providers.vlm_provider import VLMProvider
 from teikr.image_to_prompt.registry import ImageToPromptProviderRegistry
 from teikr.image_to_prompt.types import ImageToPromptRequest
@@ -92,21 +94,18 @@ class TestInstructionAssembly:
 
     def test_the_default_instruction_asks_for_prompt_shaped_output(self):
         """Not prose: a chat model returns sentences unless told otherwise."""
-        instruction = LlavaTransformersImpl.DEFAULT_INSTRUCTION
-        assert "comma-separated" in instruction
-        assert "Do not write full sentences" in instruction
+        assert "comma-separated" in DEFAULT_INSTRUCTION
+        assert "Do not write full sentences" in DEFAULT_INSTRUCTION
 
     def test_a_hint_is_added_to_the_instruction_not_swapped_for_it(self):
         """A hint narrows the subject; it does not say what shape to answer in."""
-        impl = LlavaTransformersImpl()
-        instruction = impl._instruction_for("focus on the clothing")
-        assert instruction.startswith(impl.DEFAULT_INSTRUCTION)
+        instruction = instruction_for("focus on the clothing")
+        assert instruction.startswith(DEFAULT_INSTRUCTION)
         assert instruction.endswith("focus on the clothing")
 
     @pytest.mark.parametrize("hint", ["", "   ", None])
     def test_no_hint_leaves_the_instruction_alone(self, hint):
-        impl = LlavaTransformersImpl()
-        assert impl._instruction_for(hint) == impl.DEFAULT_INSTRUCTION
+        assert instruction_for(hint) == DEFAULT_INSTRUCTION
 
     def test_the_processors_chat_template_is_preferred(self):
         """Turn markers differ per model family; a hand-written one is silently worse."""

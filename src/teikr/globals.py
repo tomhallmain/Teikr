@@ -43,8 +43,18 @@ class PromptMode(Enum):
         }[self]
 
     @classmethod
+    def selectable(cls):
+        """The modes offered for selection. IMPROVE can be stored in settings
+        but cannot generate a prompt."""
+        return [mode for mode in cls if mode is not cls.IMPROVE]
+
+    def for_selection(self):
+        """The mode to select for a stored one."""
+        return self if self in PromptMode.selectable() else PromptMode.FIXED
+
+    @classmethod
     def display_values(cls):
-        return [mode.display() for mode in cls]
+        return [mode.display() for mode in cls.selectable()]
 
     @staticmethod
     def get(name):
@@ -678,6 +688,14 @@ class ArchitectureType(Enum):
 
     def is_xl(self):
         return self == ArchitectureType.SDXL or self == ArchitectureType.ILLUSTRIOUS
+
+    def takes_long_prompts(self):
+        """False for the families whose CLIP encoder reads about 75 tokens at a
+        time, and for an unknown one."""
+        return self not in (
+            ArchitectureType.SD_15, ArchitectureType.SDXL, ArchitectureType.ILLUSTRIOUS,
+            ArchitectureType.TURBO, ArchitectureType.UNKNOWN,
+        )
 
     def display(self):
         """Get the display value for this architecture type."""

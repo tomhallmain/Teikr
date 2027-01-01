@@ -526,7 +526,7 @@ class AppWindow(FramelessWindowMixin, SmartMainWindow):
 
         # Prompter config
         sp.prompt_mode_combo.setCurrentText(
-            cfg.prompter_config.prompt_mode.display()
+            cfg.prompter_config.prompt_mode.for_selection().display()
         )
         if getattr(cfg, "source_prompt_file", "").strip():
             sp.prompt_mode_combo.setCurrentText(PromptMode.TAKE.display())

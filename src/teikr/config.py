@@ -107,6 +107,54 @@ class Config:
         # Image to prompt — VLM backend
         "vlm_repo_id":                      str,
         "vlm_load_in_4bit":                 bool,
+        # LLM server
+        "llm_enabled":                      bool,
+        "llm_backend":                      str,
+        "llm_base_url":                     str,
+        "llm_model_name":                   str,
+        "llm_image_model":                  str,
+        "llm_timeout_seconds":              int,
+        "llm_supports_vision":              str,
+        "llm_thinking_model":               str,
+        "llm_image_max_dim":                int,
+        "llm_send_images_as_jpeg":          bool,
+        "llm_max_concurrent_requests":      int,
+        "llm_daily_request_limit":          int,
+        "llm_context_length":               int,
+        "llm_keep_alive":                   str,
+        "llm_thinking_budget_chars":        int,
+        "llm_track_prompts_and_responses":  bool,
+    }
+
+    #: The LLM keys and their defaults. Read as written in config.json, without
+    #: coercion: teikr.llm.settings reports a value it cannot use, where
+    #: set_values would drop it silently or turn the text "false" into True.
+    #: The API key is not among them; it is in the encrypted store.
+    LLM_DEFAULTS: dict[str, object] = {
+        "llm_enabled":                      False,
+        # "ollama", "openai_compatible" (Basalt, llama.cpp, ...) or "anthropic"
+        "llm_backend":                      "ollama",
+        # Blank: the backend's default address
+        "llm_base_url":                     "",
+        # Blank: a default with Ollama, else the first model the server lists
+        "llm_model_name":                   "",
+        # Model for images; blank: the one above
+        "llm_image_model":                  "",
+        "llm_timeout_seconds":              180,
+        # "auto", "true" or "false"
+        "llm_supports_vision":              "auto",
+        "llm_thinking_model":               "auto",
+        "llm_image_max_dim":                1536,
+        "llm_send_images_as_jpeg":          False,
+        "llm_max_concurrent_requests":      1,
+        # Servers on other machines only; 0: no limit
+        "llm_daily_request_limit":          0,
+        # Ollama only; 0 and blank: the server's defaults
+        "llm_context_length":               0,
+        "llm_keep_alive":                   "",
+        "llm_thinking_budget_chars":        8000,
+        # Writes every prompt and response to the cache folder, unencrypted
+        "llm_track_prompts_and_responses":  False,
     }
 
     #: Keys of config.json whose value is a directory, and those whose value is
@@ -273,6 +321,9 @@ class Config:
         self.vlm_repo_id = "llava-hf/llava-1.5-7b-hf"
         self.vlm_load_in_4bit = False
 
+        for key, default in Config.LLM_DEFAULTS.items():
+            setattr(self, key, default)
+
         self.interrogator_interrogation_dir = None
         self.interrogator_initial_questions_file = None
         self.interrogator_questions_file = None
@@ -412,6 +463,9 @@ class Config:
                         "wildcards",
                         "backend_launch_commands",
         )
+        for key in Config.LLM_DEFAULTS:
+            if self.dict.get(key) is not None:
+                setattr(self, key, self.dict[key])
         self.set_directories(*Config.DIRECTORY_KEYS)
         self.set_filepaths(*Config.FILEPATH_KEYS)
 
@@ -431,6 +485,9 @@ class Config:
         self.set_concepts_dirs()
 
         self._apply_logging_settings()
+        if self.llm_enabled is True and self.llm_track_prompts_and_responses is True:
+            logger.warning(_("llm_track_prompts_and_responses is on: LLM prompts and responses "
+                             "are written to the cache folder unencrypted"))
 
     def _relocate_legacy_app_data_paths(self) -> None:
         """Point configured paths into a former app data folder at the folder in use.
@@ -798,29 +855,6 @@ class Config:
         if path:
             return self._normalize_config_path(path)
         return self.img_dir or resolve_user_path(".")
-
-    def require_api_key(self, backend_name: str) -> str:
-        """Return the API key for *backend_name*, raising clearly if it is missing.
-
-        The key must be present in the ``cloud_backends`` subdict of ``config.json``
-        under the name ``{backend_name}_api_key``, e.g.::
-
-            "cloud_backends": { "bfl_api_key": "my-secret-key" }
-
-        Args:
-            backend_name: Short identifier used in the config key, e.g. ``"bfl"``.
-
-        Raises:
-            ValueError: If the key is absent or empty.
-        """
-        key_name = f"{backend_name}_api_key"
-        value = self.cloud_backends.get(key_name)
-        if not value:
-            raise ValueError(
-                f"API key for '{backend_name}' is not configured. "
-                f"Add '{key_name}' to the 'cloud_backends' section of config.json."
-            )
-        return value
 
 
 

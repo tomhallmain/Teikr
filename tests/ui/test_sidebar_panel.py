@@ -5,7 +5,9 @@ import pytest
 from PySide6.QtCore import Qt
 
 from teikr.config import config
+from teikr.globals import PromptMode
 from teikr.persistence.app_info_cache import app_info_cache
+from teikr.presets.preset import Preset
 from teikr.ui.app_window.sidebar_panel import SidebarPanel
 
 KEY = SidebarPanel.NEGATIVE_TAGS_COLLAPSED_KEY
@@ -121,3 +123,28 @@ class TestPositiveTagExpansion:
         app_window.sidebar_panel.positive_tags_box.setPlainText("$$wild")
         app_window.sidebar_panel.set_positive_tags()
         assert app_window.sidebar_panel.positive_tags_box.toPlainText() == "$$wild"
+
+
+class TestPresetPromptMode:
+    @pytest.fixture
+    def combo(self, app_window, monkeypatch):
+        """The mode selection, without the password check of some modes."""
+        monkeypatch.setattr("teikr.ui.auth.password_utils.check_password_required", lambda *_args, **_kw: None)
+        return app_window.sidebar_panel.prompt_mode_combo
+
+    @pytest.mark.parametrize("mode", PromptMode.selectable())
+    def test_applying_a_preset_selects_its_mode(self, app_window, combo, mode):
+        combo.setCurrentText((PromptMode.SFW if mode is not PromptMode.SFW else PromptMode.FIXED).display())
+        app_window.sidebar_panel.set_widgets_from_preset(Preset("p", mode, "a cat", ""))
+        assert PromptMode.get(combo.currentText()) is mode
+
+    def test_a_mode_that_is_not_offered_selects_fixed(self, app_window, combo):
+        combo.setCurrentText(PromptMode.SFW.display())
+        app_window.sidebar_panel.set_widgets_from_preset(Preset("p", PromptMode.IMPROVE, "a cat", ""))
+        assert PromptMode.get(combo.currentText()) is PromptMode.FIXED
+
+    def test_an_unknown_mode_keeps_the_selection_and_applies_the_rest(self, app_window, combo):
+        combo.setCurrentText(PromptMode.SFW.display())
+        app_window.sidebar_panel.set_widgets_from_preset(Preset("p", "nonsense", "a cat", ""))
+        assert PromptMode.get(combo.currentText()) is PromptMode.SFW
+        assert app_window.sidebar_panel.positive_tags_box.toPlainText() == "a cat"

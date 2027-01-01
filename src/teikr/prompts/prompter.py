@@ -172,10 +172,24 @@ class Prompter:
         if '@@' in negative:
             negative = Prompter.apply_file_choices(negative)
         
-        # Validate final prompts against blacklist
+        positive = Prompter.filter_generated(positive, self.prompt_mode, self.last_user_tags)
+
+        positive = self._apply_random_stops_returns(positive)
+        negative = self._apply_random_stops_returns(negative)
+
+        self._filter_similarity_options(similarity_choices)
+        self.last_similarity_choices = similarity_choices
+        self.last_prompt = positive
+        return (positive, negative)
+
+    @staticmethod
+    def filter_generated(positive: str, prompt_mode: PromptMode, user_tags: frozenset[str]) -> str:
+        """*positive* without what the blacklist and the exclusion tags block,
+        checked per comma-separated part. *user_tags* are the parts the user
+        wrote, in normalize_user_tag form."""
         positive_concepts = [c.strip() for c in positive.split(',')]
         positive_whitelist, positive_filtered = Blacklist.filter_concepts(
-            positive_concepts, prompt_mode=self.prompt_mode, user_tags=self.last_user_tags, detect_languages=True
+            positive_concepts, prompt_mode=prompt_mode, user_tags=user_tags, detect_languages=True
         )
         
         # Reconstruct the prompts with only whitelisted concepts if needed
@@ -196,14 +210,7 @@ class Prompter:
                         logger.debug(f"Filtered concepts from exclusion tags: {dropped}")
             except re.error:
                 logger.warning(f"Invalid exclusion tags regex: {Prompter.EXCLUSION_TAGS!r}")
-
-        positive = self._apply_random_stops_returns(positive)
-        negative = self._apply_random_stops_returns(negative)
-
-        self._filter_similarity_options(similarity_choices)
-        self.last_similarity_choices = similarity_choices
-        self.last_prompt = positive
-        return (positive, negative)
+        return positive
 
     def _filter_similarity_options(self, choices: list[SimilarityChoice]) -> None:
         """Drop blacklisted options, each checked on its own.

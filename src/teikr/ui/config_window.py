@@ -8,13 +8,15 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QCheckBox, QFrame, QGridLayout, QHBoxLayout, QLabel, QLineEdit,
-    QMessageBox, QPushButton, QScrollArea, QSizePolicy, QVBoxLayout, QWidget,
+    QMessageBox, QPushButton, QScrollArea, QSizePolicy, QTabWidget, QVBoxLayout, QWidget,
 )
 
 from lib.multi_display_qt import SmartDialog
 from teikr.ui.app_style import AppStyle
+from teikr.ui.cloud_keys_tab import CloudKeysTab
 from teikr.config import config
 from teikr.globals import SoftwareType
+from teikr.ui.llm.llm_settings_tab import LLMSettingsTab
 from lib.translations import _
 
 if TYPE_CHECKING:
@@ -25,6 +27,10 @@ class ConfigWindow(SmartDialog):
     """Editable config settings dialog — config-only, no help tab."""
 
     _instance: Optional["ConfigWindow"] = None
+
+    #: Tab indexes, for select_tab.
+    LLM_TAB = 1
+    CLOUD_KEYS_TAB = 2
 
     def __init__(self, parent=None, app_actions: Optional["AppActions"] = None) -> None:
         super().__init__(
@@ -57,7 +63,13 @@ class ConfigWindow(SmartDialog):
         self._row = 0
 
         scroll.setWidget(viewport)
-        outer.addWidget(scroll, stretch=1)
+        self._tabs = QTabWidget()
+        self._tabs.addTab(scroll, _("General"))
+        self._llm_tab = LLMSettingsTab()
+        self._tabs.addTab(self._llm_tab, _("LLM"))
+        self._cloud_keys_tab = CloudKeysTab()
+        self._tabs.addTab(self._cloud_keys_tab, _("Cloud Backends"))
+        outer.addWidget(self._tabs, stretch=1)
 
         # ── Backend URLs ──────────────────────────────────────────────
         self._add_section(_("Backend URLs"))
@@ -304,6 +316,9 @@ class ConfigWindow(SmartDialog):
         ConfigWindow._instance = None
         super().closeEvent(event)
 
+    def select_tab(self, index: int) -> None:
+        self._tabs.setCurrentIndex(index)
+
     # ------------------------------------------------------------------
     # Save logic
     # ------------------------------------------------------------------
@@ -392,6 +407,16 @@ class ConfigWindow(SmartDialog):
             path_variables[new_name] = new_value
         raw["path_variables"] = path_variables
 
+        save_llm = self._llm_tab.is_modified()
+        if save_llm:
+            problem = self._llm_tab.check()
+            if problem != "":
+                self.select_tab(self.LLM_TAB)
+                if problem:
+                    QMessageBox.warning(self, _("Config Validation Error"), problem)
+                return
+            raw.update(self._llm_tab.values())
+
         reference_similarity_keys = (
             "reference_similarity_model",
             "reference_similarity_prompt_template",
@@ -425,6 +450,20 @@ class ConfigWindow(SmartDialog):
         if getattr(config, "clip_model_path", None) != previous_clip_model_path:
             from teikr.prompts.blacklist import Blacklist
             Blacklist.rebuild_similarity_engine()
+
+        failed_tab = None
+        if save_llm and not self._llm_tab.save_key():
+            failed_tab = self.LLM_TAB
+        if not self._cloud_keys_tab.save_keys():
+            failed_tab = self.CLOUD_KEYS_TAB
+        if failed_tab is not None:
+            self.select_tab(failed_tab)
+            QMessageBox.warning(
+                self,
+                _("Config Saved"),
+                _("The settings were saved, but a stored API key could not be changed. See the log for details."),
+            )
+            return
 
         QMessageBox.information(
             self,

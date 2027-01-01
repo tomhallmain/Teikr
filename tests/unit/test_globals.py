@@ -24,9 +24,9 @@ class TestPromptMode:
         for mode in PromptMode:
             assert isinstance(mode.display(), str) and mode.display()
 
-    def test_display_values_covers_all_members(self):
+    def test_display_values_covers_all_members_but_improve(self):
         vals = PromptMode.display_values()
-        assert len(vals) == len(PromptMode)
+        assert vals == [mode.display() for mode in PromptMode if mode is not PromptMode.IMPROVE]
 
     def test_nsfw_flag(self):
         assert PromptMode.SFW.is_nsfw() is False

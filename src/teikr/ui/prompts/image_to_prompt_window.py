@@ -5,6 +5,7 @@ Uses the pluggable backends in ``teikr.image_to_prompt``:
 - fast_tagger
 - captioner
 - vlm
+- llm
 """
 
 from __future__ import annotations
@@ -12,7 +13,9 @@ from __future__ import annotations
 import datetime
 import os
 from typing import TYPE_CHECKING
+from urllib.parse import urlsplit
 
+from PySide6.QtCore import QEvent
 from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
@@ -27,9 +30,12 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from extensions.llm import LLMUnavailable
 from lib.multi_display_qt import SmartDialog
 from teikr.image_to_prompt import ImageToPromptBackend, ImageToPromptService
+from teikr.llm.settings import PURPOSE_IMAGE, llm_enabled, llm_settings_from_config
 from teikr.ui.app_style import AppStyle
+from teikr.ui.llm.llm_worker import LLMWorker
 from teikr.persistence.app_info_cache import app_info_cache
 from teikr.config import config
 from lib.translations import _
@@ -37,6 +43,11 @@ from lib.translations import _
 if TYPE_CHECKING:
     from teikr.ui.app_actions import AppActions
     from teikr.ui.app_window.app_window import AppWindow
+
+
+def server_address(url: str) -> str:
+    """host:port of *url*, without any credentials in it."""
+    return urlsplit(url).netloc.rpartition("@")[2] or url
 
 
 class ImageToPromptWindow(SmartDialog):
@@ -63,6 +74,7 @@ class ImageToPromptWindow(SmartDialog):
         # Keyed by backend *and* its options: changing the VLM model has to
         # build a new service, or the previously loaded one keeps answering.
         self._service_cache: dict[tuple, ImageToPromptService] = {}
+        self._llm_worker = LLMWorker(self)
         self._build_ui()
         self._restore_last_values()
         self._sync_backend_options()
@@ -102,6 +114,7 @@ class ImageToPromptWindow(SmartDialog):
         self._backend_combo.addItem(_("Captioner (BLIP)"), ImageToPromptBackend.CAPTIONER.value)
         self._backend_combo.addItem(_("Fast Tagger"), ImageToPromptBackend.FAST_TAGGER.value)
         self._backend_combo.addItem(_("VLM"), ImageToPromptBackend.VLM.value)
+        self._backend_combo.addItem(_("LLM (server)"), ImageToPromptBackend.LLM.value)
         opts_row.addWidget(self._backend_combo)
 
         self._backend_combo.currentIndexChanged.connect(self._sync_backend_options)
@@ -131,6 +144,10 @@ class ImageToPromptWindow(SmartDialog):
         vlm_row.addWidget(self._vlm_unload_btn)
         layout.addWidget(self._vlm_row)
 
+        self._llm_label = QLabel()
+        self._llm_label.setWordWrap(True)
+        layout.addWidget(self._llm_label)
+
         # Prompt hint
         hint_row = QHBoxLayout()
         hint_row.addWidget(QLabel(_("Prompt Hint (optional)")))
@@ -143,6 +160,9 @@ class ImageToPromptWindow(SmartDialog):
         self._generate_btn = QPushButton(_("Generate Prompt from Image"))
         self._generate_btn.clicked.connect(self._generate)
         btn_row.addWidget(self._generate_btn)
+        self._stop_btn = QPushButton(_("Stop"))
+        self._stop_btn.clicked.connect(self.stop)
+        btn_row.addWidget(self._stop_btn)
 
         copy_pos_btn = QPushButton(_("Copy Positive"))
         copy_pos_btn.clicked.connect(lambda: self._copy_text(self._positive_box.toPlainText()))
@@ -157,6 +177,9 @@ class ImageToPromptWindow(SmartDialog):
         btn_row.addWidget(apply_btn)
 
         btn_row.addStretch()
+        self._llm_settings_btn = QPushButton(_("LLM Settings"))
+        self._llm_settings_btn.clicked.connect(self._open_llm_settings)
+        btn_row.addWidget(self._llm_settings_btn)
         layout.addLayout(btn_row)
 
         # Outputs
@@ -176,6 +199,9 @@ class ImageToPromptWindow(SmartDialog):
     # ------------------------------------------------------------------
     # Actions
     # ------------------------------------------------------------------
+    def _open_llm_settings(self) -> None:
+        self._app.window_launcher.open_llm_settings()
+
     def _initial_image_dir(self) -> str:
         current = self._image_path.text().strip()
         cached = str(self.__class__._last_cached_payload.get("image_path", "") or "")
@@ -209,7 +235,40 @@ class ImageToPromptWindow(SmartDialog):
 
     def _sync_backend_options(self) -> None:
         """Show the options that belong to the selected backend."""
-        self._vlm_row.setVisible(self._selected_backend() == ImageToPromptBackend.VLM)
+        backend = self._selected_backend()
+        self._vlm_row.setVisible(backend == ImageToPromptBackend.VLM)
+        self._llm_label.setVisible(backend == ImageToPromptBackend.LLM)
+        self._refresh_llm_label()
+        self._update_stop_button()
+
+    def _update_stop_button(self) -> None:
+        running = self._llm_worker.running
+        self._stop_btn.setEnabled(running)
+        self._stop_btn.setVisible(running or self._selected_backend() == ImageToPromptBackend.LLM)
+
+    def _refresh_llm_label(self) -> None:
+        """Show the server and model an image would go to."""
+        if self._selected_backend() != ImageToPromptBackend.LLM:
+            return
+        if not llm_enabled():
+            self._llm_label.setText(_("The LLM is switched off. Switch it on in the LLM settings."))
+            return
+        try:
+            settings = llm_settings_from_config(PURPOSE_IMAGE)
+        except LLMUnavailable as e:
+            self._llm_label.setText(_("LLM unavailable: {0}").format(e))
+            return
+        text = _("Server: {0} · Model: {1}").format(
+            server_address(settings.resolved_base_url), settings.model or _("server default"))
+        if settings.is_remote:
+            text += "\n" + _("The image is sent to this server on another machine, without its metadata.")
+        self._llm_label.setText(text)
+
+    def changeEvent(self, event) -> None:  # noqa: N802
+        super().changeEvent(event)
+        # The settings can have changed in the Config window meanwhile.
+        if event.type() == QEvent.Type.ActivationChange and self.isActiveWindow():
+            self._refresh_llm_label()
 
     def _unload_vlm(self) -> None:
         """Release the VLM's memory back to the image-generation backend.
@@ -313,55 +372,99 @@ class ImageToPromptWindow(SmartDialog):
         backend = self._selected_backend()
         include_negative = self._include_negative_cb.isChecked()
         prompt_hint = self._hint_edit.text().strip()
-        previous_positive = self._positive_box.toPlainText()
-        previous_negative = self._negative_box.toPlainText()
-
+        if backend == ImageToPromptBackend.LLM:
+            self._start_llm_request(image_path, prompt_hint, include_negative)
+            return
         try:
             service = self._service_for_backend(backend)
             result = self._generate_off_thread(
                 service, backend, image_path, prompt_hint, include_negative,
             )
-            self._positive_box.setPlainText(result.positive_prompt or "")
-            self._negative_box.setPlainText(result.negative_prompt or "")
-            positive_text = result.positive_prompt or ""
-            negative_text = result.negative_prompt or ""
-            changed = (positive_text != previous_positive) or (negative_text != previous_negative)
-            state_label = _("updated") if changed else _("unchanged")
-            image_name = os.path.basename(image_path) or image_path
-            timestamp = datetime.datetime.now().strftime("%H:%M:%S")
-            self._status.setText(
-                _("Generated ({0}: {1}) using backend: {2} [{3}]").format(
-                    state_label,
-                    image_name,
-                    backend.value,
-                    timestamp,
-                )
-            )
-            self.save_last_to_cache(
-                image_path=image_path,
-                prompt_value=positive_text,
-                negative_prompt=negative_text,
-                method=backend.value,
-                vlm_repo_id=self._vlm_repo_edit.text().strip(),
-            )
-            if backend == ImageToPromptBackend.FAST_TAGGER and not positive_text.strip():
-                self._app_actions.toast(_("Fast tagger returned no tags; try a lower threshold."))
-        except NotImplementedError as e:
-            self._set_failed_status(backend)
-            self._app_actions.alert(
-                _("Backend Not Configured"),
-                str(e),
-                kind="warning",
-                master=self,
-            )
+            self._show_result(result, backend, image_path)
         except Exception as e:
-            self._set_failed_status(backend)
-            self._app_actions.alert(
-                _("Image to Prompt Error"),
-                str(e),
-                kind="error",
-                master=self,
+            self._show_error(e, backend)
+
+    def _show_result(self, result, backend: ImageToPromptBackend, image_path: str) -> None:
+        previous_positive = self._positive_box.toPlainText()
+        previous_negative = self._negative_box.toPlainText()
+
+        self._positive_box.setPlainText(result.positive_prompt or "")
+        self._negative_box.setPlainText(result.negative_prompt or "")
+        positive_text = result.positive_prompt or ""
+        negative_text = result.negative_prompt or ""
+        changed = (positive_text != previous_positive) or (negative_text != previous_negative)
+        state_label = _("updated") if changed else _("unchanged")
+        image_name = os.path.basename(image_path) or image_path
+        timestamp = datetime.datetime.now().strftime("%H:%M:%S")
+        self._status.setText(
+            _("Generated ({0}: {1}) using backend: {2} [{3}]").format(
+                state_label,
+                image_name,
+                backend.value,
+                timestamp,
             )
+        )
+        self.save_last_to_cache(
+            image_path=image_path,
+            prompt_value=positive_text,
+            negative_prompt=negative_text,
+            method=backend.value,
+            vlm_repo_id=self._vlm_repo_edit.text().strip(),
+        )
+        if backend == ImageToPromptBackend.FAST_TAGGER and not positive_text.strip():
+            self._app_actions.toast(_("Fast tagger returned no tags; try a lower threshold."))
+
+    def _show_error(self, error: Exception, backend: ImageToPromptBackend) -> None:
+        self._set_failed_status(backend)
+        unconfigured = isinstance(error, NotImplementedError)
+        self._app_actions.alert(
+            _("Backend Not Configured") if unconfigured else _("Image to Prompt Error"),
+            str(error),
+            kind="warning" if unconfigured else "error",
+            master=self,
+        )
+
+    # ------------------------------------------------------------------
+    # LLM requests
+    # ------------------------------------------------------------------
+    def _start_llm_request(self, image_path: str, prompt_hint: str, include_negative: bool) -> None:
+        if self._llm_worker.running:
+            return
+        self._refresh_llm_label()
+        if not llm_enabled():
+            self._app_actions.toast(_("The LLM is switched off. Switch it on in the LLM settings."))
+            self._open_llm_settings()
+            return
+        service = self._service_for_backend(ImageToPromptBackend.LLM)
+        self._llm_worker.start(
+            lambda cancel: service.generate(
+                image_path=image_path,
+                prompt_hint=prompt_hint,
+                include_negative=include_negative,
+                extra={"cancel": cancel},
+            ),
+            lambda outcome: self._on_llm_finished(outcome, image_path),
+        )
+        self._generate_btn.setEnabled(False)
+        self._update_stop_button()
+        self._status.setText(_("Waiting for the model…"))
+
+    def _on_llm_finished(self, outcome, image_path: str) -> None:
+        self._end_llm_request()
+        if isinstance(outcome, Exception):
+            self._show_error(outcome, ImageToPromptBackend.LLM)
+        else:
+            self._show_result(outcome, ImageToPromptBackend.LLM, image_path)
+
+    def _end_llm_request(self) -> None:
+        self._generate_btn.setEnabled(True)
+        self._update_stop_button()
+
+    def stop(self) -> None:
+        """Abandon the running LLM request."""
+        if self._llm_worker.stop():
+            self._end_llm_request()
+            self._status.setText(_("Stopped."))
 
     def _set_failed_status(self, backend) -> None:
         """Replace the in-progress text, which is otherwise the last thing said.
@@ -436,6 +539,16 @@ class ImageToPromptWindow(SmartDialog):
         self._app.sidebar_panel.positive_tags_box.setPlainText(text)
         self._app_actions.toast(_("Applied positive prompt to main UI"))
 
+    def _release(self) -> None:
+        """Runs for closeEvent and for Escape, which only calls reject()."""
+        self.stop()
+        if ImageToPromptWindow._instance is self:
+            ImageToPromptWindow._instance = None
+
+    def reject(self) -> None:
+        self._release()
+        super().reject()
+
     def closeEvent(self, event) -> None:  # noqa: N802
-        ImageToPromptWindow._instance = None
+        self._release()
         super().closeEvent(event)
