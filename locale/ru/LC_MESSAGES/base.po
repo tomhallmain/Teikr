@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-12-12 23:13-0500\n"
-"PO-Revision-Date: 2026-12-31 21:05-0500\n"
+"PO-Revision-Date: 2026-12-31 23:29-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: ru Team <<EMAIL>>\n"
 "Language: ru\n"
@@ -121,7 +121,7 @@ msgstr "Сервер БЯМ прекратил отправку на {0} сек�
 msgid "The LLM response stream broke off: {0}"
 msgstr "Поток ответа БЯМ прервался: {0}"
 
-#: extensions/llm/usage.py:93
+#: extensions/llm/usage.py:93 src/teikr/runs/run.py:216
 msgid "The daily limit of {0} LLM requests to {1} is reached"
 msgstr "Достигнуто дневное ограничение в {0} БЯМ-запросов к {1}"
 
@@ -742,13 +742,13 @@ msgstr "Редактировать концепции"
 msgid "Access Password Administration"
 msgstr "Доступ Пароль Администрирование"
 
-#: src/teikr/generators/base.py:353
+#: src/teikr/generators/base.py:360
 msgid "[[~...]] choice sets are resolved at random for this run: {0}"
 msgstr ""
 "[[~...]] Наборы вариантов выбора для данного прогона определяются случайным "
 "образом: {0}"
 
-#: src/teikr/generators/base.py:821
+#: src/teikr/generators/base.py:833
 msgid ""
 "Skipped redo of {0}: no prompt text found to check against the blacklist"
 msgstr ""
@@ -834,11 +834,11 @@ msgstr ""
 "\n"
 "Возможно, модель не сможет прочитать изображения. В настройках БЯМ есть отдельное поле для модели изображений."
 
-#: src/teikr/llm/api_key.py:50
+#: src/teikr/llm/api_key.py:56
 msgid "The stored LLM API key could not be read: {0}"
 msgstr "Не удалось прочитать сохранённый ключ API БЯМ: {0}"
 
-#: src/teikr/llm/api_key.py:54
+#: src/teikr/llm/api_key.py:60
 msgid ""
 "The stored LLM API key needs OQS, which this version of the application "
 "lacks"
@@ -846,25 +846,49 @@ msgstr ""
 "Для сохранённого ключа API БЯМ нужен OQS, которого нет в этой версии "
 "приложения"
 
-#: src/teikr/llm/api_key.py:62
+#: src/teikr/llm/api_key.py:68
 msgid ""
 "The stored LLM API key is unreadable; enter it again in the LLM settings"
 msgstr ""
 "Сохранённый ключ API БЯМ не читается; введите его ещё раз в настройках БЯМ"
 
-#: src/teikr/llm/api_key.py:104
+#: src/teikr/llm/api_key.py:96
+msgid ""
+"The LLM API key in config.json is not used, the server set there is invalid:"
+" {0}"
+msgstr ""
+"Ключ БЯМ API в config.json не используется, указанный там сервер "
+"недействителен: {0}"
+
+#: src/teikr/llm/api_key.py:157
 msgid "Could not update the stored LLM API key: {0}"
 msgstr "Не удалось обновить сохранённый ключ API БЯМ: {0}"
 
-#: src/teikr/llm/request.py:31
+#: src/teikr/llm/api_key.py:106
+msgid ""
+"The LLM API key could not be moved to encrypted storage and stays in "
+"config.json"
+msgstr ""
+"Ключ API БЯМ не удалось перенести в зашифрованное хранилище, и он остаётся в"
+" config.json"
+
+#: src/teikr/llm/api_key.py:108
+msgid "Moved the LLM API key from config.json to encrypted storage"
+msgstr "Ключ API БЯМ перенесён из config.json в зашифрованное хранилище"
+
+#: src/teikr/llm/api_key.py:123
+msgid "The LLM API key could not be removed from config.json: {0}"
+msgstr "Не удалось удалить ключ API БЯМ из config.json: {0}"
+
+#: src/teikr/llm/request.py:36
 msgid "LLM request ({0}): model {1}, {2:.1f} s, finish reason {3}"
 msgstr "Запрос БЯМ ({0}): модель {1}, {2:.1f} с, причина завершения {3}"
 
-#: src/teikr/llm/request.py:43
+#: src/teikr/llm/request.py:48
 msgid "The model declined: {0}"
 msgstr "Модель отказалась: {0}"
 
-#: src/teikr/llm/request.py:46
+#: src/teikr/llm/request.py:51
 msgid ""
 "The model's answer was cut off ({0}). Try again, or raise the limits in the "
 "LLM settings."
@@ -872,7 +896,7 @@ msgstr ""
 "Ответ модели был обрезан ({0}). Пожалуйста, повторите попытку или увеличьте "
 "лимиты в настройках БЯМ."
 
-#: src/teikr/llm/request.py:50
+#: src/teikr/llm/request.py:55
 msgid ""
 "The model gave no answer. A model that reasons first may need a longer "
 "timeout or a larger thinking budget."
@@ -1042,7 +1066,7 @@ msgstr ""
 msgid "{0} -> blacklisted"
 msgstr "{0} -> в чёрном списке"
 
-#: src/teikr/prompts/prompt_improver.py:159
+#: src/teikr/prompts/prompt_improver.py:165
 msgid ""
 "Nothing was sent: the blacklist blocks part of the text, and the LLM server "
 "is on another machine."
@@ -1050,20 +1074,20 @@ msgstr ""
 "Ничего не отправлено: черный список блокирует часть текста, а Сервер БЯМ "
 "находится на другой машине."
 
-#: src/teikr/prompts/prompter.py:564
+#: src/teikr/prompts/prompter.py:551
 msgid "Blacklist validation failed on extracted image prompt"
 msgstr ""
 "Проверка чёрного списка не пройдена для извлечённой инструкции изображения"
 
-#: src/teikr/prompts/prompter.py:572
+#: src/teikr/prompts/prompter.py:559
 msgid "Replaced blacklisted words in extracted prompt: {0}"
 msgstr "Слова из чёрного списка заменены в извлечённой инструкции: {0}"
 
-#: src/teikr/prompts/prompter.py:574
+#: src/teikr/prompts/prompter.py:561
 msgid "Removed blacklisted tags from extracted prompt: {0}"
 msgstr "Теги из чёрного списка удалены из извлечённой инструкции: {0}"
 
-#: src/teikr/prompts/prompter.py:585
+#: src/teikr/prompts/prompter.py:572
 msgid "Extracted prompt too similar to blocked concept \"{0}\" ({1:.0%})"
 msgstr ""
 "Извлечённая инструкция слишком похожа на заблокированную концепцию «{0}» "
@@ -1110,7 +1134,7 @@ msgstr "модель сходства отсутствует"
 msgid "there is no reference image"
 msgstr "справочного изображения нет"
 
-#: src/teikr/runs/gen_config.py:158
+#: src/teikr/runs/gen_config.py:160
 msgid ""
 "You are using HARD concept {0} in prompt - this is hard for image generation"
 " models."
@@ -1118,15 +1142,15 @@ msgstr ""
 "Вы используете концепцию HARD {0} в инструкции - это трудно для моделей "
 "генерации изображений."
 
-#: src/teikr/runs/gen_config.py:161
+#: src/teikr/runs/gen_config.py:163
 msgid "You are using EXCLUSIONARY concept {0} in prompt."
 msgstr "Вы используете исключающую концепцию {0} в инструкции."
 
-#: src/teikr/runs/gen_config.py:164
+#: src/teikr/runs/gen_config.py:166
 msgid "You are using BORING concept {0} in prompt."
 msgstr "Вы используете скучную концепцию {0} в инструкции."
 
-#: src/teikr/runs/gen_config.py:167
+#: src/teikr/runs/gen_config.py:169
 msgid ""
 "The renoiser workflow creates images that are fairly bright, but no dark "
 "keywords detected."
@@ -1134,7 +1158,7 @@ msgstr ""
 "Рабочий процесс Renoiser создает довольно яркие изображения, но тёмные "
 "ключевые слова не обнаружены."
 
-#: src/teikr/runs/gen_config.py:170
+#: src/teikr/runs/gen_config.py:172
 msgid ""
 "WARNING: The renoiser workflow is configured with {0} resolutions. Since "
 "seed variation has minimal effect on renoiser output, this will result in "
@@ -1146,32 +1170,89 @@ msgstr ""
 "фактически дублирующимся записям для одного и того же изображения Control "
 "Net. Каждое разрешение даст почти идентичные результаты."
 
-#: src/teikr/runs/gen_config.py:175 src/teikr/runs/run_controller.py:563
-#: src/teikr/runs/run_controller.py:613
+#: src/teikr/runs/gen_config.py:177 src/teikr/runs/run_controller.py:609
+#: src/teikr/runs/run_controller.py:659
 msgid "Confirm Run"
 msgstr "Подтвердите выполнение"
 
-#: src/teikr/runs/gen_config.py:179
+#: src/teikr/runs/gen_config.py:181
 msgid "Confirm (y/n): "
 msgstr "Подтвердить (y/n): "
 
-#: src/teikr/runs/job_queue.py:63
+#: src/teikr/runs/job_queue.py:14
+msgid "Removed from the queue"
+msgstr "Удалено из очереди"
+
+#: src/teikr/runs/job_queue.py:73
 msgid " (Pending runs: {0})"
 msgstr " (Ожидающие выполнения: {0})"
 
-#: src/teikr/runs/job_queue.py:65
+#: src/teikr/runs/job_queue.py:75
 msgid "Pending schedules: {0}"
 msgstr "Ожидающие расписания: {0}"
 
-#: src/teikr/runs/job_queue.py:250
+#: src/teikr/runs/job_queue.py:263
 msgid "Server staging: {0} pending"
 msgstr "Подготовка сервера: {0} в ожидании"
 
-#: src/teikr/runs/run_config.py:165
+#: src/teikr/runs/llm_tools.py:43
+msgid "There is no prompt to improve"
+msgstr "Нет инструкции для улучшения"
+
+#: src/teikr/runs/llm_tools.py:62
+msgid "The application is closing"
+msgstr "Приложение закрывается"
+
+#: src/teikr/runs/llm_tools.py:72 src/teikr/runs/llm_tools.py:75
+msgid "An LLM request of an MCP client failed: {0}"
+msgstr "Запрос БЯМ от клиента MCP завершился с ошибкой: {0}"
+
+#: src/teikr/runs/llm_tools.py:86
+msgid ""
+"The LLM server is on another machine, and sending it images for MCP clients "
+"is not allowed. Set {0} to true in config.json to allow it."
+msgstr ""
+"Сервер БЯМ находится на другой машине, и отправка ему изображений для "
+"клиентов MCP не разрешена. Установите {0} в true в config.json, чтобы "
+"разрешить это."
+
+#: src/teikr/runs/llm_tools.py:93
+msgid "Not the full path of a file on this machine: {0}"
+msgstr "Не полный путь к файлу на этой машине: {0}"
+
+#: src/teikr/runs/llm_tools.py:97 tests/unit/test_llm_tools.py:121
+msgid "The blacklist blocked the whole description"
+msgstr "Черный список заблокировал всё описание"
+
+#: src/teikr/runs/run.py:171
+msgid "Waiting for the LLM..."
+msgstr "Ожидание БЯМ..."
+
+#: src/teikr/runs/run.py:211
+msgid ""
+"An endless run with an LLM server on another machine needs a limit of "
+"requests per day. Set one in the LLM settings."
+msgstr ""
+"Бесконечное выполнение с БЯМ-сервером на другой машине требует ограничения "
+"числа запросов в день. Пожалуйста, установите его в настройках БЯМ."
+
+#: src/teikr/runs/run.py:163
+msgid "Left out a prompt the LLM could not improve: {0}"
+msgstr "Пропущена инструкция, которую БЯМ не смог улучшить: {0}"
+
+#: src/teikr/runs/run.py:192
+msgid "The LLM could not improve a prompt, trying again: {0}"
+msgstr "БЯМ не удалось улучшить инструкцию, повторная попытка: {0}"
+
+#: src/teikr/runs/run.py:193
+msgid "The LLM failed, trying again..."
+msgstr "Не удалось выполнить запрос к БЯМ, повторная попытка..."
+
+#: src/teikr/runs/run_config.py:170
 msgid "No prompter config found!"
 msgstr "Конфигурация инструкций не найдена!"
 
-#: src/teikr/runs/run_config.py:169
+#: src/teikr/runs/run_config.py:174
 msgid ""
 "Ensure configuration is correct - do you really want to create more than 10 "
 "images using the same prompt?"
@@ -1179,11 +1260,11 @@ msgstr ""
 "Убедитесь, что конфигурация верна - действительно ли вы хотите создать более"
 " 10 изображений с одной и той же инструкцией?"
 
-#: src/teikr/runs/run_config.py:177
+#: src/teikr/runs/run_config.py:182
 msgid "No models found matching '{0}'"
 msgstr "Не найдено моделей, соответствующих '{0}'"
 
-#: src/teikr/runs/run_config.py:186
+#: src/teikr/runs/run_config.py:191
 msgid ""
 "A model switch was detected and the model massage tags don't match. This "
 "warning will only be shown once."
@@ -1191,15 +1272,15 @@ msgstr ""
 "Обнаружено переключение модели, и метки для настройки модели не совпадают. "
 "Это предупреждение будет показано только один раз."
 
-#: src/teikr/runs/run_config.py:273
+#: src/teikr/runs/run_config.py:278
 msgid "Workflow '{0}' requires an IP adapter to be specified."
 msgstr "Для рабочего процесса «{0}» необходимо указать IP‑адаптер."
 
-#: src/teikr/runs/run_config.py:277
+#: src/teikr/runs/run_config.py:282
 msgid "Workflow '{0}' requires a control net to be specified."
 msgstr "Рабочий процесс «{0}» требует указания контрольной сети."
 
-#: src/teikr/runs/run_config.py:282
+#: src/teikr/runs/run_config.py:287
 msgid ""
 "WARNING: Multiple resolutions in renoiser workflow will produce nearly "
 "identical results (duplicates)."
@@ -1207,27 +1288,27 @@ msgstr ""
 "ВНИМАНИЕ: Использование нескольких разрешений в рабочем процессе Renoiser "
 "приведет к получению практически идентичных результатов (дубликатов)."
 
-#: src/teikr/runs/run_controller.py:289 src/teikr/runs/run_controller.py:297
-#: src/teikr/runs/run_controller.py:301
-#: src/teikr/ui/app_window/sidebar_panel.py:861
+#: src/teikr/runs/run_controller.py:306 src/teikr/runs/run_controller.py:314
+#: src/teikr/runs/run_controller.py:318
+#: src/teikr/ui/app_window/sidebar_panel.py:887
 msgid "Invalid Prompt Tags"
 msgstr "Недопустимые теги инструкции"
 
-#: src/teikr/runs/run_controller.py:293
+#: src/teikr/runs/run_controller.py:310
 msgid "Blacklist validation failed."
 msgstr "Проверка чёрного списка не удалась."
 
-#: src/teikr/runs/run_controller.py:301
+#: src/teikr/runs/run_controller.py:318
 msgid "Blacklist validation failed!"
 msgstr "Проверка черного списка не удалась!"
 
-#: src/teikr/prompts/prompt_improver.py:171
-#: src/teikr/runs/run_controller.py:311
+#: src/teikr/prompts/prompt_improver.py:177
+#: src/teikr/runs/run_controller.py:328
 msgid "Prompt too similar to blocked concept \"{0}\" ({1:.0%})"
 msgstr ""
 "Инструкция слишком похожа на заблокированную концепцию «{0}» ({1:.0%})"
 
-#: src/teikr/prompts/prompt_improver.py:200
+#: src/teikr/prompts/prompt_improver.py:208
 msgid ""
 "The suggestion lost or repeated variables, weights or other fixed parts of "
 "the prompt, so it was discarded. Try again or use another model."
@@ -1236,21 +1317,31 @@ msgstr ""
 "или другие фиксированные части инструкции, поэтому он был отброшен. "
 "Пожалуйста, повторите попытку или используйте другую модель."
 
-#: src/teikr/prompts/prompt_improver.py:207
+#: src/teikr/prompts/prompt_improver.py:215
 msgid "The blacklist blocked essential parts of the suggestion. Try again."
 msgstr ""
 "Черный список заблокировал важные части предложения. Повторите попытку."
 
-#: src/teikr/runs/run_controller.py:315
+#: src/teikr/runs/run_controller.py:332
 msgid "Similarity Check Failed"
 msgstr "Проверка на сходство не прошла"
 
-#: src/teikr/runs/run_controller.py:403 src/teikr/runs/run_controller.py:524
-#: src/teikr/ui/runs/runs_window.py:219 tests/unit/test_failure_streak.py:171
+#: src/teikr/runs/run_controller.py:420 tests/unit/test_failure_streak.py:207
+msgid ""
+"The LLM failed to improve the prompt of {0} runs in a row, so the queue was paused with {1} runs still waiting. Resume it once the LLM works again.\n"
+"\n"
+"Last error: {2}"
+msgstr ""
+"БЯМ не удалось улучшить инструкцию для {0} выполнений подряд, поэтому очередь была приостановлена, пока ещё {1} выполнения находятся в ожидании. Пожалуйста, возобновите её, как только БЯМ снова заработает.\n"
+"\n"
+"Последняя ошибка: {2}"
+
+#: src/teikr/runs/run_controller.py:433 src/teikr/runs/run_controller.py:570
+#: src/teikr/ui/runs/runs_window.py:219 tests/unit/test_failure_streak.py:185
 msgid "Resume Queue"
 msgstr "Возобновить очередь"
 
-#: src/teikr/runs/run_controller.py:405
+#: src/teikr/runs/run_controller.py:414
 msgid ""
 "{0} generations failed in a row, so the queue was paused with {1} runs still waiting. Resume it once the backend works again.\n"
 "\n"
@@ -1260,22 +1351,26 @@ msgstr ""
 "\n"
 "Последняя ошибка: {2}"
 
-#: src/teikr/runs/run_controller.py:415 tests/unit/test_failure_streak.py:148
+#: src/teikr/runs/run_controller.py:442 tests/unit/test_failure_streak.py:162
 msgid "Queue Paused"
 msgstr "Очередь приостановлена"
 
-#: src/teikr/runs/run_controller.py:480 src/teikr/runs/run_controller.py:640
+#: src/teikr/runs/run_controller.py:519 src/teikr/runs/run_controller.py:686
 #: tests/integration/test_run_dispatch.py:326
 msgid "Run Error"
 msgstr "Ошибка выполнения"
 
-#: src/teikr/runs/run_controller.py:524
+#: src/teikr/runs/run_controller.py:502
+msgid "Run {0} ended, its prompt could not be improved: {1}"
+msgstr "Запуск {0} завершён, его инструкцию не удалось улучшить: {1}"
+
+#: src/teikr/runs/run_controller.py:570
 #: src/teikr/ui/app_window/sidebar_panel.py:133
 #: src/teikr/ui/runs/runs_window.py:215
 msgid "Pause Queue"
 msgstr "Приостановить очередь"
 
-#: src/teikr/runs/run_controller.py:564
+#: src/teikr/runs/run_controller.py:610
 msgid ""
 "Starting a new run will cancel the current preset schedule. Are you sure you"
 " want to proceed?"
@@ -1283,32 +1378,32 @@ msgstr ""
 "Начало нового запуска отменит текущее предустановленное расписание. Вы "
 "уверены, что хотите продолжить?"
 
-#: src/teikr/runs/run_controller.py:603
+#: src/teikr/runs/run_controller.py:649
 msgid "Blacklist Validation Error"
 msgstr "Ошибка проверки чёрного списка"
 
-#: src/teikr/runs/run_controller.py:609 src/teikr/runs/run_controller.py:636
-#: src/teikr/runs/run_controller.py:698
+#: src/teikr/runs/run_controller.py:655 src/teikr/runs/run_controller.py:682
+#: src/teikr/runs/run_controller.py:744
 msgid "No models found"
 msgstr "Модели не найдены"
 
-#: src/teikr/runs/run_controller.py:614
+#: src/teikr/runs/run_controller.py:660
 msgid "Are you sure you want to proceed?"
 msgstr "Вы уверены, что хотите продолжить?"
 
-#: src/teikr/runs/run_controller.py:626
+#: src/teikr/runs/run_controller.py:672
 msgid "Setting up run..."
 msgstr "Настройка запуска..."
 
-#: src/teikr/runs/run_controller.py:640
+#: src/teikr/runs/run_controller.py:686
 msgid "Could not estimate the run."
 msgstr "Не удалось оценить запуск."
 
-#: src/teikr/runs/run_controller.py:652
+#: src/teikr/runs/run_controller.py:698
 msgid "Long Running Job Confirmation"
 msgstr "Подтверждение длительной работы"
 
-#: src/teikr/runs/run_controller.py:653
+#: src/teikr/runs/run_controller.py:699
 msgid ""
 "The estimated time for this run is {0}, which exceeds the threshold of {1}.\n"
 "\n"
@@ -1322,34 +1417,38 @@ msgstr ""
 "\n"
 "Вы уверены, что хотите продолжить?"
 
-#: src/teikr/runs/run_controller.py:915
-#: tests/integration/test_run_dispatch.py:393
+#: src/teikr/runs/run_controller.py:961
+#: tests/integration/test_run_dispatch.py:409
 msgid "Preset Schedule Error"
 msgstr "Ошибка предустановленного расписания"
 
-#: src/teikr/runs/run_controller.py:973
+#: src/teikr/runs/run_controller.py:1019
 msgid " (unlimited)"
 msgstr " (неограниченно)"
 
-#: src/teikr/runs/run_controller.py:987
+#: src/teikr/runs/run_controller.py:1033
 msgid "Batch: {0}/{1}"
 msgstr "Партия: {0}/{1}"
 
-#: src/teikr/runs/run_controller.py:994
+#: src/teikr/runs/run_controller.py:1040
 msgid "Adapter: {0}/{1}"
 msgstr "Адаптер: {0}/{1}"
 
-#: src/teikr/runs/run_controller.py:998
+#: src/teikr/runs/run_controller.py:1044
 msgid "Remaining: {0} adapters"
 msgstr "Осталось: {0} адаптеров"
 
-#: src/teikr/runs/run_controller.py:1007
+#: src/teikr/runs/run_controller.py:1053
 msgid "{0} remaining adapters"
 msgstr "{0} оставшихся адаптеров"
 
-#: src/teikr/runs/run_controller.py:1030
+#: src/teikr/runs/run_controller.py:1076
 msgid "{0} pending generations"
 msgstr "{0} ожидающих поколений"
+
+#: src/teikr/runs/run_controller.py:1522
+msgid "The LLM that is to improve the prompts is switched off"
+msgstr "БЯМ, который должен улучшать инструкции, отключён"
 
 #: src/teikr/runs/time_estimator.py:66
 msgid "~{0}d"
@@ -1366,6 +1465,10 @@ msgstr "{0}м"
 #: src/teikr/runs/time_estimator.py:71
 msgid "{0}s"
 msgstr "{0}с"
+
+#: src/teikr/runs/virtual_run_config.py:62
+msgid "{0} must be true or false, not {1!r}"
+msgstr "{0} должно быть true или false, а не {1!r}"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:439
 #: src/teikr/ui/config_window.py:39
@@ -1700,44 +1803,44 @@ msgstr "Тема переключается на {0}."
 msgid "Debug mode toggled."
 msgstr "Режим отладки включен."
 
-#: src/teikr/ui/app_window/app_window.py:959
+#: src/teikr/ui/app_window/app_window.py:970
 msgid "Starting {0}..."
 msgstr "Запуск {0}..."
 
-#: src/teikr/ui/app_window/app_window.py:966
+#: src/teikr/ui/app_window/app_window.py:977
 msgid "{0} is ready"
 msgstr "{0} готов"
 
-#: src/teikr/ui/app_window/app_window.py:968
+#: src/teikr/ui/app_window/app_window.py:979
 msgid "{0} is still starting"
 msgstr "{0} всё ещё запускается"
 
-#: src/teikr/ui/app_window/app_window.py:970
-#: src/teikr/ui/app_window/app_window.py:978
+#: src/teikr/ui/app_window/app_window.py:981
+#: src/teikr/ui/app_window/app_window.py:989
 msgid "Could not start {0}"
 msgstr "Не удалось запустить {0}"
 
-#: src/teikr/ui/app_window/app_window.py:1026
-#: src/teikr/ui/app_window/app_window.py:1041
+#: src/teikr/ui/app_window/app_window.py:1037
+#: src/teikr/ui/app_window/app_window.py:1052
 msgid "Updating history for blacklist changes — please wait…"
 msgstr ""
 "Обновление истории для изменений в чёрном списке — пожалуйста, подождите…"
 
-#: src/teikr/ui/app_window/app_window.py:1028
+#: src/teikr/ui/app_window/app_window.py:1039
 msgid "Saving application data is taking longer than expected — please wait…"
 msgstr ""
 "Сохранение данных приложения занимает больше времени, чем ожидалось — "
 "пожалуйста, подождите…"
 
-#: src/teikr/ui/app_window/app_window.py:1030
+#: src/teikr/ui/app_window/app_window.py:1041
 msgid "Closing"
 msgstr "Закрытие"
 
-#: src/teikr/ui/app_window/app_window.py:1125
+#: src/teikr/ui/app_window/app_window.py:1136
 msgid "Confirm Quit"
 msgstr "Подтвердите выход"
 
-#: src/teikr/ui/app_window/app_window.py:1126
+#: src/teikr/ui/app_window/app_window.py:1137
 msgid "Would you like to quit the application?"
 msgstr "Вы хотите выйти из приложения?"
 
@@ -2017,15 +2120,32 @@ msgstr ""
 "Фильтр регулярных выражений по каждому запуску: любая сгенерированная "
 "концепция, соответствующая этому шаблону, удаляется из инструкции"
 
-#: src/teikr/ui/app_window/sidebar_panel.py:580
+#: src/teikr/ui/app_window/sidebar_panel.py:554
+msgid "Improve prompts with LLM"
+msgstr "Улучшить инструкции с помощью БЯМ"
+
+#: src/teikr/ui/app_window/sidebar_panel.py:556
+msgid ""
+"The LLM rewrites every prompt before images are made from it. If it fails, "
+"it is asked again; the run ends only if it keeps failing. The time estimate "
+"does not include it. If the LLM shares the graphics card with image "
+"generation, set \"Keep model loaded\" to 0 in the LLM settings."
+msgstr ""
+"БЯМ переписывает каждую инструкцию перед тем, как создавать по ней "
+"изображения. Если это не удалось, его запрашивают повторно; выполнение "
+"завершается только при повторяющихся сбоях. Оценка времени их не учитывает. "
+"Если БЯМ делит видеокарту с генерацией изображений, установите \"Сохранять "
+"модель в памяти\" в 0 в настройках БЯМ."
+
+#: src/teikr/ui/app_window/sidebar_panel.py:600
 msgid "Preset carried an unrecognised prompt mode: {0}"
 msgstr "Предустановка содержала нераспознанный режим инструкции: {0}"
 
-#: src/teikr/ui/app_window/sidebar_panel.py:760
+#: src/teikr/ui/app_window/sidebar_panel.py:780
 msgid "Password Cancelled"
 msgstr "Пароль отменен"
 
-#: src/teikr/ui/app_window/sidebar_panel.py:761
+#: src/teikr/ui/app_window/sidebar_panel.py:781
 msgid "Password cancelled or incorrect, revert to previous mode"
 msgstr "Пароль отменен или неверен, вернитесь в предыдущий режим"
 
@@ -4596,6 +4716,7 @@ msgstr ""
 "Изображения (*.png *.jpg *.jpeg *.webp *.bmp *.avif *.heic *.heif "
 "*.jxl);;Все файлы (*.*)"
 
+#: src/teikr/ui/app_window/sidebar_panel.py:826
 #: src/teikr/ui/prompts/image_to_prompt_window.py:254
 #: src/teikr/ui/prompts/image_to_prompt_window.py:435
 #: src/teikr/ui/prompts/prompt_generator_window.py:244
@@ -4942,6 +5063,7 @@ msgstr ""
 "Предложить лучшую положительную инструкцию. Ничего не изменится, пока вы не "
 "примените предложение."
 
+#: src/teikr/ui/app_window/sidebar_panel.py:564
 #: src/teikr/ui/prompts/prompt_generator_window.py:131
 msgid "What to change (optional), e.g. more mood, fewer details"
 msgstr ""
@@ -4992,7 +5114,9 @@ msgstr "Сначала создайте инструкцию."
 msgid "No suggestion."
 msgstr "Нет предложения."
 
+#: src/teikr/runs/run_controller.py:505
 #: src/teikr/ui/prompts/prompt_generator_window.py:276
+#: tests/integration/test_run_dispatch.py:371
 msgid "LLM Error"
 msgstr "Ошибка БЯМ"
 
@@ -5200,7 +5324,7 @@ msgstr ""
 "туда, и поставщик может взимать плату за каждый запрос. Использовать этот "
 "сервер?"
 
-#: src/teikr/ui/llm/llm_worker.py:61
+#: src/teikr/runs/run.py:189 src/teikr/ui/llm/llm_worker.py:61
 msgid "LLM request failed: {0}"
 msgstr "Запрос БЯМ завершился с ошибкой: {0}"
 
@@ -5377,21 +5501,21 @@ msgstr "Не удалось восстановить конфигурацию"
 msgid "Not loaded"
 msgstr "Не загружено"
 
-#: src/teikr/runs/run.py:431
+#: src/teikr/runs/run.py:557
 msgid "Image not found, not used: {0}"
 msgstr "Изображение не найдено и не используется: {0}"
 
-#: src/teikr/runs/run.py:388 tests/unit/test_run_missing_images.py:77
+#: src/teikr/runs/run.py:514 tests/unit/test_run_missing_images.py:77
 msgid "{0} ({1} characters, over the Windows limit of {2})"
 msgstr "{0} ({1} символов, превышает ограничение Windows в {2})"
 
-#: src/teikr/runs/run.py:405
+#: src/teikr/runs/run.py:531
 msgid "Workflow '{0}' needs an image, but none of these files exists: {1}"
 msgstr ""
 "Рабочему процессу «{0}» нужно изображение, но ни один из этих файлов не "
 "существует: {1}"
 
-#: src/teikr/runs/run_controller.py:467
+#: src/teikr/runs/run_controller.py:496
 msgid "Skipped run {0}: {1}"
 msgstr "Запуск {0} пропущен: {1}"
 
@@ -5450,7 +5574,7 @@ msgstr "Ничего не сохранено"
 msgid "The environment variable {0} is no longer read; rename it to {1}."
 msgstr "Переменная окружения {0} больше не читается; переименуйте её в {1}."
 
-#: src/teikr/config.py:489
+#: src/teikr/config.py:492
 msgid ""
 "llm_track_prompts_and_responses is on: LLM prompts and responses are written"
 " to the cache folder unencrypted"
@@ -5458,14 +5582,14 @@ msgstr ""
 "llm_track_prompts_and_responses включён: инструкции и ответы БЯМ "
 "записываются в папку кэша без шифрования"
 
-#: src/teikr/config.py:527
+#: src/teikr/config.py:530
 msgid ""
 "Setting {0} pointed into the former app data folder; changed {1} to {2}"
 msgstr ""
 "Параметр {0} указывал на прежнюю папку данных приложения; {1} заменено на "
 "{2}"
 
-#: src/teikr/config.py:533
+#: src/teikr/config.py:536
 msgid ""
 "Could not save the relocated paths to {0}; they are relocated again at the "
 "next start: {1}"
@@ -5473,11 +5597,11 @@ msgstr ""
 "Не удалось сохранить перемещённые пути в {0}; при следующем запуске они "
 "будут перемещены снова: {1}"
 
-#: src/teikr/config.py:606
+#: src/teikr/config.py:609
 msgid "path_variables must map names to paths, not {0!r}"
 msgstr "path_variables должен сопоставлять имена с путями, а не {0!r}"
 
-#: src/teikr/config.py:610
+#: src/teikr/config.py:613
 msgid ""
 "Path variable {0!r}: a name is letters, digits and underscores, and does not"
 " start with a digit"
@@ -5485,19 +5609,19 @@ msgstr ""
 "Переменная пути {0!r}: имя состоит из букв, цифр и символов подчёркивания и "
 "не начинается с цифры"
 
-#: src/teikr/config.py:613
+#: src/teikr/config.py:616
 msgid "Path variable {0}: the name is built in"
 msgstr "Переменная пути {0}: это имя встроенное"
 
-#: src/teikr/config.py:615
+#: src/teikr/config.py:618
 msgid "Path variable {0}: its value is not a path"
 msgstr "Переменная пути {0}: её значение не является путём"
 
-#: src/teikr/config.py:624
+#: src/teikr/config.py:627
 msgid "Ignoring an entry of path_variables: {0}"
 msgstr "Игнорируется запись path_variables: {0}"
 
-#: src/teikr/config.py:641
+#: src/teikr/config.py:644
 msgid ""
 "{0} in the configured path {1} is not a defined path variable; add it to "
 "path_variables"

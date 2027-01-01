@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-12-12 23:13-0500\n"
-"PO-Revision-Date: 2026-12-31 21:05-0500\n"
+"PO-Revision-Date: 2026-12-31 23:29-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: ja Team <<EMAIL>>\n"
 "Language: ja\n"
@@ -118,7 +118,7 @@ msgstr "LLMサーバーが{0}秒間送信を停止しました"
 msgid "The LLM response stream broke off: {0}"
 msgstr "LLM の応答ストリームが中断されました: {0}"
 
-#: extensions/llm/usage.py:93
+#: extensions/llm/usage.py:93 src/teikr/runs/run.py:216
 msgid "The daily limit of {0} LLM requests to {1} is reached"
 msgstr "{1} への LLM リクエストの 1 日あたりの上限 {0} に達しました"
 
@@ -733,11 +733,11 @@ msgstr "編集コンセプト"
 msgid "Access Password Administration"
 msgstr "アクセスパスワードの管理"
 
-#: src/teikr/generators/base.py:353
+#: src/teikr/generators/base.py:360
 msgid "[[~...]] choice sets are resolved at random for this run: {0}"
 msgstr "[[~...]] この実行では、選択肢のセットはランダムに決定されます：{0}"
 
-#: src/teikr/generators/base.py:821
+#: src/teikr/generators/base.py:833
 msgid ""
 "Skipped redo of {0}: no prompt text found to check against the blacklist"
 msgstr "{0} の再実行をスキップしました：ブラックリストと照合するプロンプトテキストが見つかりませんでした"
@@ -814,40 +814,60 @@ msgstr ""
 "\n"
 "モデルが画像を読み取れない場合があります。LLM 設定には画像モデル用の別のフィールドがあります。"
 
-#: src/teikr/llm/api_key.py:50
+#: src/teikr/llm/api_key.py:56
 msgid "The stored LLM API key could not be read: {0}"
 msgstr "保存済みの LLM API キーを読み取れませんでした: {0}"
 
-#: src/teikr/llm/api_key.py:54
+#: src/teikr/llm/api_key.py:60
 msgid ""
 "The stored LLM API key needs OQS, which this version of the application "
 "lacks"
 msgstr "保存済みの LLM API キーには OQS が必要ですが、このバージョンのアプリケーションにはそれがありません"
 
-#: src/teikr/llm/api_key.py:62
+#: src/teikr/llm/api_key.py:68
 msgid ""
 "The stored LLM API key is unreadable; enter it again in the LLM settings"
 msgstr "保存済みの LLM API キーを読み取れません。LLM 設定で再度入力してください"
 
-#: src/teikr/llm/api_key.py:104
+#: src/teikr/llm/api_key.py:96
+msgid ""
+"The LLM API key in config.json is not used, the server set there is invalid:"
+" {0}"
+msgstr "config.json の LLM API キーは使用されません、そこで設定されたサーバーが無効です: {0}"
+
+#: src/teikr/llm/api_key.py:157
 msgid "Could not update the stored LLM API key: {0}"
 msgstr "保存済みの LLM API キーを更新できませんでした: {0}"
 
-#: src/teikr/llm/request.py:31
+#: src/teikr/llm/api_key.py:106
+msgid ""
+"The LLM API key could not be moved to encrypted storage and stays in "
+"config.json"
+msgstr "LLM API キーを暗号化ストレージに移動できませんでした。config.json に残ります"
+
+#: src/teikr/llm/api_key.py:108
+msgid "Moved the LLM API key from config.json to encrypted storage"
+msgstr "LLM API キーを config.jsonから暗号化ストレージに移動しました"
+
+#: src/teikr/llm/api_key.py:123
+msgid "The LLM API key could not be removed from config.json: {0}"
+msgstr "LLM API キーを config.json から削除できませんでした: {0}"
+
+#: src/teikr/llm/request.py:36
 msgid "LLM request ({0}): model {1}, {2:.1f} s, finish reason {3}"
 msgstr "LLM リクエスト ({0}): モデル {1}、{2:.1f} 秒、終了理由 {3}"
 
-#: src/teikr/llm/request.py:43
+#: src/teikr/llm/request.py:48
 msgid "The model declined: {0}"
 msgstr "モデルが拒否しました: {0}"
 
-#: src/teikr/llm/request.py:46
+#: src/teikr/llm/request.py:51
 msgid ""
 "The model's answer was cut off ({0}). Try again, or raise the limits in the "
 "LLM settings."
 msgstr "モデルの応答が途中で切れました ({0})。再度お試しいただくか、LLM 設定で上限を引き上げてください。"
 
-#: src/teikr/llm/request.py:50
+#: src/teikr/llm/request.py:55
 msgid ""
 "The model gave no answer. A model that reasons first may need a longer "
 "timeout or a larger thinking budget."
@@ -1003,25 +1023,25 @@ msgstr "Torch CLIP バックエンドを {0} からロードできませんで�
 msgid "{0} -> blacklisted"
 msgstr "{0} -> ブラックリストに登録"
 
-#: src/teikr/prompts/prompt_improver.py:159
+#: src/teikr/prompts/prompt_improver.py:165
 msgid ""
 "Nothing was sent: the blacklist blocks part of the text, and the LLM server "
 "is on another machine."
 msgstr "何も送信されませんでした: ブラックリストがテキストの一部をブロックしており、LLM サーバーは別マシンにあります。"
 
-#: src/teikr/prompts/prompter.py:564
+#: src/teikr/prompts/prompter.py:551
 msgid "Blacklist validation failed on extracted image prompt"
 msgstr "抽出された画像プロンプトのブラックリスト検証に失敗しました"
 
-#: src/teikr/prompts/prompter.py:572
+#: src/teikr/prompts/prompter.py:559
 msgid "Replaced blacklisted words in extracted prompt: {0}"
 msgstr "抽出されたプロンプト内のブラックリスト登録語を置き換えました：{0}"
 
-#: src/teikr/prompts/prompter.py:574
+#: src/teikr/prompts/prompter.py:561
 msgid "Removed blacklisted tags from extracted prompt: {0}"
 msgstr "抽出されたプロンプトからブラックリストに登録されたタグを削除しました：{0}"
 
-#: src/teikr/prompts/prompter.py:585
+#: src/teikr/prompts/prompter.py:572
 msgid "Extracted prompt too similar to blocked concept \"{0}\" ({1:.0%})"
 msgstr "抽出されたプロンプトがブロックされた概念「{0}」と類似しすぎています（{1:.0%}）"
 
@@ -1062,27 +1082,27 @@ msgstr "類似モデルが見つかりません"
 msgid "there is no reference image"
 msgstr "参照画像はありません"
 
-#: src/teikr/runs/gen_config.py:158
+#: src/teikr/runs/gen_config.py:160
 msgid ""
 "You are using HARD concept {0} in prompt - this is hard for image generation"
 " models."
 msgstr "プロンプトでハード概念 {0} を使用しています - これは画像生成モデルにとって難しいです。"
 
-#: src/teikr/runs/gen_config.py:161
+#: src/teikr/runs/gen_config.py:163
 msgid "You are using EXCLUSIONARY concept {0} in prompt."
 msgstr "プロンプトで排他的な概念 {0} を使用しています。"
 
-#: src/teikr/runs/gen_config.py:164
+#: src/teikr/runs/gen_config.py:166
 msgid "You are using BORING concept {0} in prompt."
 msgstr "プロンプトで退屈な概念{0}を使用しています。"
 
-#: src/teikr/runs/gen_config.py:167
+#: src/teikr/runs/gen_config.py:169
 msgid ""
 "The renoiser workflow creates images that are fairly bright, but no dark "
 "keywords detected."
 msgstr "Renoiser ワークフローはかなり明るい画像を生成しますが、暗いキーワードは検出されませんでした。"
 
-#: src/teikr/runs/gen_config.py:170
+#: src/teikr/runs/gen_config.py:172
 msgid ""
 "WARNING: The renoiser workflow is configured with {0} resolutions. Since "
 "seed variation has minimal effect on renoiser output, this will result in "
@@ -1093,101 +1113,166 @@ msgstr ""
 "Renoiserワークフローは{0}個の解像度で構成されています。シードの変動はRenoiserの出力にほとんど影響しないため、同じControl "
 "Net画像に対して実質的に重複したエントリが生成されます。各解像度はほぼ同一の結果を出します。"
 
-#: src/teikr/runs/gen_config.py:175 src/teikr/runs/run_controller.py:563
-#: src/teikr/runs/run_controller.py:613
+#: src/teikr/runs/gen_config.py:177 src/teikr/runs/run_controller.py:609
+#: src/teikr/runs/run_controller.py:659
 msgid "Confirm Run"
 msgstr "ランの確認"
 
-#: src/teikr/runs/gen_config.py:179
+#: src/teikr/runs/gen_config.py:181
 msgid "Confirm (y/n): "
 msgstr "確認 (y/n)： "
 
-#: src/teikr/runs/job_queue.py:63
+#: src/teikr/runs/job_queue.py:14
+msgid "Removed from the queue"
+msgstr "キューから削除しました"
+
+#: src/teikr/runs/job_queue.py:73
 msgid " (Pending runs: {0})"
 msgstr " (保留中: {0})"
 
-#: src/teikr/runs/job_queue.py:65
+#: src/teikr/runs/job_queue.py:75
 msgid "Pending schedules: {0}"
 msgstr "保留中のスケジュール: {0}"
 
-#: src/teikr/runs/job_queue.py:250
+#: src/teikr/runs/job_queue.py:263
 msgid "Server staging: {0} pending"
 msgstr "サーバーのステージング：{0} 件が保留中"
 
-#: src/teikr/runs/run_config.py:165
+#: src/teikr/runs/llm_tools.py:43
+msgid "There is no prompt to improve"
+msgstr "改善するプロンプトはありません"
+
+#: src/teikr/runs/llm_tools.py:62
+msgid "The application is closing"
+msgstr "アプリケーションを終了しています"
+
+#: src/teikr/runs/llm_tools.py:72 src/teikr/runs/llm_tools.py:75
+msgid "An LLM request of an MCP client failed: {0}"
+msgstr "MCP クライアントの LLM リクエストが失敗しました: {0}"
+
+#: src/teikr/runs/llm_tools.py:86
+msgid ""
+"The LLM server is on another machine, and sending it images for MCP clients "
+"is not allowed. Set {0} to true in config.json to allow it."
+msgstr ""
+"LLM サーバーは別マシン上にあり、MCP クライアントのために画像を送信することはできません。config.json で {0} を true "
+"に設定してください。"
+
+#: src/teikr/runs/llm_tools.py:93
+msgid "Not the full path of a file on this machine: {0}"
+msgstr "このマシン上のファイルのフルパスではありません：{0}"
+
+#: src/teikr/runs/llm_tools.py:97 tests/unit/test_llm_tools.py:121
+msgid "The blacklist blocked the whole description"
+msgstr "ブラックリストにより説明全体がブロックされました"
+
+#: src/teikr/runs/run.py:171
+msgid "Waiting for the LLM..."
+msgstr "LLMを待っています..."
+
+#: src/teikr/runs/run.py:211
+msgid ""
+"An endless run with an LLM server on another machine needs a limit of "
+"requests per day. Set one in the LLM settings."
+msgstr ""
+"別のマシン上の LLM サーバーを使う無期限の実行には、1 日あたりのリクエスト数の制限が必要です。LLM 設定で 1 つ設定してください。"
+
+#: src/teikr/runs/run.py:163
+msgid "Left out a prompt the LLM could not improve: {0}"
+msgstr "LLM が改善できなかったプロンプトを除外しました：{0}"
+
+#: src/teikr/runs/run.py:192
+msgid "The LLM could not improve a prompt, trying again: {0}"
+msgstr "LLM がプロンプトを改善できませんでした。再試行します：{0}"
+
+#: src/teikr/runs/run.py:193
+msgid "The LLM failed, trying again..."
+msgstr "LLM が失敗しました。再度試行します..."
+
+#: src/teikr/runs/run_config.py:170
 msgid "No prompter config found!"
 msgstr "プロンプターのコンフィグが見つかりません！"
 
-#: src/teikr/runs/run_config.py:169
+#: src/teikr/runs/run_config.py:174
 msgid ""
 "Ensure configuration is correct - do you really want to create more than 10 "
 "images using the same prompt?"
 msgstr "同じプロンプトを使って10枚以上の画像を作成したいのですか？"
 
-#: src/teikr/runs/run_config.py:177
+#: src/teikr/runs/run_config.py:182
 msgid "No models found matching '{0}'"
 msgstr "「{0}」に一致するモデルが見つかりません"
 
-#: src/teikr/runs/run_config.py:186
+#: src/teikr/runs/run_config.py:191
 msgid ""
 "A model switch was detected and the model massage tags don't match. This "
 "warning will only be shown once."
 msgstr "モデル切り替えが検出され、モデル調整のタグが一致しません。この警告は1回のみ表示されます。"
 
-#: src/teikr/runs/run_config.py:273
+#: src/teikr/runs/run_config.py:278
 msgid "Workflow '{0}' requires an IP adapter to be specified."
 msgstr "ワークフロー「{0}」では、IPアダプタの指定が必要です。"
 
-#: src/teikr/runs/run_config.py:277
+#: src/teikr/runs/run_config.py:282
 msgid "Workflow '{0}' requires a control net to be specified."
 msgstr "ワークフロー『{0}』はコントロールネットを指定する必要があります。"
 
-#: src/teikr/runs/run_config.py:282
+#: src/teikr/runs/run_config.py:287
 msgid ""
 "WARNING: Multiple resolutions in renoiser workflow will produce nearly "
 "identical results (duplicates)."
 msgstr "警告：Renoiserワークフローで複数の解像度を設定すると、ほぼ同一の結果（重複）が生成されます。"
 
-#: src/teikr/runs/run_controller.py:289 src/teikr/runs/run_controller.py:297
-#: src/teikr/runs/run_controller.py:301
-#: src/teikr/ui/app_window/sidebar_panel.py:861
+#: src/teikr/runs/run_controller.py:306 src/teikr/runs/run_controller.py:314
+#: src/teikr/runs/run_controller.py:318
+#: src/teikr/ui/app_window/sidebar_panel.py:887
 msgid "Invalid Prompt Tags"
 msgstr "無効なプロンプトタグ"
 
-#: src/teikr/runs/run_controller.py:293
+#: src/teikr/runs/run_controller.py:310
 msgid "Blacklist validation failed."
 msgstr "ブラックリストの検証に失敗しました。"
 
-#: src/teikr/runs/run_controller.py:301
+#: src/teikr/runs/run_controller.py:318
 msgid "Blacklist validation failed!"
 msgstr "ブラックリストの検証に失敗した！"
 
-#: src/teikr/prompts/prompt_improver.py:171
-#: src/teikr/runs/run_controller.py:311
+#: src/teikr/prompts/prompt_improver.py:177
+#: src/teikr/runs/run_controller.py:328
 msgid "Prompt too similar to blocked concept \"{0}\" ({1:.0%})"
 msgstr "プロンプトが、ブロックされたコンセプト「{0}」と類似しすぎます ({1:.0%})"
 
-#: src/teikr/prompts/prompt_improver.py:200
+#: src/teikr/prompts/prompt_improver.py:208
 msgid ""
 "The suggestion lost or repeated variables, weights or other fixed parts of "
 "the prompt, so it was discarded. Try again or use another model."
 msgstr ""
 "提案でプロンプトの変数、ウェイト、その他の固定部分が失われたり重複したりしたため、破棄されました。再度お試しください、または別のモデルを使用してください。"
 
-#: src/teikr/prompts/prompt_improver.py:207
+#: src/teikr/prompts/prompt_improver.py:215
 msgid "The blacklist blocked essential parts of the suggestion. Try again."
 msgstr "ブラックリストにより提案の重要な部分がブロックされました。再度お試しください。"
 
-#: src/teikr/runs/run_controller.py:315
+#: src/teikr/runs/run_controller.py:332
 msgid "Similarity Check Failed"
 msgstr "類似性チェックに失敗しました"
 
-#: src/teikr/runs/run_controller.py:403 src/teikr/runs/run_controller.py:524
-#: src/teikr/ui/runs/runs_window.py:219 tests/unit/test_failure_streak.py:171
+#: src/teikr/runs/run_controller.py:420 tests/unit/test_failure_streak.py:207
+msgid ""
+"The LLM failed to improve the prompt of {0} runs in a row, so the queue was paused with {1} runs still waiting. Resume it once the LLM works again.\n"
+"\n"
+"Last error: {2}"
+msgstr ""
+"LLM が {0} 連続でプロンプトの改善に失敗したため、キューは一時停止され、まだ {1} 件の実行が待っています。LLM が再度動作したら、キューを再開してください。\n"
+"\n"
+"最後のエラー：{2}"
+
+#: src/teikr/runs/run_controller.py:433 src/teikr/runs/run_controller.py:570
+#: src/teikr/ui/runs/runs_window.py:219 tests/unit/test_failure_streak.py:185
 msgid "Resume Queue"
 msgstr "キューを再開"
 
-#: src/teikr/runs/run_controller.py:405
+#: src/teikr/runs/run_controller.py:414
 msgid ""
 "{0} generations failed in a row, so the queue was paused with {1} runs still waiting. Resume it once the backend works again.\n"
 "\n"
@@ -1197,53 +1282,57 @@ msgstr ""
 "\n"
 "直近のエラー：{2}"
 
-#: src/teikr/runs/run_controller.py:415 tests/unit/test_failure_streak.py:148
+#: src/teikr/runs/run_controller.py:442 tests/unit/test_failure_streak.py:162
 msgid "Queue Paused"
 msgstr "キューが一時停止中"
 
-#: src/teikr/runs/run_controller.py:480 src/teikr/runs/run_controller.py:640
+#: src/teikr/runs/run_controller.py:519 src/teikr/runs/run_controller.py:686
 #: tests/integration/test_run_dispatch.py:326
 msgid "Run Error"
 msgstr "実行エラー"
 
-#: src/teikr/runs/run_controller.py:524
+#: src/teikr/runs/run_controller.py:502
+msgid "Run {0} ended, its prompt could not be improved: {1}"
+msgstr "実行 {0} が終了しました。プロンプトを改善できませんでした：{1}"
+
+#: src/teikr/runs/run_controller.py:570
 #: src/teikr/ui/app_window/sidebar_panel.py:133
 #: src/teikr/ui/runs/runs_window.py:215
 msgid "Pause Queue"
 msgstr "キューの一時停止"
 
-#: src/teikr/runs/run_controller.py:564
+#: src/teikr/runs/run_controller.py:610
 msgid ""
 "Starting a new run will cancel the current preset schedule. Are you sure you"
 " want to proceed?"
 msgstr "新しいランを開始すると、現在のプリセットスケジュールはキャンセルされます。本当に続けますか？"
 
-#: src/teikr/runs/run_controller.py:603
+#: src/teikr/runs/run_controller.py:649
 msgid "Blacklist Validation Error"
 msgstr "ブラックリスト検証エラー"
 
-#: src/teikr/runs/run_controller.py:609 src/teikr/runs/run_controller.py:636
-#: src/teikr/runs/run_controller.py:698
+#: src/teikr/runs/run_controller.py:655 src/teikr/runs/run_controller.py:682
+#: src/teikr/runs/run_controller.py:744
 msgid "No models found"
 msgstr "モデルが見つかりませんでした"
 
-#: src/teikr/runs/run_controller.py:614
+#: src/teikr/runs/run_controller.py:660
 msgid "Are you sure you want to proceed?"
 msgstr "このままでいいのか？"
 
-#: src/teikr/runs/run_controller.py:626
+#: src/teikr/runs/run_controller.py:672
 msgid "Setting up run..."
 msgstr "実行設定中..."
 
-#: src/teikr/runs/run_controller.py:640
+#: src/teikr/runs/run_controller.py:686
 msgid "Could not estimate the run."
 msgstr "実行を見積もれませんでした。"
 
-#: src/teikr/runs/run_controller.py:652
+#: src/teikr/runs/run_controller.py:698
 msgid "Long Running Job Confirmation"
 msgstr "長時間実行ジョブ確認"
 
-#: src/teikr/runs/run_controller.py:653
+#: src/teikr/runs/run_controller.py:699
 msgid ""
 "The estimated time for this run is {0}, which exceeds the threshold of {1}.\n"
 "\n"
@@ -1257,34 +1346,38 @@ msgstr ""
 "\n"
 "本当に進めるつもりですか？"
 
-#: src/teikr/runs/run_controller.py:915
-#: tests/integration/test_run_dispatch.py:393
+#: src/teikr/runs/run_controller.py:961
+#: tests/integration/test_run_dispatch.py:409
 msgid "Preset Schedule Error"
 msgstr "プリセットスケジュールエラー"
 
-#: src/teikr/runs/run_controller.py:973
+#: src/teikr/runs/run_controller.py:1019
 msgid " (unlimited)"
 msgstr " (無制限）"
 
-#: src/teikr/runs/run_controller.py:987
+#: src/teikr/runs/run_controller.py:1033
 msgid "Batch: {0}/{1}"
 msgstr "バッチ: {0}/{1}"
 
-#: src/teikr/runs/run_controller.py:994
+#: src/teikr/runs/run_controller.py:1040
 msgid "Adapter: {0}/{1}"
 msgstr "アダプター: {0}/{1}"
 
-#: src/teikr/runs/run_controller.py:998
+#: src/teikr/runs/run_controller.py:1044
 msgid "Remaining: {0} adapters"
 msgstr "残り: {0} アダプター"
 
-#: src/teikr/runs/run_controller.py:1007
+#: src/teikr/runs/run_controller.py:1053
 msgid "{0} remaining adapters"
 msgstr "{0} 個のアダプターが残っています"
 
-#: src/teikr/runs/run_controller.py:1030
+#: src/teikr/runs/run_controller.py:1076
 msgid "{0} pending generations"
 msgstr "{0}保留中の世代"
+
+#: src/teikr/runs/run_controller.py:1522
+msgid "The LLM that is to improve the prompts is switched off"
+msgstr "プロンプトを改善する LLM が無効になっています"
 
 #: src/teikr/runs/time_estimator.py:66
 msgid "~{0}d"
@@ -1301,6 +1394,10 @@ msgstr "{0}分"
 #: src/teikr/runs/time_estimator.py:71
 msgid "{0}s"
 msgstr "{0}秒"
+
+#: src/teikr/runs/virtual_run_config.py:62
+msgid "{0} must be true or false, not {1!r}"
+msgstr "{0} は true または false でなければなりません（{1!r} ではありません）"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:439
 #: src/teikr/ui/config_window.py:39
@@ -1631,41 +1728,41 @@ msgstr "テーマを{0}に切り替えます。"
 msgid "Debug mode toggled."
 msgstr "デバッグモードが切り替えられました。"
 
-#: src/teikr/ui/app_window/app_window.py:959
+#: src/teikr/ui/app_window/app_window.py:970
 msgid "Starting {0}..."
 msgstr "開始中 {0}..."
 
-#: src/teikr/ui/app_window/app_window.py:966
+#: src/teikr/ui/app_window/app_window.py:977
 msgid "{0} is ready"
 msgstr "{0} は準備完了です"
 
-#: src/teikr/ui/app_window/app_window.py:968
+#: src/teikr/ui/app_window/app_window.py:979
 msgid "{0} is still starting"
 msgstr "{0}はまだ起動中です"
 
-#: src/teikr/ui/app_window/app_window.py:970
-#: src/teikr/ui/app_window/app_window.py:978
+#: src/teikr/ui/app_window/app_window.py:981
+#: src/teikr/ui/app_window/app_window.py:989
 msgid "Could not start {0}"
 msgstr "「{0}」を開始できませんでした"
 
-#: src/teikr/ui/app_window/app_window.py:1026
-#: src/teikr/ui/app_window/app_window.py:1041
+#: src/teikr/ui/app_window/app_window.py:1037
+#: src/teikr/ui/app_window/app_window.py:1052
 msgid "Updating history for blacklist changes — please wait…"
 msgstr "履歴の更新：ブラックリストの変更 — お待ちください…"
 
-#: src/teikr/ui/app_window/app_window.py:1028
+#: src/teikr/ui/app_window/app_window.py:1039
 msgid "Saving application data is taking longer than expected — please wait…"
 msgstr "アプリケーショングレートを保存するのに時間がかかりすぎています — お待ちください…"
 
-#: src/teikr/ui/app_window/app_window.py:1030
+#: src/teikr/ui/app_window/app_window.py:1041
 msgid "Closing"
 msgstr "閉会"
 
-#: src/teikr/ui/app_window/app_window.py:1125
+#: src/teikr/ui/app_window/app_window.py:1136
 msgid "Confirm Quit"
 msgstr "終了の確認"
 
-#: src/teikr/ui/app_window/app_window.py:1126
+#: src/teikr/ui/app_window/app_window.py:1137
 msgid "Would you like to quit the application?"
 msgstr "アプリを終了しますか？"
 
@@ -1938,15 +2035,30 @@ msgid ""
 " from the prompt"
 msgstr "実行ごとの正規表現フィルター：このパターンに一致する生成された概念はすべてプロンプトから削除されます"
 
-#: src/teikr/ui/app_window/sidebar_panel.py:580
+#: src/teikr/ui/app_window/sidebar_panel.py:554
+msgid "Improve prompts with LLM"
+msgstr "LLMでプロンプトを改善"
+
+#: src/teikr/ui/app_window/sidebar_panel.py:556
+msgid ""
+"The LLM rewrites every prompt before images are made from it. If it fails, "
+"it is asked again; the run ends only if it keeps failing. The time estimate "
+"does not include it. If the LLM shares the graphics card with image "
+"generation, set \"Keep model loaded\" to 0 in the LLM settings."
+msgstr ""
+"LLM "
+"は画像生成の前にプロンプトをすべて書き換えます。失敗した場合は再度依頼され、失敗が続いた場合のみ実行が終了します。所要時間の推定には含まれません。LLM"
+" が画像生成とグラフィックカードを共有する場合は、LLM 設定で「モデルをロードしたままにする」を 0 に設定してください。"
+
+#: src/teikr/ui/app_window/sidebar_panel.py:600
 msgid "Preset carried an unrecognised prompt mode: {0}"
 msgstr "プリセットに認識できないプロンプトモードが含まれていました: {0}"
 
-#: src/teikr/ui/app_window/sidebar_panel.py:760
+#: src/teikr/ui/app_window/sidebar_panel.py:780
 msgid "Password Cancelled"
 msgstr "パスワードのキャンセル"
 
-#: src/teikr/ui/app_window/sidebar_panel.py:761
+#: src/teikr/ui/app_window/sidebar_panel.py:781
 msgid "Password cancelled or incorrect, revert to previous mode"
 msgstr "パスワードがキャンセルされたか、間違っている。"
 
@@ -4443,6 +4555,7 @@ msgstr ""
 "画像 (*.png *.jpg *.jpeg *.webp *.bmp *.avif *.heic *.heif *.jxl);;すべてのファイル "
 "(*.*)"
 
+#: src/teikr/ui/app_window/sidebar_panel.py:826
 #: src/teikr/ui/prompts/image_to_prompt_window.py:254
 #: src/teikr/ui/prompts/image_to_prompt_window.py:435
 #: src/teikr/ui/prompts/prompt_generator_window.py:244
@@ -4780,6 +4893,7 @@ msgid ""
 "suggestion."
 msgstr "より良い肯定的なプロンプトを提案します。提案を適用するまで変更はありません。"
 
+#: src/teikr/ui/app_window/sidebar_panel.py:564
 #: src/teikr/ui/prompts/prompt_generator_window.py:131
 msgid "What to change (optional), e.g. more mood, fewer details"
 msgstr "変更する内容 (任意)。例: 雰囲気を強めに、詳細を少なく"
@@ -4829,7 +4943,9 @@ msgstr "まず、プロンプトを生成してください。"
 msgid "No suggestion."
 msgstr "提案なし。"
 
+#: src/teikr/runs/run_controller.py:505
 #: src/teikr/ui/prompts/prompt_generator_window.py:276
+#: tests/integration/test_run_dispatch.py:371
 msgid "LLM Error"
 msgstr "LLMエラー"
 
@@ -5028,7 +5144,7 @@ msgstr ""
 "{0} "
 "は別マシン上有りです。プロンプトテキストと画像がそこに送信され、プロバイダーがリクエストごとに料金を請求する可能性があります。このサーバーを使用しますか？"
 
-#: src/teikr/ui/llm/llm_worker.py:61
+#: src/teikr/runs/run.py:189 src/teikr/ui/llm/llm_worker.py:61
 msgid "LLM request failed: {0}"
 msgstr "LLM リクエストが失敗しました: {0}"
 
@@ -5201,19 +5317,19 @@ msgstr "設定の復元に失敗しました"
 msgid "Not loaded"
 msgstr "ロードされていません"
 
-#: src/teikr/runs/run.py:431
+#: src/teikr/runs/run.py:557
 msgid "Image not found, not used: {0}"
 msgstr "画像が見つからないため使用しません：{0}"
 
-#: src/teikr/runs/run.py:388 tests/unit/test_run_missing_images.py:77
+#: src/teikr/runs/run.py:514 tests/unit/test_run_missing_images.py:77
 msgid "{0} ({1} characters, over the Windows limit of {2})"
 msgstr "{0}（{1} 文字、Windows の上限 {2} を超えています）"
 
-#: src/teikr/runs/run.py:405
+#: src/teikr/runs/run.py:531
 msgid "Workflow '{0}' needs an image, but none of these files exists: {1}"
 msgstr "ワークフロー「{0}」には画像が必要ですが、次のファイルはいずれも存在しません：{1}"
 
-#: src/teikr/runs/run_controller.py:467
+#: src/teikr/runs/run_controller.py:496
 msgid "Skipped run {0}: {1}"
 msgstr "実行 {0} をスキップしました：{1}"
 
@@ -5269,47 +5385,47 @@ msgstr "保存されていません"
 msgid "The environment variable {0} is no longer read; rename it to {1}."
 msgstr "環境変数 {0} は読み込まれなくなりました。{1} に名前を変更してください。"
 
-#: src/teikr/config.py:489
+#: src/teikr/config.py:492
 msgid ""
 "llm_track_prompts_and_responses is on: LLM prompts and responses are written"
 " to the cache folder unencrypted"
 msgstr ""
 "llm_track_prompts_and_responses がオンです: LLMのプロンプトと応答が暗号化されずにキャッシュフォルダに書き込まれます"
 
-#: src/teikr/config.py:527
+#: src/teikr/config.py:530
 msgid ""
 "Setting {0} pointed into the former app data folder; changed {1} to {2}"
 msgstr "設定 {0} が以前のアプリデータフォルダーを指していたため、{1} を {2} に変更しました"
 
-#: src/teikr/config.py:533
+#: src/teikr/config.py:536
 msgid ""
 "Could not save the relocated paths to {0}; they are relocated again at the "
 "next start: {1}"
 msgstr "移動したパスを {0} に保存できませんでした。次回起動時に再度移動されます：{1}"
 
-#: src/teikr/config.py:606
+#: src/teikr/config.py:609
 msgid "path_variables must map names to paths, not {0!r}"
 msgstr "path_variables は名前をパスに対応付ける必要があります（{0!r} ではありません）"
 
-#: src/teikr/config.py:610
+#: src/teikr/config.py:613
 msgid ""
 "Path variable {0!r}: a name is letters, digits and underscores, and does not"
 " start with a digit"
 msgstr "パス変数 {0!r}：名前は英字・数字・アンダースコアで構成し、数字で始めることはできません"
 
-#: src/teikr/config.py:613
+#: src/teikr/config.py:616
 msgid "Path variable {0}: the name is built in"
 msgstr "パス変数 {0}：この名前は組み込みです"
 
-#: src/teikr/config.py:615
+#: src/teikr/config.py:618
 msgid "Path variable {0}: its value is not a path"
 msgstr "パス変数 {0}：値がパスではありません"
 
-#: src/teikr/config.py:624
+#: src/teikr/config.py:627
 msgid "Ignoring an entry of path_variables: {0}"
 msgstr "path_variables のエントリーを無視します：{0}"
 
-#: src/teikr/config.py:641
+#: src/teikr/config.py:644
 msgid ""
 "{0} in the configured path {1} is not a defined path variable; add it to "
 "path_variables"

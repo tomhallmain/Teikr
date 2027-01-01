@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-12-12 23:13-0500\n"
-"PO-Revision-Date: 2026-12-31 21:05-0500\n"
+"PO-Revision-Date: 2026-12-31 23:29-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: zh Team <<EMAIL>>\n"
 "Language: zh\n"
@@ -118,7 +118,7 @@ msgstr "LLM 服务器已停止发送 {0} 秒"
 msgid "The LLM response stream broke off: {0}"
 msgstr "LLM 响应流已中断: {0}"
 
-#: extensions/llm/usage.py:93
+#: extensions/llm/usage.py:93 src/teikr/runs/run.py:216
 msgid "The daily limit of {0} LLM requests to {1} is reached"
 msgstr "对 {1} 的每日 {0} 次 LLM 请求限制已达上限"
 
@@ -733,11 +733,11 @@ msgstr "编辑概念"
 msgid "Access Password Administration"
 msgstr "访问密码管理"
 
-#: src/teikr/generators/base.py:353
+#: src/teikr/generators/base.py:360
 msgid "[[~...]] choice sets are resolved at random for this run: {0}"
 msgstr "[[~...]] 本次运行中，选项集将随机确定：{0}"
 
-#: src/teikr/generators/base.py:821
+#: src/teikr/generators/base.py:833
 msgid ""
 "Skipped redo of {0}: no prompt text found to check against the blacklist"
 msgstr "跳过了对 {0} 的重做：未找到与黑名单进行比对的提示文本"
@@ -811,40 +811,60 @@ msgstr ""
 "\n"
 "模型可能无法读取图像。LLM 设置中有用于图像模型的单独字段。"
 
-#: src/teikr/llm/api_key.py:50
+#: src/teikr/llm/api_key.py:56
 msgid "The stored LLM API key could not be read: {0}"
 msgstr "无法读取已存储的 LLM API 密钥：{0}"
 
-#: src/teikr/llm/api_key.py:54
+#: src/teikr/llm/api_key.py:60
 msgid ""
 "The stored LLM API key needs OQS, which this version of the application "
 "lacks"
 msgstr "存储的 LLM API 密钥需要 OQS，而此版本的应用程序缺少它"
 
-#: src/teikr/llm/api_key.py:62
+#: src/teikr/llm/api_key.py:68
 msgid ""
 "The stored LLM API key is unreadable; enter it again in the LLM settings"
 msgstr "存储的 LLM API 密钥无法读取；请在 LLM 设置中重新输入"
 
-#: src/teikr/llm/api_key.py:104
+#: src/teikr/llm/api_key.py:96
+msgid ""
+"The LLM API key in config.json is not used, the server set there is invalid:"
+" {0}"
+msgstr "config.json 中的 LLM API 密钥未被使用，其中设置的服务器无效：{0}"
+
+#: src/teikr/llm/api_key.py:157
 msgid "Could not update the stored LLM API key: {0}"
 msgstr "无法更新已存储的 LLM API 密钥：{0}"
 
-#: src/teikr/llm/request.py:31
+#: src/teikr/llm/api_key.py:106
+msgid ""
+"The LLM API key could not be moved to encrypted storage and stays in "
+"config.json"
+msgstr "LLM API 密钥无法移至加密存储，仍保留在 config.json 中"
+
+#: src/teikr/llm/api_key.py:108
+msgid "Moved the LLM API key from config.json to encrypted storage"
+msgstr "LLM API 密钥已从 config.json 移至加密存储"
+
+#: src/teikr/llm/api_key.py:123
+msgid "The LLM API key could not be removed from config.json: {0}"
+msgstr "无法从 config.json 中删除 LLM API 密钥：{0}"
+
+#: src/teikr/llm/request.py:36
 msgid "LLM request ({0}): model {1}, {2:.1f} s, finish reason {3}"
 msgstr "LLM 请求 ({0}): 模型 {1}、{2:.1f} 秒、结束原因 {3}"
 
-#: src/teikr/llm/request.py:43
+#: src/teikr/llm/request.py:48
 msgid "The model declined: {0}"
 msgstr "模型拒绝: {0}"
 
-#: src/teikr/llm/request.py:46
+#: src/teikr/llm/request.py:51
 msgid ""
 "The model's answer was cut off ({0}). Try again, or raise the limits in the "
 "LLM settings."
 msgstr "模型的回复被截断（{0}）。请再次尝试，或在 LLM 设置中提高上限。"
 
-#: src/teikr/llm/request.py:50
+#: src/teikr/llm/request.py:55
 msgid ""
 "The model gave no answer. A model that reasons first may need a longer "
 "timeout or a larger thinking budget."
@@ -999,25 +1019,25 @@ msgstr "无法从 {0} 加载 Torch CLIP 后端：{1}。相似性检查仅比较�
 msgid "{0} -> blacklisted"
 msgstr "{0} -> 已列入黑名单"
 
-#: src/teikr/prompts/prompt_improver.py:159
+#: src/teikr/prompts/prompt_improver.py:165
 msgid ""
 "Nothing was sent: the blacklist blocks part of the text, and the LLM server "
 "is on another machine."
 msgstr "未发送任何内容：黑名单阻止了部分文本，且 LLM 服务器位于另一台计算机上。"
 
-#: src/teikr/prompts/prompter.py:564
+#: src/teikr/prompts/prompter.py:551
 msgid "Blacklist validation failed on extracted image prompt"
 msgstr "提取的图像提示的黑名单验证失败"
 
-#: src/teikr/prompts/prompter.py:572
+#: src/teikr/prompts/prompter.py:559
 msgid "Replaced blacklisted words in extracted prompt: {0}"
 msgstr "已替换提取的提示词中的黑名单词汇：{0}"
 
-#: src/teikr/prompts/prompter.py:574
+#: src/teikr/prompts/prompter.py:561
 msgid "Removed blacklisted tags from extracted prompt: {0}"
 msgstr "从提取的提示词中移除了黑名单中的标签：{0}"
 
-#: src/teikr/prompts/prompter.py:585
+#: src/teikr/prompts/prompter.py:572
 msgid "Extracted prompt too similar to blocked concept \"{0}\" ({1:.0%})"
 msgstr "提取的提示与已屏蔽概念“{0}”过于相似（{1:.0%}）"
 
@@ -1058,27 +1078,27 @@ msgstr "没有可用的相似性模型"
 msgid "there is no reference image"
 msgstr "没有参考图片"
 
-#: src/teikr/runs/gen_config.py:158
+#: src/teikr/runs/gen_config.py:160
 msgid ""
 "You are using HARD concept {0} in prompt - this is hard for image generation"
 " models."
 msgstr "您在提示中使用了 HARD 概念 {0} - 这对于图像生成模型来说很难。"
 
-#: src/teikr/runs/gen_config.py:161
+#: src/teikr/runs/gen_config.py:163
 msgid "You are using EXCLUSIONARY concept {0} in prompt."
 msgstr "您在提示中使用了排他性概念 {0}。"
 
-#: src/teikr/runs/gen_config.py:164
+#: src/teikr/runs/gen_config.py:166
 msgid "You are using BORING concept {0} in prompt."
 msgstr "您在提示中使用了无聊的概念{0}。"
 
-#: src/teikr/runs/gen_config.py:167
+#: src/teikr/runs/gen_config.py:169
 msgid ""
 "The renoiser workflow creates images that are fairly bright, but no dark "
 "keywords detected."
 msgstr "Renoiser 工作流创建的图像相当明亮，但未检测到暗关键字。"
 
-#: src/teikr/runs/gen_config.py:170
+#: src/teikr/runs/gen_config.py:172
 msgid ""
 "WARNING: The renoiser workflow is configured with {0} resolutions. Since "
 "seed variation has minimal effect on renoiser output, this will result in "
@@ -1088,100 +1108,163 @@ msgstr ""
 "警告：Renoiser 工作流已配置为使用 {0} 个分辨率。由于种子变化对 Renoiser 输出的影响极小，这将导致相同 Control Net "
 "图像出现实质性的重复条目。每个分辨率都会产生几乎相同的结果。"
 
-#: src/teikr/runs/gen_config.py:175 src/teikr/runs/run_controller.py:563
-#: src/teikr/runs/run_controller.py:613
+#: src/teikr/runs/gen_config.py:177 src/teikr/runs/run_controller.py:609
+#: src/teikr/runs/run_controller.py:659
 msgid "Confirm Run"
 msgstr "确认运行"
 
-#: src/teikr/runs/gen_config.py:179
+#: src/teikr/runs/gen_config.py:181
 msgid "Confirm (y/n): "
 msgstr "确认 (y/n)： "
 
-#: src/teikr/runs/job_queue.py:63
+#: src/teikr/runs/job_queue.py:14
+msgid "Removed from the queue"
+msgstr "已从队列中移除"
+
+#: src/teikr/runs/job_queue.py:73
 msgid " (Pending runs: {0})"
 msgstr " (等待运行：{0}）"
 
-#: src/teikr/runs/job_queue.py:65
+#: src/teikr/runs/job_queue.py:75
 msgid "Pending schedules: {0}"
 msgstr "待定日程：{0}"
 
-#: src/teikr/runs/job_queue.py:250
+#: src/teikr/runs/job_queue.py:263
 msgid "Server staging: {0} pending"
 msgstr "服务器预发布：{0} 待处理"
 
-#: src/teikr/runs/run_config.py:165
+#: src/teikr/runs/llm_tools.py:43
+msgid "There is no prompt to improve"
+msgstr "没有可改进的提示"
+
+#: src/teikr/runs/llm_tools.py:62
+msgid "The application is closing"
+msgstr "应用程序正在关闭"
+
+#: src/teikr/runs/llm_tools.py:72 src/teikr/runs/llm_tools.py:75
+msgid "An LLM request of an MCP client failed: {0}"
+msgstr "MCP 客户端的 LLM 请求失败：{0}"
+
+#: src/teikr/runs/llm_tools.py:86
+msgid ""
+"The LLM server is on another machine, and sending it images for MCP clients "
+"is not allowed. Set {0} to true in config.json to allow it."
+msgstr ""
+"LLM 服务器位于另一台计算机上，不允许为 MCP 客户端向其发送图像。请在 config.json 中将 {0} 设置为 true 以允许。"
+
+#: src/teikr/runs/llm_tools.py:93
+msgid "Not the full path of a file on this machine: {0}"
+msgstr "不是此计算机上文件的完整路径：{0}"
+
+#: src/teikr/runs/llm_tools.py:97 tests/unit/test_llm_tools.py:121
+msgid "The blacklist blocked the whole description"
+msgstr "黑名单阻止了整个描述"
+
+#: src/teikr/runs/run.py:171
+msgid "Waiting for the LLM..."
+msgstr "正在等待 LLM..."
+
+#: src/teikr/runs/run.py:211
+msgid ""
+"An endless run with an LLM server on another machine needs a limit of "
+"requests per day. Set one in the LLM settings."
+msgstr "与另一台计算机上的 LLM 服务器进行无限运行需要每日请求数限制。请在 LLM 设置中设置一个。"
+
+#: src/teikr/runs/run.py:163
+msgid "Left out a prompt the LLM could not improve: {0}"
+msgstr "省略了一条 LLM 无法改进的提示：{0}"
+
+#: src/teikr/runs/run.py:192
+msgid "The LLM could not improve a prompt, trying again: {0}"
+msgstr "LLM 无法改进提示，再次尝试：{0}"
+
+#: src/teikr/runs/run.py:193
+msgid "The LLM failed, trying again..."
+msgstr "LLM 失败，正在再次尝试..."
+
+#: src/teikr/runs/run_config.py:170
 msgid "No prompter config found!"
 msgstr "未找到提示器配置！"
 
-#: src/teikr/runs/run_config.py:169
+#: src/teikr/runs/run_config.py:174
 msgid ""
 "Ensure configuration is correct - do you really want to create more than 10 "
 "images using the same prompt?"
 msgstr "确保配置正确 - 您真的想使用同一提示创建十多个图像吗？"
 
-#: src/teikr/runs/run_config.py:177
+#: src/teikr/runs/run_config.py:182
 msgid "No models found matching '{0}'"
 msgstr "未找到匹配“{0}”的模型"
 
-#: src/teikr/runs/run_config.py:186
+#: src/teikr/runs/run_config.py:191
 msgid ""
 "A model switch was detected and the model massage tags don't match. This "
 "warning will only be shown once."
 msgstr "检测到型号切换，且型号调整的标记不匹配。此警告只显示一次。"
 
-#: src/teikr/runs/run_config.py:273
+#: src/teikr/runs/run_config.py:278
 msgid "Workflow '{0}' requires an IP adapter to be specified."
 msgstr "工作流“{0}”需要指定 IP 适配器。"
 
-#: src/teikr/runs/run_config.py:277
+#: src/teikr/runs/run_config.py:282
 msgid "Workflow '{0}' requires a control net to be specified."
 msgstr "工作流“{0}”需要指定控制网络。"
 
-#: src/teikr/runs/run_config.py:282
+#: src/teikr/runs/run_config.py:287
 msgid ""
 "WARNING: Multiple resolutions in renoiser workflow will produce nearly "
 "identical results (duplicates)."
 msgstr "警告：在Renoiser工作流程中使用多个分辨率将产生几乎相同的输出结果（重复项）。"
 
-#: src/teikr/runs/run_controller.py:289 src/teikr/runs/run_controller.py:297
-#: src/teikr/runs/run_controller.py:301
-#: src/teikr/ui/app_window/sidebar_panel.py:861
+#: src/teikr/runs/run_controller.py:306 src/teikr/runs/run_controller.py:314
+#: src/teikr/runs/run_controller.py:318
+#: src/teikr/ui/app_window/sidebar_panel.py:887
 msgid "Invalid Prompt Tags"
 msgstr "无效提示标签"
 
-#: src/teikr/runs/run_controller.py:293
+#: src/teikr/runs/run_controller.py:310
 msgid "Blacklist validation failed."
 msgstr "黑名单验证失败。"
 
-#: src/teikr/runs/run_controller.py:301
+#: src/teikr/runs/run_controller.py:318
 msgid "Blacklist validation failed!"
 msgstr "黑名单验证失败！"
 
-#: src/teikr/prompts/prompt_improver.py:171
-#: src/teikr/runs/run_controller.py:311
+#: src/teikr/prompts/prompt_improver.py:177
+#: src/teikr/runs/run_controller.py:328
 msgid "Prompt too similar to blocked concept \"{0}\" ({1:.0%})"
 msgstr "该提示与被屏蔽的概念“{0}”过于相似 ({1:.0%})"
 
-#: src/teikr/prompts/prompt_improver.py:200
+#: src/teikr/prompts/prompt_improver.py:208
 msgid ""
 "The suggestion lost or repeated variables, weights or other fixed parts of "
 "the prompt, so it was discarded. Try again or use another model."
 msgstr "建议中丢失或重复了提示的变量、权重或其他固定部分，因此已放弃。请再次尝试或使用另一个模型。"
 
-#: src/teikr/prompts/prompt_improver.py:207
+#: src/teikr/prompts/prompt_improver.py:215
 msgid "The blacklist blocked essential parts of the suggestion. Try again."
 msgstr "黑名单阻止了建议的重要部分。请再次尝试。"
 
-#: src/teikr/runs/run_controller.py:315
+#: src/teikr/runs/run_controller.py:332
 msgid "Similarity Check Failed"
 msgstr "相似性检查失败"
 
-#: src/teikr/runs/run_controller.py:403 src/teikr/runs/run_controller.py:524
-#: src/teikr/ui/runs/runs_window.py:219 tests/unit/test_failure_streak.py:171
+#: src/teikr/runs/run_controller.py:420 tests/unit/test_failure_streak.py:207
+msgid ""
+"The LLM failed to improve the prompt of {0} runs in a row, so the queue was paused with {1} runs still waiting. Resume it once the LLM works again.\n"
+"\n"
+"Last error: {2}"
+msgstr ""
+"LLM 连续 {0} 次运行都未能改进提示，因此队列已暂停，仍有 {1} 次运行正在等待。LLM 再次正常工作后请恢复队列。\n"
+"\n"
+"最后错误：{2}"
+
+#: src/teikr/runs/run_controller.py:433 src/teikr/runs/run_controller.py:570
+#: src/teikr/ui/runs/runs_window.py:219 tests/unit/test_failure_streak.py:185
 msgid "Resume Queue"
 msgstr "恢复队列"
 
-#: src/teikr/runs/run_controller.py:405
+#: src/teikr/runs/run_controller.py:414
 msgid ""
 "{0} generations failed in a row, so the queue was paused with {1} runs still waiting. Resume it once the backend works again.\n"
 "\n"
@@ -1191,53 +1274,57 @@ msgstr ""
 "\n"
 "最后一个错误：{2}"
 
-#: src/teikr/runs/run_controller.py:415 tests/unit/test_failure_streak.py:148
+#: src/teikr/runs/run_controller.py:442 tests/unit/test_failure_streak.py:162
 msgid "Queue Paused"
 msgstr "队列已暂停"
 
-#: src/teikr/runs/run_controller.py:480 src/teikr/runs/run_controller.py:640
+#: src/teikr/runs/run_controller.py:519 src/teikr/runs/run_controller.py:686
 #: tests/integration/test_run_dispatch.py:326
 msgid "Run Error"
 msgstr "运行错误"
 
-#: src/teikr/runs/run_controller.py:524
+#: src/teikr/runs/run_controller.py:502
+msgid "Run {0} ended, its prompt could not be improved: {1}"
+msgstr "运行 {0} 结束，其提示无法改进：{1}"
+
+#: src/teikr/runs/run_controller.py:570
 #: src/teikr/ui/app_window/sidebar_panel.py:133
 #: src/teikr/ui/runs/runs_window.py:215
 msgid "Pause Queue"
 msgstr "暂停队列"
 
-#: src/teikr/runs/run_controller.py:564
+#: src/teikr/runs/run_controller.py:610
 msgid ""
 "Starting a new run will cancel the current preset schedule. Are you sure you"
 " want to proceed?"
 msgstr "开始新的运行将取消当前的预设时间表。您确定要继续吗？"
 
-#: src/teikr/runs/run_controller.py:603
+#: src/teikr/runs/run_controller.py:649
 msgid "Blacklist Validation Error"
 msgstr "黑名单验证错误"
 
-#: src/teikr/runs/run_controller.py:609 src/teikr/runs/run_controller.py:636
-#: src/teikr/runs/run_controller.py:698
+#: src/teikr/runs/run_controller.py:655 src/teikr/runs/run_controller.py:682
+#: src/teikr/runs/run_controller.py:744
 msgid "No models found"
 msgstr "未找到模型"
 
-#: src/teikr/runs/run_controller.py:614
+#: src/teikr/runs/run_controller.py:660
 msgid "Are you sure you want to proceed?"
 msgstr "你确定要继续吗？"
 
-#: src/teikr/runs/run_controller.py:626
+#: src/teikr/runs/run_controller.py:672
 msgid "Setting up run..."
 msgstr "正在设置运行..."
 
-#: src/teikr/runs/run_controller.py:640
+#: src/teikr/runs/run_controller.py:686
 msgid "Could not estimate the run."
 msgstr "无法估计运行。"
 
-#: src/teikr/runs/run_controller.py:652
+#: src/teikr/runs/run_controller.py:698
 msgid "Long Running Job Confirmation"
 msgstr "长期运行作业确认"
 
-#: src/teikr/runs/run_controller.py:653
+#: src/teikr/runs/run_controller.py:699
 msgid ""
 "The estimated time for this run is {0}, which exceeds the threshold of {1}.\n"
 "\n"
@@ -1251,34 +1338,38 @@ msgstr ""
 "\n"
 "您确定要继续吗？"
 
-#: src/teikr/runs/run_controller.py:915
-#: tests/integration/test_run_dispatch.py:393
+#: src/teikr/runs/run_controller.py:961
+#: tests/integration/test_run_dispatch.py:409
 msgid "Preset Schedule Error"
 msgstr "预设时间表错误"
 
-#: src/teikr/runs/run_controller.py:973
+#: src/teikr/runs/run_controller.py:1019
 msgid " (unlimited)"
 msgstr " (无限制)"
 
-#: src/teikr/runs/run_controller.py:987
+#: src/teikr/runs/run_controller.py:1033
 msgid "Batch: {0}/{1}"
 msgstr "批次：{0}/{1}"
 
-#: src/teikr/runs/run_controller.py:994
+#: src/teikr/runs/run_controller.py:1040
 msgid "Adapter: {0}/{1}"
 msgstr "适配器：{0}/{1}"
 
-#: src/teikr/runs/run_controller.py:998
+#: src/teikr/runs/run_controller.py:1044
 msgid "Remaining: {0} adapters"
 msgstr "剩余：{0} 个适配器"
 
-#: src/teikr/runs/run_controller.py:1007
+#: src/teikr/runs/run_controller.py:1053
 msgid "{0} remaining adapters"
 msgstr "{0} 个剩余适配器"
 
-#: src/teikr/runs/run_controller.py:1030
+#: src/teikr/runs/run_controller.py:1076
 msgid "{0} pending generations"
 msgstr "{0}待定世代"
+
+#: src/teikr/runs/run_controller.py:1522
+msgid "The LLM that is to improve the prompts is switched off"
+msgstr "用于改进提示的 LLM 已关闭"
 
 #: src/teikr/runs/time_estimator.py:66
 msgid "~{0}d"
@@ -1295,6 +1386,10 @@ msgstr "{0}分"
 #: src/teikr/runs/time_estimator.py:71
 msgid "{0}s"
 msgstr "{0}秒"
+
+#: src/teikr/runs/virtual_run_config.py:62
+msgid "{0} must be true or false, not {1!r}"
+msgstr "{0} 必须为 true 或 false，而不是 {1!r}"
 
 #: src/teikr/ui/app_window/sidebar_panel.py:439
 #: src/teikr/ui/config_window.py:39
@@ -1625,41 +1720,41 @@ msgstr "主题切换到{0} 。"
 msgid "Debug mode toggled."
 msgstr "调试模式已切换。"
 
-#: src/teikr/ui/app_window/app_window.py:959
+#: src/teikr/ui/app_window/app_window.py:970
 msgid "Starting {0}..."
 msgstr "正在启动{0}..."
 
-#: src/teikr/ui/app_window/app_window.py:966
+#: src/teikr/ui/app_window/app_window.py:977
 msgid "{0} is ready"
 msgstr "{0} 已就绪"
 
-#: src/teikr/ui/app_window/app_window.py:968
+#: src/teikr/ui/app_window/app_window.py:979
 msgid "{0} is still starting"
 msgstr "{0}仍在启动中"
 
-#: src/teikr/ui/app_window/app_window.py:970
-#: src/teikr/ui/app_window/app_window.py:978
+#: src/teikr/ui/app_window/app_window.py:981
+#: src/teikr/ui/app_window/app_window.py:989
 msgid "Could not start {0}"
 msgstr "无法启动 {0}"
 
-#: src/teikr/ui/app_window/app_window.py:1026
-#: src/teikr/ui/app_window/app_window.py:1041
+#: src/teikr/ui/app_window/app_window.py:1037
+#: src/teikr/ui/app_window/app_window.py:1052
 msgid "Updating history for blacklist changes — please wait…"
 msgstr "更新黑名单变更历史记录… 请稍等…"
 
-#: src/teikr/ui/app_window/app_window.py:1028
+#: src/teikr/ui/app_window/app_window.py:1039
 msgid "Saving application data is taking longer than expected — please wait…"
 msgstr "正在保存应用程序数据，耗时比预期更长，请稍等……"
 
-#: src/teikr/ui/app_window/app_window.py:1030
+#: src/teikr/ui/app_window/app_window.py:1041
 msgid "Closing"
 msgstr "闭幕"
 
-#: src/teikr/ui/app_window/app_window.py:1125
+#: src/teikr/ui/app_window/app_window.py:1136
 msgid "Confirm Quit"
 msgstr "确认退出"
 
-#: src/teikr/ui/app_window/app_window.py:1126
+#: src/teikr/ui/app_window/app_window.py:1137
 msgid "Would you like to quit the application?"
 msgstr "您想退出应用程序吗？"
 
@@ -1931,15 +2026,29 @@ msgid ""
 " from the prompt"
 msgstr "每次运行的正则表达式过滤器：与此模式匹配的任何生成概念都会从提示中删除"
 
-#: src/teikr/ui/app_window/sidebar_panel.py:580
+#: src/teikr/ui/app_window/sidebar_panel.py:554
+msgid "Improve prompts with LLM"
+msgstr "用 LLM 改进提示"
+
+#: src/teikr/ui/app_window/sidebar_panel.py:556
+msgid ""
+"The LLM rewrites every prompt before images are made from it. If it fails, "
+"it is asked again; the run ends only if it keeps failing. The time estimate "
+"does not include it. If the LLM shares the graphics card with image "
+"generation, set \"Keep model loaded\" to 0 in the LLM settings."
+msgstr ""
+"LLM 会在据此生成图像之前重写每个提示。如果失败，会再次请求；只有持续失败时运行才会结束。时间预估不包含它。如果 LLM 与图像生成共用显卡，请在 "
+"LLM 设置中将“保持模型已加载”设置为 0。"
+
+#: src/teikr/ui/app_window/sidebar_panel.py:600
 msgid "Preset carried an unrecognised prompt mode: {0}"
 msgstr "预设中包含无法识别的提示模式：{0}"
 
-#: src/teikr/ui/app_window/sidebar_panel.py:760
+#: src/teikr/ui/app_window/sidebar_panel.py:780
 msgid "Password Cancelled"
 msgstr "取消密码"
 
-#: src/teikr/ui/app_window/sidebar_panel.py:761
+#: src/teikr/ui/app_window/sidebar_panel.py:781
 msgid "Password cancelled or incorrect, revert to previous mode"
 msgstr "密码被取消或不正确，返回上一模式"
 
@@ -4422,6 +4531,7 @@ msgid ""
 msgstr ""
 "图片 (*.png *.jpg *.jpeg *.webp *.bmp *.avif *.heic *.heif *.jxl);;所有文件 (*.*)"
 
+#: src/teikr/ui/app_window/sidebar_panel.py:826
 #: src/teikr/ui/prompts/image_to_prompt_window.py:254
 #: src/teikr/ui/prompts/image_to_prompt_window.py:435
 #: src/teikr/ui/prompts/prompt_generator_window.py:244
@@ -4758,6 +4868,7 @@ msgid ""
 "suggestion."
 msgstr "建议一个更好的正向提示。应用建议前不会有任何更改。"
 
+#: src/teikr/ui/app_window/sidebar_panel.py:564
 #: src/teikr/ui/prompts/prompt_generator_window.py:131
 msgid "What to change (optional), e.g. more mood, fewer details"
 msgstr "要更改的内容 (可选), 例如 更多氛围、更少细节"
@@ -4807,7 +4918,9 @@ msgstr "首先生成一个提示。"
 msgid "No suggestion."
 msgstr "无建议。"
 
+#: src/teikr/runs/run_controller.py:505
 #: src/teikr/ui/prompts/prompt_generator_window.py:276
+#: tests/integration/test_run_dispatch.py:371
 msgid "LLM Error"
 msgstr "LLM 错误"
 
@@ -5004,7 +5117,7 @@ msgid ""
 "provider may charge for each request. Use this server?"
 msgstr "{0} 位于另一台计算机上。提示文本和图像会发送到那里，提供商可能会按每次请求收费。使用此服务器？"
 
-#: src/teikr/ui/llm/llm_worker.py:61
+#: src/teikr/runs/run.py:189 src/teikr/ui/llm/llm_worker.py:61
 msgid "LLM request failed: {0}"
 msgstr "LLM 请求失败：{0}"
 
@@ -5174,19 +5287,19 @@ msgstr "无法恢复配置"
 msgid "Not loaded"
 msgstr "未加载"
 
-#: src/teikr/runs/run.py:431
+#: src/teikr/runs/run.py:557
 msgid "Image not found, not used: {0}"
 msgstr "未找到图片，不使用：{0}"
 
-#: src/teikr/runs/run.py:388 tests/unit/test_run_missing_images.py:77
+#: src/teikr/runs/run.py:514 tests/unit/test_run_missing_images.py:77
 msgid "{0} ({1} characters, over the Windows limit of {2})"
 msgstr "{0}（{1} 个字符，超过 Windows 的 {2} 个字符限制）"
 
-#: src/teikr/runs/run.py:405
+#: src/teikr/runs/run.py:531
 msgid "Workflow '{0}' needs an image, but none of these files exists: {1}"
 msgstr "工作流“{0}”需要图片，但以下文件均不存在：{1}"
 
-#: src/teikr/runs/run_controller.py:467
+#: src/teikr/runs/run_controller.py:496
 msgid "Skipped run {0}: {1}"
 msgstr "已跳过运行 {0}：{1}"
 
@@ -5242,46 +5355,46 @@ msgstr "未存储"
 msgid "The environment variable {0} is no longer read; rename it to {1}."
 msgstr "环境变量 {0} 已不再读取；请将其重命名为 {1}。"
 
-#: src/teikr/config.py:489
+#: src/teikr/config.py:492
 msgid ""
 "llm_track_prompts_and_responses is on: LLM prompts and responses are written"
 " to the cache folder unencrypted"
 msgstr "llm_track_prompts_and_responses 已开启: LLM 提示词和响应未加密写入缓存文件夹"
 
-#: src/teikr/config.py:527
+#: src/teikr/config.py:530
 msgid ""
 "Setting {0} pointed into the former app data folder; changed {1} to {2}"
 msgstr "设置 {0} 指向旧的应用数据文件夹；已将 {1} 改为 {2}"
 
-#: src/teikr/config.py:533
+#: src/teikr/config.py:536
 msgid ""
 "Could not save the relocated paths to {0}; they are relocated again at the "
 "next start: {1}"
 msgstr "无法将重新定位的路径保存到 {0}；下次启动时将再次重新定位：{1}"
 
-#: src/teikr/config.py:606
+#: src/teikr/config.py:609
 msgid "path_variables must map names to paths, not {0!r}"
 msgstr "path_variables 必须将名称映射到路径，而不是 {0!r}"
 
-#: src/teikr/config.py:610
+#: src/teikr/config.py:613
 msgid ""
 "Path variable {0!r}: a name is letters, digits and underscores, and does not"
 " start with a digit"
 msgstr "路径变量 {0!r}: 名称由字母、数字和下划线组成，不能以数字开头"
 
-#: src/teikr/config.py:613
+#: src/teikr/config.py:616
 msgid "Path variable {0}: the name is built in"
 msgstr "路径变量 {0}：该名称为内置名称"
 
-#: src/teikr/config.py:615
+#: src/teikr/config.py:618
 msgid "Path variable {0}: its value is not a path"
 msgstr "路径变量 {0}：其值不是路径"
 
-#: src/teikr/config.py:624
+#: src/teikr/config.py:627
 msgid "Ignoring an entry of path_variables: {0}"
 msgstr "忽略 path_variables 中的一个条目：{0}"
 
-#: src/teikr/config.py:641
+#: src/teikr/config.py:644
 msgid ""
 "{0} in the configured path {1} is not a defined path variable; add it to "
 "path_variables"
