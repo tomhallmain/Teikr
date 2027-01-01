@@ -184,3 +184,13 @@ class TestGetPrompterConfigCopy:
         cfg = RunnerAppConfig()
         cfg.prompter_config = None
         assert cfg.get_prompter_config_copy() is None
+
+
+def test_a_stored_improve_mode_becomes_fixed_with_improving_switched_on():
+    stored = RunnerAppConfig().to_dict()
+    stored["prompter_config"]["prompt_mode"] = "IMPROVE"
+    for key in ("improve_prompts", "improve_wish"):
+        del stored[key]
+    restored = RunnerAppConfig.from_dict(stored)
+    assert restored.prompter_config.prompt_mode.name == "FIXED"
+    assert (restored.improve_prompts, restored.improve_wish) == (True, "")

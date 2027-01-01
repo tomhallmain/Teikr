@@ -288,6 +288,18 @@ class TestPresetOverlay:
         run_config = build(app_config, CommandType.IMAGE_EDIT, {}, preset=FakePreset())
         assert run_config.edit_suffix == "_edited"
 
+    def test_a_preset_with_the_improve_mode_switches_improving_on(self, app_config):
+        preset = FakePreset()
+        preset.prompt_mode = PromptMode.IMPROVE.name
+        run_config = build(app_config, CommandType.IMAGE_EDIT, {}, preset=preset)
+        assert run_config.prompter_config.prompt_mode is PromptMode.FIXED
+        assert run_config.improve_prompts is True
+
+    def test_the_stored_switch_applies_to_a_request(self, app_config):
+        app_config.improve_prompts, app_config.improve_wish = True, "more mood"
+        run_config = build(app_config, CommandType.IMAGE_EDIT, {})
+        assert (run_config.improve_prompts, run_config.improve_wish) == (True, "more mood")
+
     def test_an_unrecognised_prompt_mode_is_survivable(self, app_config):
         """A bad preset should not take the run down with it."""
         preset = FakePreset()

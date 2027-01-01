@@ -138,13 +138,54 @@ class TestPresetPromptMode:
         app_window.sidebar_panel.set_widgets_from_preset(Preset("p", mode, "a cat", ""))
         assert PromptMode.get(combo.currentText()) is mode
 
-    def test_a_mode_that_is_not_offered_selects_fixed(self, app_window, combo):
+    def test_the_improve_mode_selects_fixed_and_switches_improving_on(self, app_window, combo):
         combo.setCurrentText(PromptMode.SFW.display())
         app_window.sidebar_panel.set_widgets_from_preset(Preset("p", PromptMode.IMPROVE, "a cat", ""))
         assert PromptMode.get(combo.currentText()) is PromptMode.FIXED
+        assert app_window.sidebar_panel.improve_prompts_check.isChecked()
 
     def test_an_unknown_mode_keeps_the_selection_and_applies_the_rest(self, app_window, combo):
         combo.setCurrentText(PromptMode.SFW.display())
         app_window.sidebar_panel.set_widgets_from_preset(Preset("p", "nonsense", "a cat", ""))
         assert PromptMode.get(combo.currentText()) is PromptMode.SFW
         assert app_window.sidebar_panel.positive_tags_box.toPlainText() == "a cat"
+
+
+class TestImprovePrompts:
+    def test_switch_and_wish_reach_a_run_of_the_users(self, app_window):
+        panel = app_window.sidebar_panel
+        assert app_window.get_basic_run_config().improve_prompts is False
+        panel.improve_prompts_check.setChecked(True)
+        panel.improve_wish_entry.setText(" more mood ")
+        args = app_window.get_basic_run_config()
+        assert (args.improve_prompts, args.improve_wish) == (True, "more mood")
+
+    def test_they_are_written_through_for_a_server_run(self, app_window):
+        panel = app_window.sidebar_panel
+        panel.improve_prompts_check.setChecked(True)
+        panel.improve_wish_entry.setText("more mood")
+        app_window.sync_config_from_widgets()
+        config = app_window.runner_app_config
+        assert (config.improve_prompts, config.improve_wish) == (True, "more mood")
+
+    def test_they_are_restored_from_the_config(self, app_window):
+        config = app_window.runner_app_config
+        config.improve_prompts, config.improve_wish = True, "more mood"
+        app_window._set_widgets_from_config()
+        panel = app_window.sidebar_panel
+        assert panel.improve_prompts_check.isChecked()
+        assert panel.improve_wish_entry.text() == "more mood"
+
+    def test_the_wish_shows_only_while_switched_on(self, app_window):
+        panel = app_window.sidebar_panel
+        assert panel.improve_wish_entry.isHidden()
+        panel.improve_prompts_check.setChecked(True)
+        assert not panel.improve_wish_entry.isHidden()
+
+    def test_switching_it_on_without_an_llm_opens_the_settings(self, app_window, monkeypatch):
+        opened = []
+        monkeypatch.setattr(app_window.window_launcher, "open_llm_settings", lambda: opened.append(True))
+        app_window.sidebar_panel.improve_prompts_check.click()
+        assert opened == [True]
+        app_window.sidebar_panel.improve_prompts_check.click()
+        assert opened == [True]

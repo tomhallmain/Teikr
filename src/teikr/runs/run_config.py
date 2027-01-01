@@ -78,6 +78,9 @@ class RunConfig:
         # own values instead of whatever a later run pushed while it waited.
         self.random_skip_chance = _arg(args, "random_skip_chance")
         self.tags_apply_to_start = _arg(args, "tags_apply_to_start")
+        #: Whether the LLM rewrites each generated prompt, and what it should change.
+        self.improve_prompts = bool(_arg(args, "improve_prompts"))
+        self.improve_wish = _arg(args, "improve_wish") or ""
         self.prompter_override = _arg(args, "prompter_override")
         self.redo_files = _arg(args, "redo_files")
         self.prompter_config = _arg(args, "prompter_config")
@@ -150,6 +153,8 @@ class RunConfig:
         if isinstance(data.get("prompter_config"), dict):
             prompter_config = PrompterConfiguration()
             prompter_config.set_from_dict(data["prompter_config"])
+            if prompter_config.replace_improve_mode():
+                data["improve_prompts"] = True
             data["prompter_config"] = prompter_config
 
         run_config = cls(args=data)

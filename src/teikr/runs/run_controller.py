@@ -25,7 +25,7 @@ import traceback
 import uuid
 
 from teikr.models.model import NoModelsFound
-from teikr.runs.failure_streak import failure_streak
+from teikr.runs.failure_streak import failure_streak, improvement_failure_streak, reset_failure_streaks
 from lib.logging_setup import get_logger
 from lib.translations import _
 from lib.utils import Utils
@@ -390,8 +390,21 @@ class RunController:
         from teikr.config import config
         app = self._app
         limit = config.queue_pause_after_failures
+        if limit <= 0 or app.job_queue.paused:
+            return
         count, last_error = failure_streak.snapshot()
-        if limit <= 0 or count < limit or app.job_queue.paused:
+        message = _(
+            "{0} generations failed in a row, so the queue was paused with {1} runs "
+            "still waiting. Resume it once the backend works again.\n\nLast error: {2}"
+        )
+        if count < limit:
+            count, last_error = improvement_failure_streak.snapshot()
+            message = _(
+                "The LLM failed to improve the prompt of {0} runs in a row, so the queue was "
+                "paused with {1} runs still waiting. Resume it once the LLM works again.\n\n"
+                "Last error: {2}"
+            )
+        if count < limit:
             return
         staging = getattr(app, "server_staging_queue", None)
         waiting = len(app.job_queue.pending_jobs) + (staging.pending_count() if staging is not None else 0)
@@ -401,10 +414,7 @@ class RunController:
         sidebar = getattr(app, "sidebar_panel", None)
         if sidebar is not None:
             sidebar.pause_queue_btn.setText(_("Resume Queue"))
-        message = _(
-            "{0} generations failed in a row, so the queue was paused with {1} runs "
-            "still waiting. Resume it once the backend works again.\n\nLast error: {2}"
-        ).format(count, waiting, last_error)
+        message = message.format(count, waiting, last_error)
         # The alert is modal. Shown from a worker it opens after _post_run has
         # finished, so no nested event loop runs in the middle of the queue
         # bookkeeping. It also writes the message to the log.
@@ -415,7 +425,7 @@ class RunController:
         self._on_main(self._app.notification_ctrl.alert, _("Queue Paused"), message, kind="error")
 
     def _run_async(self, run_args) -> None:
-        from teikr.runs.run import MissingImageError, Run
+        from teikr.runs.run import MissingImageError, PromptImprovementError, Run
         from teikr.presets.timed_schedules_manager import ScheduledShutdownException
         from teikr.runs.virtual_run_config import apply_prompt_globals
 
@@ -466,6 +476,14 @@ class RunController:
             # that is otherwise working. The log is where it is reported.
             logger.error(_("Skipped run {0}: {1}").format(app.current_run.id, e))
             app.current_run.cancel("Missing image")
+        except PromptImprovementError as e:
+            # The image backend is not at fault, so its count stays as it is.
+            improvement_failure_streak.record_failure(e)
+            logger.error(_("Run {0} ended, its prompt could not be improved: {1}").format(app.current_run.id, e))
+            app.current_run.cancel("Prompt improvement failure")
+            self._on_main(
+                app.notification_ctrl.alert, _("LLM Error"), str(e), kind="error"
+            )
         except Exception as e:
             traceback.print_exc()
             # A run that fails before dispatching anything is a failure in a
@@ -491,7 +509,7 @@ class RunController:
         if app.job_queue.job_running:
             return
         # The user resuming says the cause of a failure pause is dealt with.
-        failure_streak.reset()
+        reset_failure_streaks()
         staging = getattr(app, "server_staging_queue", None)
         has_pending_jobs = bool(app.job_queue.pending_jobs)
         has_staging = staging is not None and staging.has_pending()
@@ -520,7 +538,7 @@ class RunController:
         app = self._app
         app.job_queue.paused = not app.job_queue.paused
         if not app.job_queue.paused:
-            failure_streak.reset()
+            reset_failure_streaks()
         label = _("Resume Queue") if app.job_queue.paused else _("Pause Queue")
         self._sp.pause_queue_btn.setText(label)
 

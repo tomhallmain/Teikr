@@ -45,7 +45,7 @@ class PromptMode(Enum):
     @classmethod
     def selectable(cls):
         """The modes offered for selection. IMPROVE can be stored in settings
-        but cannot generate a prompt."""
+        and generates like FIXED."""
         return [mode for mode in cls if mode is not cls.IMPROVE]
 
     def for_selection(self):

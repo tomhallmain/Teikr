@@ -23,11 +23,16 @@ logger = get_logger("llm.request")
 REFUSAL_FINISH_REASONS = ("refusal", "content_filter")
 
 
-def request_text(client: LLMClient, request: GenerationRequest, cancel: CancelToken | None = None) -> str:
+def request_text(
+    client: LLMClient,
+    request: GenerationRequest,
+    cancel: CancelToken | None = None,
+    priority: int = PRIORITY_INTERACTIVE,
+) -> str:
     """The answer to *request*, without reasoning. Raises LLMResponseException
     when there is none to use: declined, cut off or empty."""
     started = time.monotonic()
-    result = client.generate(request, cancel=cancel, priority=PRIORITY_INTERACTIVE)
+    result = client.generate(request, cancel=cancel, priority=priority)
     logger.info(_("LLM request ({0}): model {1}, {2:.1f} s, finish reason {3}").format(
         client.state_key, result.model, time.monotonic() - started,
         result.truncation_reason or result.finish_reason))

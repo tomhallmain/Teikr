@@ -55,6 +55,8 @@ class RunnerAppConfig:
         self.override_negative = False
         self.tags_apply_to_start = True
         self.sparse_mixed_tags = False  # Whether to use sparse mixed tags for prompt generation
+        self.improve_prompts = False  # Whether the LLM rewrites each generated prompt
+        self.improve_wish = ""  # What the LLM should change
 
     def get_prompter_config_copy(self):
         """Get a copy of the prompter_config to avoid modifying the original instance."""
@@ -94,6 +96,8 @@ class RunnerAppConfig:
         self.dimension_variation = getattr(args, "dimension_variation", False)
         self.second_derivative = getattr(args, "second_derivative", False)
         self.target_dir = getattr(args, "target_dir", "") or ""
+        self.improve_prompts = bool(getattr(args, "improve_prompts", False))
+        self.improve_wish = getattr(args, "improve_wish", "") or ""
 
     @staticmethod
     def from_dict(_dict):
@@ -131,11 +135,17 @@ class RunnerAppConfig:
             app_config.target_dir = ""
         if not hasattr(app_config, 'exclusion_tags'):
             app_config.exclusion_tags = ""
+        if not hasattr(app_config, "improve_prompts"):
+            app_config.improve_prompts = False
+        if not hasattr(app_config, "improve_wish"):
+            app_config.improve_wish = ""
         if not isinstance(app_config.prompter_config, dict):
             raise Exception("Prompter config is not a dict")
         prompter_config_dict = deepcopy(app_config.prompter_config)
         app_config.prompter_config = PrompterConfiguration()
         app_config.prompter_config.set_from_dict(prompter_config_dict)
+        if app_config.prompter_config.replace_improve_mode():
+            app_config.improve_prompts = True
         return app_config
 
     def to_dict(self):

@@ -9,7 +9,13 @@ from __future__ import annotations
 
 import re
 
-from extensions.llm import CancelToken, GenerationRequest, LLMResponseException, Message
+from extensions.llm import (
+    PRIORITY_INTERACTIVE,
+    CancelToken,
+    GenerationRequest,
+    LLMResponseException,
+    Message,
+)
 from lib.translations import _
 from teikr.config import config
 from teikr.globals import BlacklistMode, PromptMode
@@ -178,10 +184,12 @@ def improve_prompt(
     prompt_mode: PromptMode = PromptMode.SFW,
     user_tags: frozenset[str] = frozenset(),
     cancel: CancelToken | None = None,
+    priority: int = PRIORITY_INTERACTIVE,
 ) -> str:
     """The LLM's rewrite of the positive *prompt*, filtered like any generated
     prompt. *user_tags* are the parts of *prompt* the user wrote, in
-    normalize_user_tag form; *wish* says what to change.
+    normalize_user_tag form; *wish* says what to change. A run passes
+    PRIORITY_BACKGROUND, so that a request from a window goes first.
 
     Raises LLMResponseException when there is no usable rewrite and
     LLMGenerationCancelled when *cancel* is set."""
@@ -192,7 +200,7 @@ def improve_prompt(
     masked, parts = protect(prompt)
     request = GenerationRequest(_messages(masked, parts, wish, long_prompts))
     for _attempt in range(ATTEMPTS):
-        answer = clean_answer(request_text(client, request, cancel))
+        answer = clean_answer(request_text(client, request, cancel, priority))
         if marks_intact(answer, parts):
             break
     else:

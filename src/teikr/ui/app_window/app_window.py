@@ -542,6 +542,8 @@ class AppWindow(FramelessWindowMixin, SmartMainWindow):
         sp.positive_tags_box.setPlainText(cfg.positive_tags)
         sp.negative_tags_box.setPlainText(cfg.negative_tags)
         sp.exclusion_tags_entry.setText(getattr(cfg, "exclusion_tags", ""))
+        sp.improve_prompts_check.setChecked(cfg.improve_prompts)
+        sp.improve_wish_entry.setText(cfg.improve_wish)
 
         from teikr.ui.prompts.prompt_config_window import PromptConfigWindow
         PromptConfigWindow.set_runner_app_config(cfg)
@@ -587,6 +589,10 @@ class AppWindow(FramelessWindowMixin, SmartMainWindow):
         self.runner_app_config.continuous_seed_variation = args.continuous_seed_variation
         self.runner_app_config.dimension_variation = args.dimension_variation
         self.runner_app_config.second_derivative = args.second_derivative
+        args.improve_prompts = sp.improve_prompts_check.isChecked()
+        args.improve_wish = sp.improve_wish_entry.text().strip()
+        self.runner_app_config.improve_prompts = args.improve_prompts
+        self.runner_app_config.improve_wish = args.improve_wish
         # Carried on the run rather than on runner_app_config, which is what
         # run history and stashed configs are built from -- neither should hold
         # prompt text the user did not type into the prompt fields.
@@ -651,6 +657,8 @@ class AppWindow(FramelessWindowMixin, SmartMainWindow):
         cfg.continuous_seed_variation = sp.continuous_seed_var_check.isChecked()
         cfg.dimension_variation = sp.dimension_variation_check.isChecked()
         cfg.second_derivative = sp.second_derivative_check.isChecked()
+        cfg.improve_prompts = sp.improve_prompts_check.isChecked()
+        cfg.improve_wish = sp.improve_wish_entry.text().strip()
         cfg.control_net_file = clear_quotes(sp.controlnet_file_entry.text())
         cfg.ip_adapter_file = clear_quotes(sp.ipadapter_file_entry.text())
         cfg.edit_suffix = sp.edit_suffix_entry.text().strip()

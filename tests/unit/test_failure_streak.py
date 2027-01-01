@@ -12,7 +12,12 @@ import pytest
 
 from lib.translations import _
 from teikr.runs import run_controller as rc
-from teikr.runs.failure_streak import DEFAULT_PAUSE_AFTER_FAILURES, FailureStreak, failure_streak
+from teikr.runs.failure_streak import (
+    DEFAULT_PAUSE_AFTER_FAILURES,
+    FailureStreak,
+    failure_streak,
+    improvement_failure_streak,
+)
 from teikr.runs.job_queue import SDRunsQueue, ServerStagingQueue
 from teikr.runs.run_controller import RunController
 
@@ -177,6 +182,39 @@ class TestPostRunPausesOnFailures:
         ctrl._post_run()
         assert app.server_staging_queue.pending_count() == 3
         assert started == []
+
+
+class TestImprovementFailures:
+    """Runs the LLM ended pause the queue as well, but are counted apart."""
+
+    def test_at_the_limit_the_queue_pauses_and_names_the_llm(self, started):
+        ctrl, app = make_controller(staged=2)
+        for _i in range(limit()):
+            improvement_failure_streak.record_failure(RuntimeError("model gone"))
+        ctrl._post_run()
+        assert app.job_queue.paused is True
+        [(_target, [message])] = [c for c in started if getattr(c[0], "__name__", "") == "_alert_queue_paused"]
+        assert message == _(
+            "The LLM failed to improve the prompt of {0} runs in a row, so the queue was "
+            "paused with {1} runs still waiting. Resume it once the LLM works again.\n\n"
+            "Last error: {2}"
+        ).format(limit(), 2, "model gone")
+
+    def test_the_two_counts_are_not_added_up(self, started):
+        ctrl, app = make_controller(staged=2)
+        fail(limit() - 1)
+        improvement_failure_streak.record_failure(RuntimeError("model gone"))
+        ctrl._post_run()
+        assert app.job_queue.paused is False
+
+    def test_resuming_resets_both(self, started):
+        ctrl, app = make_controller(pending=1)
+        app.job_queue.job_running = False
+        app.job_queue.paused = True
+        fail(1)
+        improvement_failure_streak.record_failure(RuntimeError("model gone"))
+        ctrl.resume_paused_queue()
+        assert failure_streak.snapshot()[0] == improvement_failure_streak.snapshot()[0] == 0
 
 
 class TestConfiguredLimit:

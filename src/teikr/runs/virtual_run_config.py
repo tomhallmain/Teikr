@@ -127,6 +127,8 @@ def base_args_from_app_config(runner_app_config) -> dict:
         # these process-wide, and apply_prompt_globals sets them at run start.
         "random_skip_chance": cfg.random_skip_chance,
         "tags_apply_to_start": cfg.tags_apply_to_start,
+        "improve_prompts": bool(getattr(cfg, "improve_prompts", False)),
+        "improve_wish": getattr(cfg, "improve_wish", ""),
     }
 
 
@@ -197,6 +199,8 @@ def apply_preset(args: dict, preset) -> dict:
     if prompt_mode is not None and args.get("prompter_config") is not None:
         try:
             args["prompter_config"].prompt_mode = PromptMode.get(prompt_mode)
+            if args["prompter_config"].replace_improve_mode():
+                args["improve_prompts"] = True
         except Exception:
             logger.warning(f"Preset carried an unrecognised prompt mode: {prompt_mode!r}")
     args["positive_tags"] = getattr(preset, "positive_tags", "")

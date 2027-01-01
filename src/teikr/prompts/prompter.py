@@ -1,8 +1,7 @@
-import json
 import os
 import random
 import re
-import subprocess
+from typing import Callable, Optional
 
 from teikr.prompts.blacklist import Blacklist, BlacklistException, normalize_user_tag
 from teikr.prompts.concepts import ConceptConfiguration, Concepts
@@ -13,7 +12,6 @@ from teikr.config import config
 from teikr.globals import BlacklistMode, BlacklistTextOrigin, PromptMode
 from lib.logging_setup import get_logger
 from lib.translations import _
-from lib.utils import NO_CONSOLE_WINDOW
 from extensions.image_data_extractor import ImageDataExtractor
 
 logger = get_logger("prompts.prompter")
@@ -42,15 +40,11 @@ class Prompter:
     """
     def __init__(
         self,
-        reference_image_path: str = "",
-        llava_path: str = "",
         prompter_config: PrompterConfiguration = PrompterConfiguration(),
         get_specific_locations: bool = False,
         get_specific_times: bool = False,
         prompt_list: list[str] = []
     ):
-        self.reference_image_path = reference_image_path
-        self.llava_path = llava_path
         self.prompter_config = prompter_config
         self.prompt_mode = prompter_config.prompt_mode
         self.concepts = Concepts(prompter_config.prompt_mode, get_specific_locations=get_specific_locations, get_specific_times=get_specific_times, concepts_dir=prompter_config.concepts_dir)
@@ -90,8 +84,15 @@ class Prompter:
         self,
         positive: str = "",
         negative: str = "",
-        related_image_path: str = ""
+        related_image_path: str = "",
+        rewrite: Optional[Callable[[str, frozenset[str]], str]] = None,
     ) -> tuple[str, str]:
+        """The positive and negative prompt for one generation.
+
+        *rewrite* gets the finished, filtered positive prompt and the user's
+        tags in it, and returns the prompt to use, which it has to filter
+        itself. It runs before the random stops and returns are inserted, so a
+        rewrite does not lose them. It is not called for an empty prompt."""
         # Extract inline variable definitions.  The user's full prompt lives in
         # Prompter.POSITIVE_TAGS (already stripped of its header by set_positive_tags).
         # Any header in the `positive` arg itself is handled here as a fallback.
@@ -130,9 +131,6 @@ class Prompter:
             positive, negative = Prompter.filter_taken_prompt(positive, negative)
         elif PromptMode.LIST == self.prompt_mode:
             positive = self.prompt_list[self.count % len(self.prompt_list)]
-        elif PromptMode.IMPROVE == self.prompt_mode:
-            data = self.gather_data()
-            positive = self.transform_result(data)
         self.count += 1
         # [[~...]] sets become placeholders before anything splits the prompt
         # on commas, and again after expansions, which can introduce them.
@@ -173,6 +171,8 @@ class Prompter:
             negative = Prompter.apply_file_choices(negative)
         
         positive = Prompter.filter_generated(positive, self.prompt_mode, self.last_user_tags)
+        if rewrite is not None and positive.strip():
+            positive = rewrite(positive, self.last_user_tags)
 
         positive = self._apply_random_stops_returns(positive)
         negative = self._apply_random_stops_returns(negative)
@@ -302,19 +302,6 @@ class Prompter:
             last_end = segment_end
         pieces.append(text[last_end:])
         return "".join(pieces)
-
-    def gather_data(self) -> dict:
-        # Use subprocess to call local LLaVA installation and gather data about the image
-        # Assuming LLaVA outputs JSON data about the image
-        result = subprocess.run([self.llava_path, self.reference_image_path], stdin=subprocess.DEVNULL,
-                                capture_output=True, creationflags=NO_CONSOLE_WINDOW)
-        return json.loads(result.stdout)
-
-    def transform_result(self, data: dict) -> str:
-        logger.info(self.last_prompt)
-        # Transform the result into a new prompt based on the original
-        # This is a placeholder as the transformation will depend on the specific requirements
-        return "New prompt based on original image: " + str(data)
 
     def random(self) -> str:
         random_words = self.concepts.get_random_words(self.prompter_config.get_category_config("random_words"), multiplier=self.prompter_config.multiplier)

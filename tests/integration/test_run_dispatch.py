@@ -37,8 +37,8 @@ import time as time_module
 import pytest
 from unittest.mock import MagicMock
 
-from teikr.runs.failure_streak import failure_streak
-from teikr.runs.run import MissingImageError, Run
+from teikr.runs.failure_streak import failure_streak, improvement_failure_streak
+from teikr.runs.run import MissingImageError, PromptImprovementError, Run
 from teikr.models.model import Model
 from teikr.models.resolution import Resolution
 from teikr.runs.run_config import RunConfig
@@ -355,6 +355,22 @@ class TestWorkerThreadDialogs:
 
         assert alerts == []
         assert failure_streak.snapshot()[0] == 0
+        assert app_window.job_queue.job_running is False
+
+    def test_a_failed_improvement_is_reported_as_the_llms(
+        self, app_window, run_stubs, alerts, monkeypatch
+    ):
+        def fail(self):
+            raise PromptImprovementError("model gone")
+
+        monkeypatch.setattr(Run, "execute", fail)
+        app_window.sidebar_panel.run_preset_schedule_check.setChecked(False)
+
+        app_window.run_ctrl.run()
+
+        assert alerts == [(_("LLM Error"), "model gone", "error")]
+        assert failure_streak.snapshot()[0] == 0
+        assert improvement_failure_streak.snapshot()[0] == 1
         assert app_window.job_queue.job_running is False
 
     def test_a_preset_lookup_failure_reports_through_the_bridge(

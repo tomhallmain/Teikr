@@ -550,6 +550,23 @@ class SidebarPanel(QWidget):
         self.exclusion_tags_entry.setToolTip(_("Per-run regex filter: any generated concept matching this pattern is removed from the prompt"))
         layout.addWidget(self.exclusion_tags_entry)
 
+        # Improving with the LLM
+        self.improve_prompts_check = QCheckBox(_("Improve prompts with LLM"))
+        self.improve_prompts_check.setToolTip(_(
+            "The LLM rewrites every prompt before images are made from it. If it fails, it is asked "
+            "again; the run ends only if it keeps failing. The time estimate does not include it. If the LLM shares the graphics card "
+            "with image generation, set \"Keep model loaded\" to 0 in the LLM settings."
+        ))
+        self.improve_prompts_check.setChecked(runner_cfg.improve_prompts)
+        self.improve_prompts_check.clicked.connect(self._on_improve_prompts_clicked)
+        layout.addWidget(self.improve_prompts_check)
+        self.improve_wish_entry = QLineEdit()
+        self.improve_wish_entry.setPlaceholderText(_("What to change (optional), e.g. more mood, fewer details"))
+        self.improve_wish_entry.setText(runner_cfg.improve_wish)
+        self.improve_wish_entry.setVisible(runner_cfg.improve_prompts)
+        self.improve_prompts_check.toggled.connect(self.improve_wish_entry.setVisible)
+        layout.addWidget(self.improve_wish_entry)
+
         layout.addStretch()
         return widget
 
@@ -575,7 +592,10 @@ class SidebarPanel(QWidget):
         """Apply a preset to the UI widgets."""
         # A preset holds the mode's name; the combo lists display texts.
         try:
-            self.prompt_mode_combo.setCurrentText(PromptMode.get(preset.prompt_mode).for_selection().display())
+            mode = PromptMode.get(preset.prompt_mode)
+            self.prompt_mode_combo.setCurrentText(mode.for_selection().display())
+            if mode is PromptMode.IMPROVE:
+                self.improve_prompts_check.setChecked(True)
         except Exception:
             logger.warning(_("Preset carried an unrecognised prompt mode: {0}").format(preset.prompt_mode))
         self.positive_tags_box.setPlainText(preset.positive_tags)
@@ -799,6 +819,12 @@ class SidebarPanel(QWidget):
         val = state == Qt.CheckState.Checked.value
         self._app.runner_app_config.override_negative = val
         Globals.set_override_base_negative(val)
+
+    def _on_improve_prompts_clicked(self, checked: bool) -> None:
+        from teikr.llm.settings import llm_enabled
+        if checked and not llm_enabled():
+            self._app.app_actions.toast(_("The LLM is switched off. Switch it on in the LLM settings."))
+            self._app.window_launcher.open_llm_settings()
 
     def _on_source_prompt_path_changed(self, text: str) -> None:
         self._app.runner_app_config.source_prompt_file = text

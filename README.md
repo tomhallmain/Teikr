@@ -407,7 +407,8 @@ The **Image to Prompt** window generates prompt text from an image without start
 
 An optional LLM can describe images (**Image to Prompt**) and suggest better prompts (**Prompt Generator**, **Improve with LLM**). Set it up in the **LLM** tab of the Config window. Supported are Ollama, OpenAI-compatible servers (Basalt, llama.cpp, LM Studio, vLLM) and Anthropic.
 
-- Suggestions replace a prompt only when you apply them. Variables, choice sets and weights are kept, and the blacklist applies.
+- **Improve prompts with LLM** in the sidebar rewrites every prompt of a run. If the LLM fails, it is asked again; the run ends only if it keeps failing.
+- In the Prompt Generator, suggestions replace a prompt only when you apply them. Variables, choice sets and weights are kept, and the blacklist applies.
 - A server on another machine receives your prompts and images and may charge for them. Images are sent without metadata.
 - The API key is stored encrypted.
 - If the LLM shares a graphics card with image generation, set **Keep model loaded (Ollama)** to `0` to free its memory after each request.

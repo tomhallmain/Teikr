@@ -292,8 +292,8 @@ def _reset_class_state() -> None:
     # Module-level as well: failed generations count across runs, so failures
     # in one test would pause the queue in the next.
     try:
-        from teikr.runs.failure_streak import failure_streak
-        failure_streak.reset()
+        from teikr.runs.failure_streak import reset_failure_streaks
+        reset_failure_streaks()
     except Exception:
         pass
 

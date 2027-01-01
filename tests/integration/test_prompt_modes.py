@@ -7,7 +7,7 @@ empty itself mid-sample surfaces here rather than aborting a real run. Assertion
 are deliberately shallow -- the prompt content is random by design.
 
 Modes excluded and why:
-  IMPROVE -- shells out to an LLM
+  IMPROVE -- generates like FIXED
   TAKE    -- needs a source image with embedded metadata (its no-image guard is
              covered below)
 """

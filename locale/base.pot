@@ -1118,6 +1118,27 @@ msgstr ""
 msgid "Server staging: {0} pending"
 msgstr ""
 
+#: src/teikr/runs/run.py:139
+msgid "Waiting for the LLM..."
+msgstr ""
+
+#: src/teikr/runs/run.py:143
+msgid ""
+"An endless run with an LLM server on another machine needs a limit of requests per day. Set one in the LLM settings."
+msgstr ""
+
+#: src/teikr/runs/run.py:160
+msgid "Left out a prompt the LLM could not improve: {0}"
+msgstr ""
+
+#: src/teikr/runs/run.py:189
+msgid "The LLM could not improve a prompt, trying again: {0}"
+msgstr ""
+
+#: src/teikr/runs/run.py:190
+msgid "The LLM failed, trying again..."
+msgstr ""
+
 #: src/teikr/runs/run.py:388 tests/unit/test_run_missing_images.py:77
 msgid "{0} ({1} characters, over the Windows limit of {2})"
 msgstr ""
@@ -1175,6 +1196,14 @@ msgstr ""
 msgid "Similarity Check Failed"
 msgstr ""
 
+#: src/teikr/runs/run_controller.py:402
+msgid ""
+"The LLM failed to improve the prompt of {0} runs in a row, so the queue was paused with {1} runs still waiting. "
+"Resume it once the LLM works again.\n"
+"\n"
+"Last error: {2}"
+msgstr ""
+
 #: src/teikr/runs/run_controller.py:403 src/teikr/runs/run_controller.py:524 src/teikr/ui/runs/runs_window.py:219
 #: tests/unit/test_failure_streak.py:171
 msgid "Resume Queue"
@@ -1198,6 +1227,10 @@ msgstr ""
 
 #: src/teikr/runs/run_controller.py:480 src/teikr/runs/run_controller.py:640 tests/integration/test_run_dispatch.py:326
 msgid "Run Error"
+msgstr ""
+
+#: src/teikr/runs/run_controller.py:482
+msgid "Run {0} ended, its prompt could not be improved: {1}"
 msgstr ""
 
 #: src/teikr/runs/run_controller.py:524 src/teikr/ui/app_window/sidebar_panel.py:133 src/teikr/ui/runs/runs_window.py:215
@@ -1944,6 +1977,17 @@ msgstr ""
 
 #: src/teikr/ui/app_window/sidebar_panel.py:550
 msgid "Per-run regex filter: any generated concept matching this pattern is removed from the prompt"
+msgstr ""
+
+#: src/teikr/ui/app_window/sidebar_panel.py:554
+msgid "Improve prompts with LLM"
+msgstr ""
+
+#: src/teikr/ui/app_window/sidebar_panel.py:555
+msgid ""
+"The LLM rewrites every prompt before images are made from it. If it fails, it is asked again; the run ends only if it "
+"keeps failing. The time estimate does not include it. If the LLM shares the graphics card with image generation, set "
+"\"Keep model loaded\" to 0 in the LLM settings."
 msgstr ""
 
 #: src/teikr/ui/app_window/sidebar_panel.py:580

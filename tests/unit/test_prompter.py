@@ -234,3 +234,40 @@ class TestTagSetters:
     def test_set_tags_apply_to_start(self):
         Prompter.set_tags_apply_to_start(False)
         assert Prompter.TAGS_APPLY_TO_START is False
+
+
+# ---------------------------------------------------------------------------
+# A stored IMPROVE mode, and the rewrite hook
+# ---------------------------------------------------------------------------
+
+def test_a_stored_improve_mode_generates_like_fixed():
+    positive, _negative = make_prompter(PromptMode.IMPROVE).generate_prompt(positive="sunset, ocean")
+    assert "sunset" in positive and "ocean" in positive
+
+
+class TestRewrite:
+    def test_it_gets_the_finished_prompt_and_the_users_tags(self):
+        calls = []
+
+        def rewrite(positive, user_tags):
+            calls.append((positive, user_tags))
+            return "a better sunset"
+
+        Prompter.set_positive_tags("")
+        p = make_prompter()
+        positive, _negative = p.generate_prompt(positive="[[sunset,sunset]], ocean", rewrite=rewrite)
+        assert positive == p.last_prompt == "a better sunset"
+        [(sent, user_tags)] = calls
+        assert "sunset" in sent and "[[" not in sent
+        assert user_tags == p.last_user_tags
+
+    def test_stops_are_inserted_after_it(self):
+        p = make_prompter(stop_insertion_chance=1.0)
+        positive, _negative = p.generate_prompt(positive="x", rewrite=lambda *_args: "sunset, ocean")
+        assert positive == "sunset. ocean"
+
+    def test_an_empty_prompt_is_not_rewritten(self):
+        Prompter.set_positive_tags("")
+        calls = []
+        make_prompter().generate_prompt(positive="", rewrite=lambda *args: calls.append(args) or "x")
+        assert calls == []

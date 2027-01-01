@@ -396,6 +396,14 @@ class PrompterConfiguration:
         
         return result
 
+    def replace_improve_mode(self) -> bool:
+        """Turn a stored IMPROVE mode into FIXED. True if it was set; improving
+        is then to be switched on for the run."""
+        if self.prompt_mode is not PromptMode.IMPROVE:
+            return False
+        self.prompt_mode = PromptMode.FIXED
+        return True
+
     def set_from_dict(self, _dict: dict) -> None:
         """Load from dictionary, using LegacyPrompterConfiguration for old formats."""
         # Check if this is the new format

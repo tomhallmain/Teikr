@@ -5,18 +5,23 @@ import time
 from typing import Optional
 
 from teikr.globals import Globals, PromptMode, ResolutionGroup, WorkflowType, ArchitectureType, SoftwareType # must import first
+from extensions.llm import PRIORITY_BACKGROUND, CancelToken, LLMGenerationCancelled, LLMResponseException
+from extensions.llm.usage import counts as request_counts
 from teikr.generators.base import BaseImageGenerator
 from teikr.generators.comfy import ComfyGen
 from teikr.models.control_nets import get_control_nets, redo_files, ControlNet
 from teikr.runs.gen_config import GenConfig, MultiGenProgressTracker
 from teikr.models.ip_adapters import get_ip_adapters, IPAdapter
 from teikr.prompts.prompter_configuration import PrompterConfiguration
+from teikr.llm.settings import PURPOSE_PROMPT, get_llm_client
+from teikr.prompts.prompt_improver import improve_prompt
 from teikr.prompts.prompter import GlobalPrompter, Prompter
 from teikr.models.source_prompts import SourcePrompt, get_source_prompts
 from teikr.models.model import Model
 from teikr.models.resolution import Resolution
 from teikr.runs.run_config import RunConfig
 from teikr.generators.sdwebui import SDWebuiGen
+from teikr.runs.failure_streak import improvement_failure_streak
 from teikr.presets.timed_schedules_manager import timed_schedules_manager, ScheduledShutdownException
 from teikr.workflow_prompts.base import WorkflowPrompt
 from teikr.config import config
@@ -38,7 +43,24 @@ class MissingImageError(Exception):
     """
 
 
+class PromptImprovementError(Exception):
+    """The LLM repeatedly gave no usable improvement of a prompt.
+
+    Leaving the run, it ends the whole of it: going on would generate from the
+    original prompt.
+    """
+
+
+class PromptImprovementImpossible(PromptImprovementError):
+    """Trying again cannot help: the LLM is off, misconfigured or at its daily limit."""
+
+
 class Run:
+    #: Seconds before each further attempt to have the LLM improve a prompt.
+    LLM_RETRY_DELAYS = (5, 15)
+    #: Prompts in a row the LLM can fail to improve before the run ends.
+    PROMPTS_BEFORE_ENDING = 3
+
     def __init__(
         self,
         args: RunConfig,
@@ -53,6 +75,8 @@ class Run:
         #: Set when the application ending cancelled this run, which leaves it
         #: eligible to be queued again at the next start.
         self.cancelled_for_shutdown = False
+        #: Passed to the run's LLM requests; cancel() ends the one in flight.
+        self.llm_cancel = CancelToken()
         self.delay_after_last_run = delay_after_last_run
         self.args = args
         self.prompter_config = args.prompter_config
@@ -77,10 +101,12 @@ class Run:
         gen_config = gen.gen_config
         gen_config.prompt_image_path = prompt_image_path or ""
         prompter = GlobalPrompter.prompter_instance
-        gen_config.positive, gen_config.negative = prompter.generate_prompt(
+        gen_config.positive, gen_config.negative = self._generate_prompt(
+            prompter,
             original_positive,
             original_negative,
             related_image_path=prompt_image_path,
+            rewrite=self._prompt_rewriter(gen_config, prompter.prompt_mode),
         )
         gen_config.user_tags = prompter.last_user_tags
         gen_config.similarity_choices = prompter.last_similarity_choices
@@ -102,6 +128,98 @@ class Run:
             return
 
         self.last_config = deepcopy(gen.gen_config)
+
+    def _prompt_rewriter(self, gen_config: GenConfig, prompt_mode: PromptMode):
+        """What has the LLM improve a prompt of this run, or None when the run
+        does not ask for it or takes its prompt from the image it redoes."""
+        if not self.args.improve_prompts or gen_config.is_redo_prompt():
+            return None
+        # One prompt serves every model of the run. Cloud models have no known
+        # architecture, and read long prompts.
+        long_prompts = (SoftwareType[self.args.software_type].is_cloud()
+                        or all(model.get_architecture_type().takes_long_prompts() for model in gen_config.models))
+
+        def rewrite(positive: str, user_tags: frozenset[str]) -> str:
+            return self._improve(positive, user_tags, prompt_mode, long_prompts)
+
+        return rewrite
+
+    def _generate_prompt(self, prompter: Prompter, *args, **kwargs) -> tuple[str, str]:
+        """The next prompt. One the LLM cannot improve is left out and another
+        generated in its place, until PROMPTS_BEFORE_ENDING in a row failed."""
+        failed = 0
+        while True:
+            try:
+                return prompter.generate_prompt(*args, **kwargs)
+            except PromptImprovementImpossible:
+                raise
+            except PromptImprovementError as e:
+                failed += 1
+                if failed >= Run.PROMPTS_BEFORE_ENDING:
+                    raise
+                logger.warning(_("Left out a prompt the LLM could not improve: {0}").format(e))
+
+    def _improve(self, positive: str, user_tags: frozenset[str], prompt_mode: PromptMode, long_prompts: bool) -> str:
+        """The improved prompt, asked for again after a failure.
+
+        Raises PromptImprovementError when every attempt failed,
+        PromptImprovementImpossible when another cannot succeed and
+        LLMGenerationCancelled when the run was cancelled meanwhile."""
+        self._show_progress(_("Waiting for the LLM..."))
+        attempt = 1
+        while True:
+            client = self._llm_client()
+            # The client refuses requests for a while after several failures;
+            # refused ones would use up the attempts.
+            while client.is_failing():
+                self._wait_for_llm(1)
+            try:
+                improved = improve_prompt(
+                    positive, wish=self.args.improve_wish, long_prompts=long_prompts, prompt_mode=prompt_mode,
+                    user_tags=user_tags, cancel=self.llm_cancel, priority=PRIORITY_BACKGROUND,
+                )
+                break
+            except LLMGenerationCancelled:
+                raise
+            except Exception as e:
+                if not isinstance(e, LLMResponseException):
+                    logger.exception(_("LLM request failed: {0}").format(e))
+                if attempt > len(Run.LLM_RETRY_DELAYS):
+                    raise PromptImprovementError(str(e)) from e
+                logger.warning(_("The LLM could not improve a prompt, trying again: {0}").format(e))
+            self._show_progress(_("The LLM failed, trying again..."))
+            self._wait_for_llm(Run.LLM_RETRY_DELAYS[attempt - 1])
+            attempt += 1
+        self.llm_cancel.raise_if_cancelled()
+        improvement_failure_streak.record_success()
+        return improved
+
+    def _llm_client(self):
+        """Raises PromptImprovementImpossible when the settings or the daily
+        limit rule out any request."""
+        try:
+            client = get_llm_client(PURPOSE_PROMPT)
+        except LLMResponseException as e:
+            raise PromptImprovementImpossible(str(e)) from e
+        settings = client.settings
+        limit = settings.daily_request_limit
+        if settings.is_remote and self.is_infinite() and not limit:
+            raise PromptImprovementImpossible(_(
+                "An endless run with an LLM server on another machine needs a limit of "
+                "requests per day. Set one in the LLM settings."
+            ))
+        if settings.is_remote and limit and request_counts(settings)[1] >= limit:
+            raise PromptImprovementImpossible(
+                _("The daily limit of {0} LLM requests to {1} is reached").format(limit, settings.resolved_base_url))
+        return client
+
+    def _wait_for_llm(self, seconds: float) -> None:
+        self.llm_cancel.wait(seconds)
+        self.llm_cancel.raise_if_cancelled()
+
+    def _show_progress(self, text: str) -> None:
+        if self.ui_callbacks is not None:
+            self.ui_callbacks.update_progress(override_text=text)
 
     def finalize_gen(
         self,
@@ -366,6 +484,10 @@ class Run:
                         ip_adapters,
                         prompt_image_path=prompt_image_path,
                     )
+                except PromptImprovementError:
+                    raise
+                except LLMGenerationCancelled:
+                    break
                 except Exception as e:
                     from lib.image_converter import ImageHandlingError
                     if not isinstance(e, ImageHandlingError):
@@ -479,6 +601,7 @@ class Run:
         self.is_complete = False
         self.is_cancelled = False
         self.cancelled_for_shutdown = False
+        self.llm_cancel = CancelToken()
         Model.load_all()
         Model.set_lora_strength(Globals.DEFAULT_LORA_STRENGTH)
         prompter_config = PrompterConfiguration(prompt_mode=PromptMode.FIXED) if self.args.prompter_override else self.args.prompter_config
@@ -559,4 +682,5 @@ class Run:
         self.print(cancel_message)
         self.is_cancelled = True
         self.cancelled_for_shutdown = for_shutdown
+        self.llm_cancel.cancel()
         # TODO send cancel/delete call to ComfyUI for all previously started prompts

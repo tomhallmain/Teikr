@@ -4,7 +4,7 @@ which answers are used. Answers are scripted; no server is contacted."""
 import pytest
 
 import teikr.prompts.prompt_improver as improver
-from extensions.llm import LLMClient, LLMResponseException, LLMSettings, LLMUnavailable
+from extensions.llm import PRIORITY_BACKGROUND, PRIORITY_INTERACTIVE, LLMClient, LLMResponseException, LLMSettings, LLMUnavailable
 from teikr.globals import BlacklistMode, PromptMode
 from teikr.prompts.blacklist import Blacklist, BlacklistItem
 from teikr.prompts.prompt_improver import clean_answer, improve_prompt, marks_intact, protect, restore
@@ -154,6 +154,24 @@ class TestBlacklist:
         with pytest.raises(LLMResponseException):
             improve_prompt(prompt, wish=wish)
         assert backend.calls == []
+
+
+@pytest.mark.parametrize("arguments, expected", [
+    ({}, PRIORITY_INTERACTIVE),
+    ({"priority": PRIORITY_BACKGROUND}, PRIORITY_BACKGROUND),
+])
+def test_the_priority_reaches_the_client(answers, monkeypatch, arguments, expected):
+    answers("a cat")
+    client = improver.get_llm_client("prompt")
+    generate, priorities = client.generate, []
+
+    def record(*args, **kwargs):
+        priorities.append(kwargs["priority"])
+        return generate(*args, **kwargs)
+
+    monkeypatch.setattr(client, "generate", record)
+    improve_prompt("cat", **arguments)
+    assert priorities == [expected]
 
 
 def test_the_improve_mode_can_be_loaded_but_not_selected():

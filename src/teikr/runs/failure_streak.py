@@ -46,3 +46,12 @@ class FailureStreak:
 
 
 failure_streak = FailureStreak()
+
+#: Runs in a row that ended because the LLM could not improve a prompt. Counted
+#: apart, since a generation that succeeds says nothing about the LLM.
+improvement_failure_streak = FailureStreak()
+
+
+def reset_failure_streaks() -> None:
+    failure_streak.reset()
+    improvement_failure_streak.reset()
